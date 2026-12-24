@@ -1,4 +1,5 @@
 .serena/
+.work/
 test-results/
 playwright-report/
 .env*

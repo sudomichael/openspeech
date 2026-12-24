@@ -20,5 +20,6 @@ export function track(event: string, properties: Properties = {}) {
 
 export function sampleProperties(src: string): Properties {
   const parts = src.split("/");
-  return { model: parts[2] ?? "unknown", voice: parts[3] ?? "unknown", script: (parts[4] ?? "custom").split(".")[0] };
+  const benchmark = ["open-benchmark-v1", "local-benchmark-v1"].includes(parts[2]);
+  return { model: parts[2] === "kokoro-hosted-v1" ? "kokoro-82m" : benchmark ? parts[3] : parts[2] ?? "unknown", voice: benchmark ? "benchmark-preset" : parts[3] ?? "unknown", script: (parts[4] ?? "custom").split(".")[0] };
 }

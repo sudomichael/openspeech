@@ -10,12 +10,13 @@ import EmbedButton from "@/components/EmbedButton";
 import InstallSnippet from "@/components/InstallSnippet";
 import GENERATION_MODELS from "@/data/hosted-models.json";
 import HostedCta from "@/components/HostedCta";
+import TrackedLink from "@/components/TrackedLink";
 import { ArrowRight, GithubIcon } from "@/components/Icons";
 import { getModel, getDefaultVoice, hasSamples, models, scripts } from "@/lib/data";
-import { languageNames } from "@/lib/site";
+import { CLOUD_URL, languageNames } from "@/lib/site";
 import type { Model, ScriptId, Voice } from "@/lib/types";
-
-const REPO_URL = "https://github.com/sudomichael/openspeech";
+import { paidWork } from "@/lib/paid-work";
+import { recordingNote } from "@/lib/recording-notes";
 
 export function generateStaticParams() {
   return models.map((m) => ({ id: m.id }));
@@ -156,6 +157,9 @@ export default async function ModelPage({
     ],
   };
 
+  const paid = paidWork(model);
+  const misread = model.voices.flatMap((v) => scriptIds.flatMap((sid) => { const note = recordingNote(v.samples[sid]); return note ? [{ voice: v.name, sid, note }] : []; }));
+
   return (
     <>
       <Navbar />
@@ -206,14 +210,18 @@ export default async function ModelPage({
             <div>
               <h2 className="text-lg font-semibold mb-3">Hear {model.name}</h2>
               {hasSamples(model) ? <div className="flex flex-wrap gap-2">{scriptIds.map((sid) => <SamplePlayer key={sid} src={defaultVoice.samples[sid]} label={scripts[sid].label} />)}</div> : <p className="text-sm text-fg-muted">Standardized samples are pending for this release. See the official sources below for the author’s demo.</p>}
-              <p className="text-xs text-fg-muted mt-3">{model.sample_version ?? `${model.name} · ${defaultVoice.name}`} · Same three scripts across the directory.</p>
+              <p className="text-xs text-fg-muted mt-3">{model.sample_version ?? `${model.name} · ${defaultVoice.name}`} · Same three scripts across the directory. {model.samples_note}</p>
               <div className="flex flex-wrap gap-4 mt-4 text-sm">
+                {model.id === "kokoro-82m" && <Link href="/voices/kokoro" className="text-highlight underline">Hear all 8 voices with matching studio presets</Link>}
                 <a href="#install" className="text-highlight underline">Run it yourself</a>
-                {GENERATION_MODELS.some((m) => m.id === model.id) && <Link href={`/compare?ids=${model.id}#your-text`} className="text-highlight underline">Try your own text</Link>}
+                {GENERATION_MODELS.some((m) => m.id === model.id) && <TrackedLink href={`${CLOUD_URL}${model.id === "kokoro-82m" ? "/studio/voiceover" : "/studio"}?model=${encodeURIComponent(model.id)}`} model={model.id} className="text-highlight underline">{model.id === "kokoro-82m" ? "Hear your own script, first sentence free on a computer" : "Use your text in the paid studio"}</TrackedLink>}
               </div>
             </div>
             <div className="text-sm space-y-3">
               <p><strong>Best for: </strong>{model.best_for ?? model.editorial?.good_for ?? model.tagline}</p>
+              <p><strong>{paid.label}. </strong>{paid.reason} <a href={paid.source} className="underline">Read it at the source</a></p>
+              <p className="text-fg-muted">{model.license_review?.notes ?? "Code, weights and reference voices need a fresh license review before commercial deployment."}</p>
+              {model.license_review && <p className="text-xs text-fg-muted">Code: {model.license_review.code}. Weights: {model.license_review.weights}. License sources checked {model.license_review.checked_at}. {model.license_review.sources.map((url, i) => <a key={url} href={url} className="underline mr-2">Source {i + 1}</a>)}</p>}
               <p><strong>Before you choose: </strong>{model.limitations ?? "Compare the samples with your own use case. Check the linked documentation for code, weight, and voice license terms."}</p>
               {model.hardware_notes && <p className="text-fg-muted">{model.hardware_notes}</p>}
               <p className="text-xs text-fg-muted">{model.reviewed_at ? `Details reviewed ${model.reviewed_at}` : "Details awaiting a fresh review"}. Hardware figures are estimates unless a benchmark is linked.</p>
@@ -282,6 +290,7 @@ export default async function ModelPage({
                                     />
                                   ))}
                                 </div>
+                                {model.id === "kokoro-82m" && <TrackedLink href={`${CLOUD_URL}/studio/voiceover?model=kokoro-82m&voice=${voice.id}`} model={model.id} voice={voice.id} className="inline-block mt-3 text-xs text-highlight underline">Use {voice.name} in the paid studio →</TrackedLink>}
                               </div>
                             ))}
                           </div>
@@ -290,6 +299,11 @@ export default async function ModelPage({
                     })}
                   </div>
 
+                  {misread.length > 0 && <div className="mb-12 text-sm">
+                    <h2 className="text-xl font-semibold tracking-tight mb-2">Recordings that differ from the script</h2>
+                    <p className="text-fg-muted mb-3">We ran every recording through automatic speech recognition. It can mishear, so listen before you judge.</p>
+                    <ul className="space-y-2">{misread.map(({ voice, sid, note }) => <li key={`${voice}:${sid}`}><strong>{voice}, {scripts[sid].label}:</strong> heard as “{note.heard}”</li>)}</ul>
+                  </div>}
                   {/* Scripts */}
                   <h2 className="text-xl font-semibold tracking-tight mb-4">The scripts</h2>
                   <div className="flex flex-col gap-3 mb-12">
@@ -301,7 +315,7 @@ export default async function ModelPage({
                         <div className="text-[11px] font-semibold uppercase tracking-wider text-highlight mb-1">
                           {scripts[sid].label}
                         </div>
-                        <div className="display text-lg italic leading-snug">
+                        <div className="display text-lg leading-snug">
                           &ldquo;{scripts[sid].text}&rdquo;
                         </div>
                       </div>
@@ -315,17 +329,11 @@ export default async function ModelPage({
                   </h2>
                   <p className="text-sm text-fg-muted leading-relaxed mb-5">
                     Every model in this directory is read against the same
-                    three scripts so voices can be compared honestly — {model.name}&rsquo;s
-                    samples just haven&rsquo;t been generated yet.
+                    three scripts so voices can be compared honestly. {model.name} has no recordings here yet.
                   </p>
-                  <a
-                    href={REPO_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
-                  >
-                    Contribute samples on GitHub →
-                  </a>
+                  <TrackedLink href={`${CLOUD_URL}/help`} event="suggest_edit" model={model.id} className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
+                    Tell us about a recording →
+                  </TrackedLink>
                 </div>
               )}
 
@@ -412,15 +420,10 @@ export default async function ModelPage({
                     <ArrowRight className="w-3.5 h-3.5 -rotate-45" />
                   </a>
                 )}
-                <a
-                  href={`${REPO_URL}/edit/main/data/models.json`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between text-sm text-fg-muted hover:text-fg px-4 py-2 transition-colors"
-                >
-                  <span>Suggest an edit</span>
+                <TrackedLink href={`${CLOUD_URL}/help`} event="suggest_edit" model={model.id} className="inline-flex items-center justify-between text-sm text-fg-muted hover:text-fg px-4 py-2 transition-colors">
+                  <span>Suggest a correction</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </a>
+                </TrackedLink>
               </div>
             </aside>
           </div>

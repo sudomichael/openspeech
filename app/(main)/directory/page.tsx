@@ -7,7 +7,7 @@ export const metadata = {
   alternates: { canonical: "/directory" },
   title: "Full directory",
   description:
-    "Every open-source text-to-speech model in OpenSpeech. Filter by license, VRAM, language, and capability.",
+    "Open speech models in OpenSpeech. Filter by license, VRAM, language, and capability.",
 };
 
 export default function DirectoryPage() {
@@ -20,9 +20,10 @@ export default function DirectoryPage() {
             The full directory.
           </h1>
           <p className="text-lg text-fg-muted leading-relaxed max-w-2xl mb-10">
-            Every model. Filter by license, VRAM, language, capability. Tap the
+            Browse {models.length} models. Filter by license, VRAM, language, capability. Tap the
             checkbox on any card to add it to the comparison bar.
           </p>
+          <p className="text-sm text-fg-muted mb-6">All {models.length} entries have a source-based license review. Some restrict commercial use or have unresolved weight terms. Each model page separates code, weights and additional conditions.</p>
           <ModelGrid models={models} />
         </div>
       </main>

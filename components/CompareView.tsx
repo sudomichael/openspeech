@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Model, ScriptId } from "@/lib/types";
 import { scripts } from "@/lib/data";
 import AudioSequence from "./AudioSequence";
+import CustomComparison from "./CustomComparison";
 
 export default function CompareView({ models }: { models: Model[] }) {
   const [voices, setVoices] = useState<Record<string, string>>({});
@@ -13,6 +14,7 @@ export default function CompareView({ models }: { models: Model[] }) {
     <div className="flex flex-wrap gap-4">{picked.map(({ model, voice }) => <label key={model.id} className="text-sm">{model.name} voice
       <select aria-label={`${model.name} voice`} value={voice.id} onChange={(event) => setVoices({ ...voices, [model.id]: event.target.value })} className="block mt-1 bg-surface border border-border rounded-lg p-2">{model.voices.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}</select>
     </label>)}</div>
+    <CustomComparison initialModels={models.map(model => model.id)} kokoroVoice={picked.find(item => item.model.id === "kokoro-82m")?.voice.id} />
     {(["neutral", "emotional", "numbers"] as ScriptId[]).map((script) => <section key={script}>
       <h2 className="text-xs uppercase tracking-wider text-highlight font-semibold mb-2">{scripts[script].label}</h2>
       <p className="display text-xl mb-4">“{scripts[script].text}”</p>

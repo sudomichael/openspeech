@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AudioSequence from "@/components/AudioSequence";
+import CustomComparison from "@/components/CustomComparison";
 import { comparisons } from "@/lib/comparisons";
 import { getModel, getDefaultVoice, scripts } from "@/lib/data";
+import { paidWork } from "@/lib/paid-work";
 import { languageNames } from "@/lib/site";
 export function generateStaticParams() {
   return comparisons.map((c) => ({ slug: c.slug }));
@@ -39,6 +41,7 @@ export default async function Page({
   if (!c) notFound();
   const models = c.ids.map((id) => getModel(id)!);
   const facts = [
+    { label: "Paid work", values: models.map((m) => { const paid = paidWork(m); return <a key={m.id} href={paid.source} title={paid.reason} className="underline">{paid.label}</a>; }) },
     { label: "License", values: models.map((m) => m.license) },
     { label: "Parameters", values: models.map((m) => m.params) },
     {
@@ -59,7 +62,7 @@ export default async function Page({
   return (
     <>
       <Navbar />
-      <main className="flex-1 mx-auto w-full max-w-5xl px-5 sm:px-8 py-10">
+      <main className="flex-1 mx-auto w-full max-w-7xl px-6 py-10">
         <nav aria-label="Breadcrumb" className="text-xs text-fg-muted mb-6">
           <Link href="/directory" className="underline">
             Models
@@ -121,14 +124,7 @@ export default async function Page({
             />
           </section>
         ))}
-        <Link
-          href={`/compare?ids=${c.ids.join(",")}#your-text`}
-          className="inline-block rounded-full bg-fg text-canvas px-5 py-3 text-sm mb-10"
-        >
-          {c.slug === "kokoro-vs-xtts-v2"
-            ? "Try Kokoro with your own text →"
-            : "Compare your own text →"}
-        </Link>
+        <CustomComparison initialModels={c.ids} />
         <h2 className="text-2xl font-semibold mb-4">Practical differences</h2>
         <div className="overflow-x-auto border border-border rounded-xl">
           <table className="w-full text-sm">

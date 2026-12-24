@@ -1,0 +1,70 @@
+{
+  "/samples/chatterbox/default/numbers.wav": {
+    "label": "misread",
+    "heard": "On March 4, 2025, the team raised 4.2 million at a 38% margin"
+  },
+  "/samples/parler-tts/clear-female/numbers.wav": {
+    "label": "misread",
+    "heard": "On workshop 5th, the team raised, the team raised albabelle muyen at an abel margin"
+  },
+  "/samples/parler-tts/deep-male/numbers.wav": {
+    "label": "misread",
+    "heard": "On March 2nd, the team raised $0.5 million out of 8th margin"
+  },
+  "/samples/parler-tts/warm-female/neutral.wav": {
+    "label": "misread",
+    "heard": "Quick brown fox jumps over the lazy dog near the rib bank"
+  },
+  "/samples/parler-tts/warm-female/numbers.wav": {
+    "label": "misread",
+    "heard": "On March the mecca, they awoke and the team raised $0.7 million at a deep backup margin"
+  },
+  "/samples/parler-tts/newscaster/numbers.wav": {
+    "label": "misread",
+    "heard": "On March 8th, the team raised the Wukimillion at a book margin"
+  },
+  "/samples/parler-tts/friendly-male/numbers.wav": {
+    "label": "misread",
+    "heard": "on March. I think the team raised the flycop of the Union at a Vienna margin"
+  },
+  "/samples/melotts/default/neutral.wav": {
+    "label": "misread",
+    "heard": "The quick brown fox jumps over the lazy top near the riverbank"
+  },
+  "/samples/melotts/default/numbers.wav": {
+    "label": "misread",
+    "heard": "On March 14, 2025, the team raised $4.02 million at a 38 margin"
+  },
+  "/samples/openvoice-v2/default/numbers.wav": {
+    "label": "misread",
+    "heard": "On March 14, 2025, the team raised $4.2 million at a 38 margin"
+  },
+  "/samples/spark-tts/default/neutral.wav": {
+    "label": "misread",
+    "heard": "The quick, round fox jumps over the lazy dog where the riverbank"
+  },
+  "/samples/spark-tts/default/numbers.wav": {
+    "label": "misread",
+    "heard": "On March 14, 2025, the team raised $4 billion at a 38% margin"
+  },
+  "/samples/zonos/reference/numbers.wav": {
+    "label": "misread",
+    "heard": "On March 14th, 2025, the team raised $4.02 million at a 38% margin"
+  },
+  "/samples/bark/en_speaker_9/neutral.wav": {
+    "label": "extra words",
+    "heard": "And the quick brown fox jumps over the lazy dog near the riverbank"
+  },
+  "/samples/bark/en_speaker_9/emotional.wav": {
+    "label": "extra words",
+    "heard": "And I can't believe you actually did it. This is incredible"
+  },
+  "/samples/vibevoice/default/neutral.mp3": {
+    "label": "extra words",
+    "heard": "Forks will fit as the quick brown fox jumps over the lazy dog near the river bank"
+  },
+  "/samples/moss-tts-nano/default/emotional.wav": {
+    "label": "extra words",
+    "heard": "I can't believe you actually did it. This is incredible. These incredible"
+  }
+}

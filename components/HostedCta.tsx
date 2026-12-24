@@ -11,45 +11,52 @@ export default function HostedCta({
   modelId?: string;
 }) {
   const available = GENERATION_MODELS.some((m) => m.id === modelId);
+  const narration = !available || modelId === "kokoro-82m";
+  const destination = `${CLOUD_URL}${narration ? "/studio/voiceover" : "/studio"}${available ? `?model=${encodeURIComponent(modelId!)}` : ""}`;
   return (
     <div className="bg-highlight-soft border border-highlight/25 rounded-xl p-5">
       <p className="text-xs font-semibold uppercase tracking-wider text-highlight mb-2">
         OpenSpeech Cloud · Paid studio
       </p>
       <h2 className="text-lg font-semibold mb-2">
-        {available
+        {available && !narration
           ? `Create speech with ${modelName}`
-          : "Find your voice in the studio"}
+          : "Finish your script as one MP3 or WAV"}
       </h2>
       <p className="text-sm text-fg-muted mb-4">
-        {available
-          ? "Use prepaid credits to turn your English script into speech. See the price before generating, then listen and download."
-          : `${GENERATION_MODELS.length} verified open and premium models are available through Replicate. This model is not currently hosted in Cloud.`}
+        {available && !narration
+          ? "Create an English recording with this model’s hosted preset. The studio shows the preset and price before generation; directory sample voices may differ."
+          : modelId && !available
+            ? `${modelName ?? "This model"} is not currently hosted in Cloud. For paid English narration, choose a Kokoro voice instead, review your paragraph quote and export one MP3 or WAV. Voice cloning and custom reference voices are not available there.`
+            : "Choose one of eight Kokoro voices, edit your script in paragraphs and review the total before recording. Download a combined MP3 or WAV; no software setup required."}
       </p>
       <TrackedLink
-        href={`${CLOUD_URL}/studio?utm_source=directory&utm_medium=referral${available ? `&model=${encodeURIComponent(modelId!)}` : ""}`}
-        model={modelId}
+        href={destination}
+        model={available ? modelId : "kokoro-82m"}
         className="inline-flex rounded-full bg-fg text-canvas px-4 py-2.5 text-sm font-medium"
       >
-        Open the speech studio →
+        {narration ? "Create a paid voiceover →" : `Use ${modelName ?? "this model"} in the paid studio →`}
       </TrackedLink>
       <p className="text-xs text-fg-muted mt-3">
         Prepaid credits from $5 · No free generation allowance · Model-specific
         limits.
       </p>
-      <div className="border-t border-highlight/20 mt-5 pt-4">
+      <details className="border-t border-highlight/20 mt-5 pt-4">
+        <summary className="cursor-pointer text-sm font-medium">
+          Need an unavailable capability?
+        </summary>
         <p className="text-sm font-medium mb-3">
           {modelName && !available
             ? `Want hosted ${modelName}?`
             : "Need higher limits?"}
         </p>
         <WaitlistForm model={modelId} />
-      </div>
+      </details>
       <Link
         href="/calculator"
         className="inline-block mt-3 text-xs text-fg-muted underline"
       >
-        Compare other hosting costs
+        Price your recording
       </Link>
     </div>
   );

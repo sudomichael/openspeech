@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Model } from "@/lib/types";
 import { hasSamples } from "@/lib/data";
+import { paidWorkGroup } from "@/lib/paid-work";
 import ModelCard from "./ModelCard";
 import Filters, { type FilterState } from "./Filters";
 import { useCompare } from "./CompareProvider";
@@ -34,6 +35,7 @@ export default function ModelGrid({ models }: { models: Model[] }) {
       if (state.query && !`${m.name} ${m.tagline} ${m.category} ${m.voices.map(v => v.name).join(" ")}`.toLowerCase().includes(state.query.toLowerCase().trim())) return false;
       if (state.samplesOnly && !hasSamples(m)) return false;
       if (state.license && m.license !== state.license) return false;
+      if (state.commercial && paidWorkGroup(m) !== state.commercial) return false;
       if (state.maxVram !== null && (m.vram_gb === null || m.vram_gb > state.maxVram)) return false;
       if (state.voiceCloning && !m.voice_cloning) return false;
       if (state.streaming && !m.streaming) return false;

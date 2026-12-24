@@ -1,0 +1,463 @@
+{
+  "version": "2026-09-20.1",
+  "currency": "usd",
+  "centsPerCredit": 1,
+  "maxTextBytes": 4000,
+  "models": [
+    {
+      "id": "kokoro-82m",
+      "name": "Kokoro-82M",
+      "voice": "Bella",
+      "defaultVoice": "af_bella",
+      "voices": [
+        {
+          "id": "af_bella",
+          "name": "Bella",
+          "accent": "American English"
+        },
+        {
+          "id": "af_nicole",
+          "name": "Nicole",
+          "accent": "American English"
+        },
+        {
+          "id": "am_michael",
+          "name": "Michael",
+          "accent": "American English"
+        },
+        {
+          "id": "am_adam",
+          "name": "Adam",
+          "accent": "American English"
+        },
+        {
+          "id": "bf_emma",
+          "name": "Emma",
+          "accent": "British English"
+        },
+        {
+          "id": "bm_george",
+          "name": "George",
+          "accent": "British English"
+        },
+        {
+          "id": "af_sky",
+          "name": "Sky",
+          "accent": "American English"
+        },
+        {
+          "id": "am_onyx",
+          "name": "Onyx",
+          "accent": "American English"
+        }
+      ],
+      "settings": {
+        "speed": 1
+      },
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 2000,
+      "creditsPer1000": 2,
+      "minimumCredits": 1,
+      "format": "wav",
+      "source": "https://replicate.com/jaaari/kokoro-82m",
+      "providerVersion": "f559560eb822dc509045f3921a1921234918b91739db4bf3daab2169b71c7a13"
+    },
+    {
+      "id": "chatterbox-turbo",
+      "name": "Chatterbox Turbo",
+      "voice": "Andy",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Andy",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 500,
+      "creditsPer1000": 12,
+      "minimumCredits": 2,
+      "format": "wav",
+      "source": "https://replicate.com/resemble-ai/chatterbox-turbo",
+      "providerVersion": "95c87b883ff3e842a1643044dff67f9d204f70a80228f24ff64bffe4a4b917d4"
+    },
+    {
+      "id": "orpheus-tts",
+      "name": "Orpheus TTS",
+      "voice": "Tara",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Tara",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 300,
+      "creditsPer1000": 40,
+      "minimumCredits": 30,
+      "format": "wav",
+      "source": "https://replicate.com/lucataco/orpheus-3b-0.1-ft",
+      "providerVersion": "79f2a473e6a9720716a473d9b2f2951437dbf91dc02ccb7079fb3d89b881207f"
+    },
+    {
+      "id": "qwen3-tts",
+      "name": "Qwen3-TTS",
+      "voice": "Serena",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Serena",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 1000,
+      "creditsPer1000": 10,
+      "minimumCredits": 2,
+      "format": "wav",
+      "source": "https://replicate.com/qwen/qwen3-tts",
+      "providerVersion": "d490a561cf1171a8dc3d96d1e57efffea7dd34607148bb641f3d9de4e38c472e"
+    },
+    {
+      "id": "chatterbox",
+      "name": "Chatterbox",
+      "voice": "Default",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Default",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 1000,
+      "creditsPer1000": 30,
+      "minimumCredits": 10,
+      "format": "wav",
+      "source": "https://replicate.com/resemble-ai/chatterbox",
+      "providerVersion": "1b8422bc49635c20d0a84e387ed20879c0dd09254ecdb4e75dc4bec10ff94e97"
+    },
+    {
+      "id": "chatterbox-multilingual",
+      "name": "Chatterbox Multilingual",
+      "voice": "English default",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "English default",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 300,
+      "creditsPer1000": 40,
+      "minimumCredits": 10,
+      "format": "wav",
+      "source": "https://replicate.com/resemble-ai/chatterbox-multilingual",
+      "providerVersion": "9cfba4c265e685f840612be835424f8c33bdee685d7466ece7684b0d9d4c0b1c"
+    },
+    {
+      "id": "csm-1b",
+      "name": "Sesame CSM 1B",
+      "voice": "Speaker 0",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Speaker 0",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 200,
+      "creditsPer1000": 60,
+      "minimumCredits": 20,
+      "format": "wav",
+      "source": "https://replicate.com/lucataco/csm-1b",
+      "providerVersion": "3e59b10a9894c54ae5f2fc0347e3a2f5c82f0574407e53a7d9f76ec7c502ad03"
+    },
+    {
+      "id": "parler-tts",
+      "name": "Parler TTS",
+      "voice": "Warm narrator",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Warm narrator",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 300,
+      "creditsPer1000": 50,
+      "minimumCredits": 20,
+      "format": "wav",
+      "source": "https://replicate.com/cjwbw/parler-tts",
+      "providerVersion": "bf38249a8cc143b97b5108570d1c81b8321881dd91fe7837877e7dfa3a0fad27"
+    },
+    {
+      "id": "pheme",
+      "name": "Pheme",
+      "voice": "Male preset",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Male preset",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 300,
+      "creditsPer1000": 50,
+      "minimumCredits": 30,
+      "format": "wav",
+      "source": "https://replicate.com/lucataco/pheme",
+      "providerVersion": "f307b9d2b9966608aec791d4a741dc3806f95d9eb92300fdcefeb9aecd4594cd"
+    },
+    {
+      "id": "inworld-realtime-tts-2",
+      "name": "Inworld Realtime TTS 2",
+      "voice": "Ashley",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Ashley",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 2000,
+      "creditsPer1000": 20,
+      "minimumCredits": 5,
+      "format": "wav",
+      "source": "https://replicate.com/inworld/realtime-tts-2",
+      "providerVersion": "ff2e08e7e058fa4d45e2179da92a390e2d7803f879542136c3deb7d6c809181b"
+    },
+    {
+      "id": "inworld-realtime-tts-1.5-mini",
+      "name": "Inworld TTS 1.5 Mini",
+      "voice": "Ashley",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Ashley",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 2000,
+      "creditsPer1000": 20,
+      "minimumCredits": 5,
+      "format": "wav",
+      "source": "https://replicate.com/inworld/realtime-tts-1.5-mini",
+      "providerVersion": "787e87b8a178054348a86663750877f97187237604ad294931b6447c3d3f680c"
+    },
+    {
+      "id": "inworld-realtime-tts-1.5-max",
+      "name": "Inworld TTS 1.5 Max",
+      "voice": "Ashley",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Ashley",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 2000,
+      "creditsPer1000": 20,
+      "minimumCredits": 5,
+      "format": "wav",
+      "source": "https://replicate.com/inworld/realtime-tts-1.5-max",
+      "providerVersion": "4a2e51066a48d694207736b7598590ac44a8c780d3ee50147951c5ddf3e52e1d"
+    },
+    {
+      "id": "minimax-speech-2.8-hd",
+      "name": "MiniMax Speech 2.8 HD",
+      "voice": "Wise lady",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Wise lady",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 2000,
+      "creditsPer1000": 30,
+      "minimumCredits": 5,
+      "format": "wav",
+      "source": "https://replicate.com/minimax/speech-2.8-hd",
+      "providerVersion": "0e4b9c04c2cc34e0d36468f6efc05c4e71835e9acbf1c249a0d8a1a903384c9b"
+    },
+    {
+      "id": "minimax-speech-2.8-turbo",
+      "name": "MiniMax Speech 2.8 Turbo",
+      "voice": "Wise lady",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Wise lady",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 2000,
+      "creditsPer1000": 20,
+      "minimumCredits": 5,
+      "format": "wav",
+      "source": "https://replicate.com/minimax/speech-2.8-turbo",
+      "providerVersion": "5525c705c8fa70fd49fcb12b231c6d0e872437c82620bc4d51e64c0c5017ecfe"
+    },
+    {
+      "id": "elevenlabs-v3",
+      "name": "ElevenLabs v3",
+      "voice": "Rachel",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Rachel",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 2000,
+      "creditsPer1000": 50,
+      "minimumCredits": 5,
+      "format": "mp3",
+      "source": "https://replicate.com/elevenlabs/v3",
+      "providerVersion": "7611845fe3de62dc322513b8bdc81b785cb730417a015093f6356f2a89fa3e73"
+    },
+    {
+      "id": "elevenlabs-flash-v2.5",
+      "name": "ElevenLabs Flash v2.5",
+      "voice": "Rachel",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Rachel",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 2000,
+      "creditsPer1000": 25,
+      "minimumCredits": 5,
+      "format": "mp3",
+      "source": "https://replicate.com/elevenlabs/flash-v2.5",
+      "providerVersion": "c9f3ebca6f2a684a2a3487271f640c389597d45c6c474db6b03fb9da0a26a47d"
+    },
+    {
+      "id": "elevenlabs-turbo-v2.5",
+      "name": "ElevenLabs Turbo v2.5",
+      "voice": "Rachel",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Rachel",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 2000,
+      "creditsPer1000": 25,
+      "minimumCredits": 5,
+      "format": "mp3",
+      "source": "https://replicate.com/elevenlabs/turbo-v2.5",
+      "providerVersion": "bdab64445fa0fb0ade1c2ae20d00f3024104afe3ff8b4572fc487de30fb24bf0"
+    },
+    {
+      "id": "elevenlabs-v2-multilingual",
+      "name": "ElevenLabs Multilingual v2",
+      "voice": "Rachel",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Rachel",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 2000,
+      "creditsPer1000": 50,
+      "minimumCredits": 5,
+      "format": "mp3",
+      "source": "https://replicate.com/elevenlabs/v2-multilingual",
+      "providerVersion": "cc1c55e63c927e79a35f5807accbf172051f2b21effe1db532cf8c907cc68d57"
+    },
+    {
+      "id": "gemini-3.1-flash-tts",
+      "name": "Gemini 3.1 Flash TTS",
+      "voice": "Kore",
+      "defaultVoice": "preset",
+      "voices": [
+        {
+          "id": "preset",
+          "name": "Kore",
+          "accent": "English preset"
+        }
+      ],
+      "settings": {},
+      "language": "en",
+      "inputMode": "preset",
+      "maxCharacters": 1000,
+      "creditsPer1000": 30,
+      "minimumCredits": 15,
+      "format": "wav",
+      "source": "https://replicate.com/google/gemini-3.1-flash-tts",
+      "providerVersion": "e165f56d71b9186f64153d2c71036f69284e767b5c770abdbe08531d4d84c6ef"
+    }
+  ]
+}

@@ -22,7 +22,6 @@ export default function CompareLeaders({ models }: Props) {
 
   return (
     <div className="relative overflow-hidden border border-border bg-surface rounded-xl p-6 sm:p-8">
-      <div className="absolute inset-0 grain opacity-30 pointer-events-none" />
       <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <div className="text-[11px] font-semibold uppercase tracking-wider text-highlight mb-1.5">

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { Model } from "@/lib/types";
 import { hasSamples } from "@/lib/data";
+import { paidWork } from "@/lib/paid-work";
 import SamplePlayer from "./SamplePlayer";
 import { ArrowRight } from "./Icons";
 
@@ -35,15 +36,15 @@ export default function ModelCard({
   const [voiceId, setVoiceId] = useState(model.default_voice);
   const voice = model.voices.find((v) => v.id === voiceId) ?? model.voices[0];
   const color = CATEGORY_COLORS[model.category] ?? "bg-zinc-400";
+  const paid = paidWork(model);
   const hasMultipleVoices = model.voices.length > 1;
-  const commercial = !/non-commercial|cc.*nc|restricted|research|cpml|bilibili|require review|llama/i.test(model.license);
 
   return (
     <div
       className={`group relative flex flex-col bg-surface border rounded-xl overflow-hidden transition-all duration-200 ${
         selected
           ? "border-accent shadow-[0_0_0_3px_var(--accent-soft)]"
-          : "border-border hover:border-border-strong hover:shadow-md hover:shadow-black/5 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
+          : "border-border hover:border-border-strong"
       }`}
     >
       {selectable && (
@@ -67,7 +68,7 @@ export default function ModelCard({
       {model.added_at && <p className="px-5 pt-3 text-[11px] text-highlight">Added {model.added_at} · {hasSamples(model) ? "Listen below" : "Samples pending"}</p>}
       {/* Hero: audio is the product */}
       <div className="bg-surface-2/60 px-5 pt-5 pb-4 border-b border-border">
-        <div className="flex items-center justify-between gap-2 mb-1.5">
+        <div className={`flex items-center justify-between gap-2 mb-1.5 ${selectable ? "pr-9" : ""}`}>
           <Link
             href={`/models/${model.id}`}
             className="flex items-center gap-2 min-w-0 hover:underline decoration-fg-subtle underline-offset-2"
@@ -94,6 +95,7 @@ export default function ModelCard({
             <span className="text-[11px] text-fg-subtle">{voice.name}</span>
           )}
         </div>
+        <p className="mb-1 text-[12px]"><a href={paid.source} title={paid.reason} className="font-medium underline decoration-border underline-offset-2 hover:decoration-fg">{paid.label}</a></p>
         <p className="text-[12px] text-fg-muted leading-snug line-clamp-1 mb-3">
           {model.tagline}
         </p>
@@ -110,7 +112,6 @@ export default function ModelCard({
 
       {/* Capability tags — positives only, plus specs */}
       <div className="px-5 py-3 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[11px]">
-        {commercial && <Tag>Commercial</Tag>}
         {model.voice_cloning && <Tag>Cloning</Tag>}
         {model.streaming && <Tag>Streaming</Tag>}
         {model.vram_gb === 0 && <Tag>CPU</Tag>}
@@ -140,4 +141,3 @@ function Tag({ children }: { children: React.ReactNode }) {
     </span>
   );
 }
-

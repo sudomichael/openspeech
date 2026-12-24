@@ -19,7 +19,7 @@ We **do not** accept:
 - Wrappers around proprietary models (e.g. an "open source" client for ElevenLabs)
 - Models whose weights are gated behind manual approval, application forms, or non-public hosting
 
-If you're not sure, open an issue and ask before doing the work.
+If you're not sure, [ask us](https://app.openspeech.dev/help) before doing the work.
 
 ## Adding a model
 
@@ -103,7 +103,7 @@ These three scripts are fixed. Don't paraphrase, don't translate, don't substitu
 - File size: < 2 MB each (re-encode if needed)
 - **No post-processing** — submit the raw model output
 
-You can generate the samples however you want: local install, Colab, Modal, Replicate, the author's hosted demo. If the model is on Replicate, the maintainers have a script (`scripts/generate-replicate.ts`) you can use, but it's not required for your PR.
+You can generate the samples however you want: local install, Colab, Modal, Replicate, the author's hosted demo. If the model is on Replicate, you can use `scripts/generate-replicate.ts` with your own Replicate token, but it is not required for your PR.
 
 ### 3. Opening the PR
 
@@ -126,7 +126,7 @@ PRs missing any of the above will be asked for more info before review.
 
 ## Questions
 
-[Open an issue](https://github.com/sudomichael/openspeech/issues/new/choose) — we're happy to help.
+[Write to us](https://app.openspeech.dev/help). The message reaches us directly.
 
 ## Keeping the catalog current
 

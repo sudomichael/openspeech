@@ -19,6 +19,10 @@ export type Editorial = {
 };
 
 export type Model = {
+  /** What a visitor should know about recordings we took down. */
+  samples_note?: string;
+  commercial_use?: "permissive" | "conditional" | "noncommercial" | "unreviewed" | "unresolved";
+  license_review?: { checked_at: string; code: string; weights: string; notes: string; sources: string[]; checkpoint?: string | null; weight_revision?: string | null };
   id: string;
   name: string;
   tagline: string;

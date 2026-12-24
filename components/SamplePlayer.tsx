@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { PauseIcon, PlayIcon } from "./Icons";
 import { track, sampleProperties } from "@/lib/analytics";
 import { claimPlayback } from "@/lib/audio-bus";
+import { recordingNote } from "@/lib/recording-notes";
 
 type Props = {
   src: string | null;
@@ -71,7 +72,7 @@ function Player({
         className={`inline-flex items-center gap-2 rounded-full border border-dashed border-border px-3 ${
           variant === "compact" ? "h-7 text-[11px]" : "h-8 text-xs"
         } text-fg-subtle cursor-not-allowed`}
-        title="Sample not generated yet"
+        title="No recording"
       >
         <span className="w-1.5 h-1.5 rounded-full bg-fg-subtle/40" />
         {label}
@@ -79,6 +80,7 @@ function Player({
     );
   }
 
+  const note = recordingNote(src);
   const isCompact = variant === "compact";
   const sizeClass = isCompact ? "h-7 text-[11px] pr-3 pl-1" : "h-8 text-xs pr-3.5 pl-1";
   const iconSize = isCompact ? "w-5 h-5" : "w-6 h-6";
@@ -86,8 +88,8 @@ function Player({
   return (
     <button
       onClick={toggle}
-      aria-label={`${playing ? "Pause" : "Play"} ${label}`}
-      title={error ? "Playback failed. Click to retry." : undefined}
+      aria-label={`${playing ? "Pause" : "Play"} ${label}${note ? `, ${note.label}` : ""}`}
+      title={error ? "Playback failed. Click to retry." : note ? `An automatic check heard: “${note.heard}”` : undefined}
       className={`group inline-flex items-center gap-2 rounded-full border ${sizeClass} relative overflow-hidden transition-colors ${
         playing || loading
           ? "border-accent bg-accent-soft text-fg"
@@ -106,7 +108,7 @@ function Player({
       >
         {playing ? <PauseIcon className="w-3 h-3" /> : <PlayIcon className="w-3 h-3" />}
       </span>
-      <span className="relative font-medium tracking-tight">{error ? `${label} · Retry` : label}</span>
+      <span className="relative font-medium tracking-tight">{error ? `${label} · Retry` : label}{note && !error && <span className="font-normal text-fg-muted"> · {note.label}</span>}</span>
       <audio
         ref={audioRef}
         src={src}

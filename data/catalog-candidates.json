@@ -1,107 +1,115 @@
 {
-  "checked_at": "2026-09-14",
+  "checked_at": "2026-09-20T01:45:04.177Z",
   "candidates": [
     {
       "id": "nari-labs/Dia-1.6B",
       "url": "https://huggingface.co/nari-labs/Dia-1.6B",
       "updated": "2025-06-01T13:13:54.000Z",
-      "downloads": 29012,
-      "likes": 2909,
+      "downloads": 28978,
+      "likes": 2911,
       "license": "apache-2.0"
     },
     {
       "id": "microsoft/VibeVoice-1.5B",
       "url": "https://huggingface.co/microsoft/VibeVoice-1.5B",
       "updated": "2026-01-22T07:22:28.000Z",
-      "downloads": 400836,
-      "likes": 2482,
+      "downloads": 482056,
+      "likes": 2486,
       "license": "mit"
     },
     {
       "id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
       "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
       "updated": "2026-01-29T08:00:54.000Z",
-      "downloads": 2601762,
-      "likes": 1965,
-      "license": "apache-2.0"
-    },
-    {
-      "id": "openbmb/VoxCPM2",
-      "url": "https://huggingface.co/openbmb/VoxCPM2",
-      "updated": "2026-08-18T07:37:17.000Z",
-      "downloads": 383884,
-      "likes": 1607,
+      "downloads": 2583266,
+      "likes": 1979,
       "license": "apache-2.0"
     },
     {
       "id": "microsoft/VibeVoice-Realtime-0.5B",
       "url": "https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B",
       "updated": "2025-12-12T15:35:46.000Z",
-      "downloads": 416821,
-      "likes": 1285,
+      "downloads": 332877,
+      "likes": 1288,
       "license": "mit"
+    },
+    {
+      "id": "SWivid/F5-TTS",
+      "url": "https://huggingface.co/SWivid/F5-TTS",
+      "updated": "2025-03-21T05:05:00.000Z",
+      "downloads": 948902,
+      "likes": 1207,
+      "license": "cc-by-nc-4.0"
     },
     {
       "id": "Supertone/supertonic-3",
       "url": "https://huggingface.co/Supertone/supertonic-3",
       "updated": "2026-05-18T08:59:01.000Z",
-      "downloads": 30050,
-      "likes": 959,
+      "downloads": 28646,
+      "likes": 966,
       "license": "openrail"
+    },
+    {
+      "id": "openbmb/VoxCPM-0.5B",
+      "url": "https://huggingface.co/openbmb/VoxCPM-0.5B",
+      "updated": "2026-08-18T03:06:29.000Z",
+      "downloads": 4386,
+      "likes": 821,
+      "license": "apache-2.0"
     },
     {
       "id": "fishaudio/fish-speech-1.5",
       "url": "https://huggingface.co/fishaudio/fish-speech-1.5",
       "updated": "2025-03-25T10:07:44.000Z",
-      "downloads": 4125,
-      "likes": 774,
+      "downloads": 3978,
+      "likes": 775,
       "license": "cc-by-nc-sa-4.0"
     },
     {
       "id": "bosonai/higgs-tts-3-4b",
       "url": "https://huggingface.co/bosonai/higgs-tts-3-4b",
       "updated": "2026-09-04T00:12:39.000Z",
-      "downloads": 156456,
-      "likes": 763,
+      "downloads": 97854,
+      "likes": 767,
       "license": "other"
     },
     {
       "id": "canopylabs/orpheus-3b-0.1-ft",
       "url": "https://huggingface.co/canopylabs/orpheus-3b-0.1-ft",
       "updated": "2025-05-06T17:40:48.000Z",
-      "downloads": 228313,
-      "likes": 734,
+      "downloads": 209600,
+      "likes": 735,
       "license": "apache-2.0"
     },
     {
       "id": "fishaudio/s1-mini",
       "url": "https://huggingface.co/fishaudio/s1-mini",
       "updated": "2026-02-06T12:49:42.000Z",
-      "downloads": 2130,
-      "likes": 709,
+      "downloads": 2144,
+      "likes": 717,
       "license": "cc-by-nc-sa-4.0"
-    },
-    {
-      "id": "bosonai/higgs-tts-2-3b-base",
-      "url": "https://huggingface.co/bosonai/higgs-tts-2-3b-base",
-      "updated": "2026-06-25T16:58:29.000Z",
-      "downloads": 352693,
-      "likes": 693,
-      "license": "other"
     },
     {
       "id": "BreezeBlue/Breeze-TTS-2",
       "url": "https://huggingface.co/BreezeBlue/Breeze-TTS-2",
       "updated": "2026-09-09T18:59:45.000Z",
-      "downloads": 9416,
-      "likes": 547,
+      "downloads": 11480,
+      "likes": 590,
       "license": "other"
+    },
+    {
+      "id": "myshell-ai/OpenVoiceV2",
+      "url": "https://huggingface.co/myshell-ai/OpenVoiceV2",
+      "updated": "2024-12-24T19:19:30.000Z",
+      "downloads": 0,
+      "likes": 505,
+      "license": "mit"
     },
     {
       "id": "fishaudio/fish-speech-1.4",
       "url": "https://huggingface.co/fishaudio/fish-speech-1.4",
       "updated": "2024-11-05T03:56:00.000Z",
-      "downloads": 377,
+      "downloads": 365,
       "likes": 460,
       "license": "cc-by-nc-sa-4.0"
     },
@@ -109,55 +117,63 @@
       "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
       "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
       "updated": "2026-01-29T08:04:19.000Z",
-      "downloads": 302862,
-      "likes": 411,
+      "downloads": 280044,
+      "likes": 421,
       "license": "apache-2.0"
     },
     {
       "id": "Edge0/Audio8-TTS-Preview-0.6b",
       "url": "https://huggingface.co/Edge0/Audio8-TTS-Preview-0.6b",
       "updated": "2026-08-19T07:10:30.000Z",
-      "downloads": 8916,
-      "likes": 402,
+      "downloads": 8139,
+      "likes": 405,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "openbmb/VoxCPM1.5",
+      "url": "https://huggingface.co/openbmb/VoxCPM1.5",
+      "updated": "2026-08-18T03:06:26.000Z",
+      "downloads": 4661,
+      "likes": 362,
       "license": "apache-2.0"
     },
     {
       "id": "ai4bharat/indic-parler-tts",
       "url": "https://huggingface.co/ai4bharat/indic-parler-tts",
       "updated": "2025-09-24T06:25:30.000Z",
-      "downloads": 341167,
-      "likes": 333,
+      "downloads": 306559,
+      "likes": 344,
       "license": "apache-2.0"
     },
     {
       "id": "ResembleAI/Dramabox",
       "url": "https://huggingface.co/ResembleAI/Dramabox",
       "updated": "2026-05-13T16:39:38.000Z",
-      "downloads": 232,
+      "downloads": 222,
       "likes": 318,
       "license": "other"
+    },
+    {
+      "id": "ekwek/Soprano-80M",
+      "url": "https://huggingface.co/ekwek/Soprano-80M",
+      "updated": "2026-01-14T18:11:17.000Z",
+      "downloads": 232,
+      "likes": 312,
+      "license": "apache-2.0"
     },
     {
       "id": "fishaudio/fish-agent-v0.1-3b",
       "url": "https://huggingface.co/fishaudio/fish-agent-v0.1-3b",
       "updated": "2024-11-01T16:39:56.000Z",
-      "downloads": 74,
+      "downloads": 67,
       "likes": 275,
       "license": "cc-by-nc-sa-4.0"
-    },
-    {
-      "id": "onnx-community/Kokoro-82M-v1.0-ONNX",
-      "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
-      "updated": "2025-02-08T12:15:27.000Z",
-      "downloads": 763697,
-      "likes": 261,
-      "license": "apache-2.0"
     },
     {
       "id": "HumeAI/tada-1b",
       "url": "https://huggingface.co/HumeAI/tada-1b",
       "updated": "2026-03-17T18:08:47.000Z",
-      "downloads": 7410,
+      "downloads": 7458,
       "likes": 241,
       "license": "llama3.2"
     },
@@ -165,79 +181,55 @@
       "id": "maya-research/Veena",
       "url": "https://huggingface.co/maya-research/Veena",
       "updated": "2025-10-05T06:17:53.000Z",
-      "downloads": 14934,
+      "downloads": 13599,
       "likes": 240,
       "license": "apache-2.0"
+    },
+    {
+      "id": "ai4bharat/IndicF5",
+      "url": "https://huggingface.co/ai4bharat/IndicF5",
+      "updated": "2026-03-03T03:06:36.000Z",
+      "downloads": 28851,
+      "likes": 232,
+      "license": "mit"
     },
     {
       "id": "hexgrad/Kokoro-82M-v1.1-zh",
       "url": "https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh",
       "updated": "2025-03-04T05:39:52.000Z",
-      "downloads": 20942,
-      "likes": 227,
+      "downloads": 22128,
+      "likes": 230,
       "license": "apache-2.0"
     },
     {
       "id": "Edge0/Audio8-TTS-Preview-0.1b",
       "url": "https://huggingface.co/Edge0/Audio8-TTS-Preview-0.1b",
       "updated": "2026-08-25T14:00:10.000Z",
-      "downloads": 8702,
-      "likes": 219,
+      "downloads": 8536,
+      "likes": 224,
       "license": "other"
-    },
-    {
-      "id": "nvidia/magpie_tts_multilingual_357m",
-      "url": "https://huggingface.co/nvidia/magpie_tts_multilingual_357m",
-      "updated": "2026-09-09T17:14:42.000Z",
-      "downloads": 6749,
-      "likes": 216,
-      "license": "other"
-    },
-    {
-      "id": "tencent/AuK",
-      "url": "https://huggingface.co/tencent/AuK",
-      "updated": "2026-09-10T02:54:12.000Z",
-      "downloads": 1928,
-      "likes": 213,
-      "license": "mit"
-    },
-    {
-      "id": "ai4bharat/IndicF5",
-      "url": "https://huggingface.co/ai4bharat/IndicF5",
-      "updated": "2026-03-03T03:06:36.000Z",
-      "downloads": 27758,
-      "likes": 212,
-      "license": "mit"
-    },
-    {
-      "id": "fishaudio/fish-speech-1.2",
-      "url": "https://huggingface.co/fishaudio/fish-speech-1.2",
-      "updated": "2024-07-02T04:31:26.000Z",
-      "downloads": 135,
-      "likes": 210,
-      "license": "cc-by-nc-sa-4.0"
     },
     {
       "id": "IndexTeam/IndexTTS-2.5",
       "url": "https://huggingface.co/IndexTeam/IndexTTS-2.5",
       "updated": "2026-08-12T07:23:44.000Z",
-      "downloads": 14613,
-      "likes": 204,
+      "downloads": 13880,
+      "likes": 212,
       "license": "other"
     },
     {
-      "id": "nari-labs/Dia2-2B",
-      "url": "https://huggingface.co/nari-labs/Dia2-2B",
-      "updated": "2025-12-01T07:48:51.000Z",
-      "downloads": 2622,
-      "likes": 186,
-      "license": "apache-2.0"
+      "id": "fishaudio/fish-speech-1.2",
+      "url": "https://huggingface.co/fishaudio/fish-speech-1.2",
+      "updated": "2024-07-02T04:31:26.000Z",
+      "downloads": 130,
+      "likes": 210,
+      "license": "cc-by-nc-sa-4.0"
     },
     {
       "id": "Soul-AILab/SoulX-Singer",
       "url": "https://huggingface.co/Soul-AILab/SoulX-Singer",
       "updated": "2026-03-13T03:43:34.000Z",
-      "downloads": 1418,
+      "downloads": 1467,
       "likes": 176,
       "license": "apache-2.0"
     },
@@ -245,56 +237,56 @@
       "id": "canopylabs/orpheus-3b-0.1-pretrained",
       "url": "https://huggingface.co/canopylabs/orpheus-3b-0.1-pretrained",
       "updated": "2025-03-19T19:00:00.000Z",
-      "downloads": 2152,
+      "downloads": 1945,
       "likes": 173,
-      "license": "apache-2.0"
-    },
-    {
-      "id": "nari-labs/Dia-1.6B-0626",
-      "url": "https://huggingface.co/nari-labs/Dia-1.6B-0626",
-      "updated": "2025-07-03T14:45:09.000Z",
-      "downloads": 13764,
-      "likes": 134,
       "license": "apache-2.0"
     },
     {
       "id": "audio-cpp/audio.cpp-gguf",
       "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf",
-      "updated": "2026-09-14T01:09:58.000Z",
-      "downloads": 3480168,
-      "likes": 134,
+      "updated": "2026-09-17T16:50:20.000Z",
+      "downloads": 4266814,
+      "likes": 157,
       "license": "other"
+    },
+    {
+      "id": "nari-labs/Dia-1.6B-0626",
+      "url": "https://huggingface.co/nari-labs/Dia-1.6B-0626",
+      "updated": "2025-07-03T14:45:09.000Z",
+      "downloads": 13382,
+      "likes": 134,
+      "license": "apache-2.0"
     },
     {
       "id": "phasefield-audio/Irodori-TTS-v4.1-Anime",
       "url": "https://huggingface.co/phasefield-audio/Irodori-TTS-v4.1-Anime",
       "updated": "2026-09-04T14:44:26.000Z",
       "downloads": 0,
-      "likes": 117,
+      "likes": 122,
       "license": "mit"
-    },
-    {
-      "id": "OpenMOSS-Team/MOSS-TTS-Realtime",
-      "url": "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Realtime",
-      "updated": "2026-07-27T14:32:11.000Z",
-      "downloads": 16434,
-      "likes": 107,
-      "license": "apache-2.0"
     },
     {
       "id": "Thomcles/Chatterbox-TTS-Persian-Farsi",
       "url": "https://huggingface.co/Thomcles/Chatterbox-TTS-Persian-Farsi",
       "updated": "2026-05-22T07:14:04.000Z",
       "downloads": 0,
-      "likes": 106,
+      "likes": 112,
       "license": "cc-by-nc-4.0"
+    },
+    {
+      "id": "OpenMOSS-Team/MOSS-TTS-Realtime",
+      "url": "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Realtime",
+      "updated": "2026-07-27T14:32:11.000Z",
+      "downloads": 13179,
+      "likes": 107,
+      "license": "apache-2.0"
     },
     {
       "id": "FunAudioLLM/CosyVoice2-0.5B",
       "url": "https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B",
       "updated": "2026-05-31T03:10:15.000Z",
-      "downloads": 4323,
-      "likes": 91,
+      "downloads": 4515,
+      "likes": 92,
       "license": "apache-2.0"
     },
     {
@@ -309,33 +301,41 @@
       "id": "ResembleAI/chatterbox-turbo-ONNX",
       "url": "https://huggingface.co/ResembleAI/chatterbox-turbo-ONNX",
       "updated": "2025-12-15T15:48:47.000Z",
-      "downloads": 3484,
+      "downloads": 2802,
       "likes": 85,
       "license": "mit"
     },
     {
-      "id": "tencent/AuK-Flash",
-      "url": "https://huggingface.co/tencent/AuK-Flash",
-      "updated": "2026-09-09T05:08:40.000Z",
-      "downloads": 1385,
+      "id": "neuphonic/neutts-nano",
+      "url": "https://huggingface.co/neuphonic/neutts-nano",
+      "updated": "2026-08-26T15:26:52.000Z",
+      "downloads": 1602,
       "likes": 77,
-      "license": "mit"
+      "license": "other"
+    },
+    {
+      "id": "neuphonic/neutts-air-q4-gguf",
+      "url": "https://huggingface.co/neuphonic/neutts-air-q4-gguf",
+      "updated": "2026-08-26T15:26:37.000Z",
+      "downloads": 7112,
+      "likes": 74,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "url": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "updated": "2026-09-16T08:11:04.000Z",
+      "downloads": 600986,
+      "likes": 64,
+      "license": "apache-2.0"
     },
     {
       "id": "FunAudioLLM/Fun-CineForge",
       "url": "https://huggingface.co/FunAudioLLM/Fun-CineForge",
       "updated": "2026-05-31T03:11:15.000Z",
-      "downloads": 36,
+      "downloads": 43,
       "likes": 63,
       "license": "apache-2.0"
-    },
-    {
-      "id": "Serveurperso/OmniVoice-GGUF",
-      "url": "https://huggingface.co/Serveurperso/OmniVoice-GGUF",
-      "updated": "2026-09-09T15:03:21.000Z",
-      "downloads": 71437,
-      "likes": 63,
-      "license": "cc-by-nc-4.0"
     },
     {
       "id": "k2-fsa/ZipVoice",
@@ -349,16 +349,16 @@
       "id": "rumik-ai/rumik-oss-1",
       "url": "https://huggingface.co/rumik-ai/rumik-oss-1",
       "updated": "2026-09-10T11:06:07.000Z",
-      "downloads": 1640,
-      "likes": 59,
+      "downloads": 2125,
+      "likes": 60,
       "license": "cc-by-nc-4.0"
     },
     {
       "id": "ampixa/sanoTTS",
       "url": "https://huggingface.co/ampixa/sanoTTS",
       "updated": "2026-09-10T15:25:39.000Z",
-      "downloads": 93503,
-      "likes": 50,
+      "downloads": 205487,
+      "likes": 59,
       "license": "gpl-3.0"
     },
     {
@@ -366,22 +366,46 @@
       "url": "https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small",
       "updated": "2026-08-11T02:21:55.000Z",
       "downloads": 0,
-      "likes": 48,
+      "likes": 54,
       "license": "mit"
     },
     {
-      "id": "Serveurperso/Qwen3-TTS-GGUF",
-      "url": "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF",
-      "updated": "2026-09-09T15:05:30.000Z",
-      "downloads": 527757,
+      "id": "AlicanKiraz0/Kizagan-TTS-v1.0",
+      "url": "https://huggingface.co/AlicanKiraz0/Kizagan-TTS-v1.0",
+      "updated": "2026-09-17T08:39:47.000Z",
+      "downloads": 564,
+      "likes": 45,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "neuphonic/neutts-air-q8-gguf",
+      "url": "https://huggingface.co/neuphonic/neutts-air-q8-gguf",
+      "updated": "2026-08-26T15:26:25.000Z",
+      "downloads": 3729,
       "likes": 44,
       "license": "apache-2.0"
+    },
+    {
+      "id": "neuphonic/neutts-2e",
+      "url": "https://huggingface.co/neuphonic/neutts-2e",
+      "updated": "2026-08-26T15:24:48.000Z",
+      "downloads": 1016,
+      "likes": 44,
+      "license": "other"
+    },
+    {
+      "id": "zeroweight-ai/ZeroTTS",
+      "url": "https://huggingface.co/zeroweight-ai/ZeroTTS",
+      "updated": "2026-09-15T05:48:44.000Z",
+      "downloads": 2815,
+      "likes": 43,
+      "license": "mit"
     },
     {
       "id": "canopylabs/3b-zh-pretrain-research_release",
       "url": "https://huggingface.co/canopylabs/3b-zh-pretrain-research_release",
       "updated": "2025-04-09T13:23:26.000Z",
-      "downloads": 2,
+      "downloads": 1,
       "likes": 34,
       "license": "llama3.2"
     },
@@ -394,35 +418,11 @@
       "license": "cc-by-nc-sa-4.0"
     },
     {
-      "id": "AlicanKiraz0/Kahya-TTS-v1.0",
-      "url": "https://huggingface.co/AlicanKiraz0/Kahya-TTS-v1.0",
-      "updated": "2026-09-10T20:31:31.000Z",
-      "downloads": 284,
-      "likes": 29,
-      "license": "apache-2.0"
-    },
-    {
-      "id": "zeroweight-ai/ZeroTTS",
-      "url": "https://huggingface.co/zeroweight-ai/ZeroTTS",
-      "updated": "2026-09-06T16:23:12.000Z",
-      "downloads": 1315,
-      "likes": 28,
-      "license": "mit"
-    },
-    {
-      "id": "contextboxai/Kokoro-Vietnamese",
-      "url": "https://huggingface.co/contextboxai/Kokoro-Vietnamese",
-      "updated": "2026-06-27T15:37:01.000Z",
-      "downloads": 46974,
-      "likes": 28,
-      "license": "apache-2.0"
-    },
-    {
-      "id": "nari-labs/Dia2-1B",
-      "url": "https://huggingface.co/nari-labs/Dia2-1B",
-      "updated": "2025-12-03T10:07:54.000Z",
-      "downloads": 1635,
-      "likes": 27,
+      "id": "unsloth/orpheus-3b-0.1-ft-GGUF",
+      "url": "https://huggingface.co/unsloth/orpheus-3b-0.1-ft-GGUF",
+      "updated": "2025-07-09T12:26:12.000Z",
+      "downloads": 7432,
+      "likes": 33,
       "license": "apache-2.0"
     },
     {
@@ -430,22 +430,30 @@
       "url": "https://huggingface.co/mehdi-hf/pocket-tts-farsi",
       "updated": "2026-09-14T00:53:29.000Z",
       "downloads": 0,
-      "likes": 27,
+      "likes": 28,
       "license": "mit"
+    },
+    {
+      "id": "nari-labs/Dia2-1B",
+      "url": "https://huggingface.co/nari-labs/Dia2-1B",
+      "updated": "2025-12-03T10:07:54.000Z",
+      "downloads": 1080,
+      "likes": 27,
+      "license": "apache-2.0"
     },
     {
       "id": "ResembleAI/chatterbox-flash",
       "url": "https://huggingface.co/ResembleAI/chatterbox-flash",
       "updated": "2026-07-06T18:55:19.000Z",
       "downloads": 0,
-      "likes": 25,
+      "likes": 26,
       "license": "mit"
     },
     {
       "id": "canopylabs/3b-hi-ft-research_release",
       "url": "https://huggingface.co/canopylabs/3b-hi-ft-research_release",
       "updated": "2025-04-09T13:23:38.000Z",
-      "downloads": 235,
+      "downloads": 184,
       "likes": 25,
       "license": "apache-2.0"
     },
@@ -453,7 +461,23 @@
       "id": "Soul-AILab/SoulX-Podcast-1.7B-dialect",
       "url": "https://huggingface.co/Soul-AILab/SoulX-Podcast-1.7B-dialect",
       "updated": "2025-12-18T05:08:09.000Z",
-      "downloads": 117,
+      "downloads": 116,
+      "likes": 25,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "neuphonic/neutts-nano-q8-gguf",
+      "url": "https://huggingface.co/neuphonic/neutts-nano-q8-gguf",
+      "updated": "2026-08-26T15:27:07.000Z",
+      "downloads": 166,
+      "likes": 25,
+      "license": "other"
+    },
+    {
+      "id": "oddadmix/Kokoro-7M-Distill",
+      "url": "https://huggingface.co/oddadmix/Kokoro-7M-Distill",
+      "updated": "2026-09-16T16:52:51.000Z",
+      "downloads": 210,
       "likes": 25,
       "license": "apache-2.0"
     },
@@ -466,12 +490,12 @@
       "license": "mit"
     },
     {
-      "id": "bodhan-ai/indic-speak",
-      "url": "https://huggingface.co/bodhan-ai/indic-speak",
-      "updated": "2026-09-07T09:05:27.000Z",
-      "downloads": 1024,
+      "id": "mehdi-hf/pocket-tts-farsi-v2",
+      "url": "https://huggingface.co/mehdi-hf/pocket-tts-farsi-v2",
+      "updated": "2026-09-14T00:49:29.000Z",
+      "downloads": 0,
       "likes": 23,
-      "license": "other"
+      "license": "cc-by-nc-4.0"
     },
     {
       "id": "HumeAI/tada-codec",
@@ -480,6 +504,398 @@
       "downloads": 0,
       "likes": 22,
       "license": "mit"
+    },
+    {
+      "id": "neuphonic/neutts-nano-german",
+      "url": "https://huggingface.co/neuphonic/neutts-nano-german",
+      "updated": "2026-08-26T15:28:12.000Z",
+      "downloads": 2662,
+      "likes": 22,
+      "license": "other"
+    },
+    {
+      "id": "canopylabs/3b-es_it-ft-research_release",
+      "url": "https://huggingface.co/canopylabs/3b-es_it-ft-research_release",
+      "updated": "2025-04-09T13:23:58.000Z",
+      "downloads": 122,
+      "likes": 21,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "canopylabs/3b-ko-ft-research_release",
+      "url": "https://huggingface.co/canopylabs/3b-ko-ft-research_release",
+      "updated": "2025-04-09T13:23:44.000Z",
+      "downloads": 94,
+      "likes": 19,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "neuphonic/neutts-nano-q4-gguf",
+      "url": "https://huggingface.co/neuphonic/neutts-nano-q4-gguf",
+      "updated": "2026-08-26T15:28:01.000Z",
+      "downloads": 816,
+      "likes": 19,
+      "license": "other"
+    },
+    {
+      "id": "Gander-Omni/Gander",
+      "url": "https://huggingface.co/Gander-Omni/Gander",
+      "updated": "2026-09-09T05:27:41.000Z",
+      "downloads": 0,
+      "likes": 19,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "kyutai/tts-0.75b-en-public",
+      "url": "https://huggingface.co/kyutai/tts-0.75b-en-public",
+      "updated": "2025-09-11T15:43:42.000Z",
+      "downloads": 2107,
+      "likes": 18,
+      "license": "cc-by-4.0"
+    },
+    {
+      "id": "canopylabs/3b-de-ft-research_release",
+      "url": "https://huggingface.co/canopylabs/3b-de-ft-research_release",
+      "updated": "2025-04-09T13:24:12.000Z",
+      "downloads": 31045,
+      "likes": 18,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "HoppouAI/Breeze-TTS-2.cpp",
+      "url": "https://huggingface.co/HoppouAI/Breeze-TTS-2.cpp",
+      "updated": "2026-08-28T08:45:14.000Z",
+      "downloads": 8780,
+      "likes": 18,
+      "license": "other"
+    },
+    {
+      "id": "fishaudio/fish-speech-1.2-sft",
+      "url": "https://huggingface.co/fishaudio/fish-speech-1.2-sft",
+      "updated": "2024-08-02T08:13:06.000Z",
+      "downloads": 63,
+      "likes": 17,
+      "license": "cc-by-nc-sa-4.0"
+    },
+    {
+      "id": "remsky/kokoro-inno-clone-tuner",
+      "url": "https://huggingface.co/remsky/kokoro-inno-clone-tuner",
+      "updated": "2026-09-15T17:53:18.000Z",
+      "downloads": 261315,
+      "likes": 16,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "Abiray/Vaniq-Edge",
+      "url": "https://huggingface.co/Abiray/Vaniq-Edge",
+      "updated": "2026-08-02T10:27:28.000Z",
+      "downloads": 44,
+      "likes": 15,
+      "license": "mit"
+    },
+    {
+      "id": "canopylabs/3b-de-pretrain-research_release",
+      "url": "https://huggingface.co/canopylabs/3b-de-pretrain-research_release",
+      "updated": "2025-04-09T12:35:08.000Z",
+      "downloads": 11,
+      "likes": 14,
+      "license": "llama3.2"
+    },
+    {
+      "id": "FunAudioLLM/CosyVoice-300M-Instruct",
+      "url": "https://huggingface.co/FunAudioLLM/CosyVoice-300M-Instruct",
+      "updated": "2026-05-31T03:10:20.000Z",
+      "downloads": 270,
+      "likes": 13,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "HumeAI/mlx-tada-3b",
+      "url": "https://huggingface.co/HumeAI/mlx-tada-3b",
+      "updated": "2026-03-24T18:45:02.000Z",
+      "downloads": 0,
+      "likes": 12,
+      "license": "llama3.2"
+    },
+    {
+      "id": "neuphonic/neutts-nano-spanish",
+      "url": "https://huggingface.co/neuphonic/neutts-nano-spanish",
+      "updated": "2026-08-26T15:30:08.000Z",
+      "downloads": 348,
+      "likes": 12,
+      "license": "other"
+    },
+    {
+      "id": "neuphonic/neutts-nano-french",
+      "url": "https://huggingface.co/neuphonic/neutts-nano-french",
+      "updated": "2026-08-26T15:28:47.000Z",
+      "downloads": 300,
+      "likes": 12,
+      "license": "other"
+    },
+    {
+      "id": "FunAudioLLM/CosyVoice-300M",
+      "url": "https://huggingface.co/FunAudioLLM/CosyVoice-300M",
+      "updated": "2026-05-31T03:09:57.000Z",
+      "downloads": 876,
+      "likes": 11,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "canopylabs/3b-ko-pretrain-research_release",
+      "url": "https://huggingface.co/canopylabs/3b-ko-pretrain-research_release",
+      "updated": "2025-04-11T09:50:58.000Z",
+      "downloads": 7,
+      "likes": 11,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "canopylabs/3b-es_it-pretrain-research_release",
+      "url": "https://huggingface.co/canopylabs/3b-es_it-pretrain-research_release",
+      "updated": "2025-04-09T13:24:17.000Z",
+      "downloads": 112,
+      "likes": 11,
+      "license": "llama3.2"
+    },
+    {
+      "id": "Aratako/Irodori-TTS-v4.1-Small-MF",
+      "url": "https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small-MF",
+      "updated": "2026-09-12T07:19:56.000Z",
+      "downloads": 0,
+      "likes": 11,
+      "license": "mit"
+    },
+    {
+      "id": "ResembleAI/Chatterbox-Multilingual-pt-br",
+      "url": "https://huggingface.co/ResembleAI/Chatterbox-Multilingual-pt-br",
+      "updated": "2026-06-10T16:29:50.000Z",
+      "downloads": 0,
+      "likes": 10,
+      "license": "mit"
+    },
+    {
+      "id": "neuphonic/neutts-nano-german-q4-gguf",
+      "url": "https://huggingface.co/neuphonic/neutts-nano-german-q4-gguf",
+      "updated": "2026-08-26T15:28:33.000Z",
+      "downloads": 650,
+      "likes": 10,
+      "license": "other"
+    },
+    {
+      "id": "oddadmix/Nabra-7M-Distill",
+      "url": "https://huggingface.co/oddadmix/Nabra-7M-Distill",
+      "updated": "2026-09-16T16:50:16.000Z",
+      "downloads": 141,
+      "likes": 10,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "neuphonic/neutts-nano-spanish-q4-gguf",
+      "url": "https://huggingface.co/neuphonic/neutts-nano-spanish-q4-gguf",
+      "updated": "2026-08-26T15:31:20.000Z",
+      "downloads": 357,
+      "likes": 9,
+      "license": "other"
+    },
+    {
+      "id": "MenaVoice/KasbahTTS-V0",
+      "url": "https://huggingface.co/MenaVoice/KasbahTTS-V0",
+      "updated": "2026-07-10T10:14:07.000Z",
+      "downloads": 115,
+      "likes": 9,
+      "license": "mit"
+    },
+    {
+      "id": "zaakirio/kokoro-ru",
+      "url": "https://huggingface.co/zaakirio/kokoro-ru",
+      "updated": "2026-08-25T14:56:41.000Z",
+      "downloads": 11944,
+      "likes": 9,
+      "license": "openrail"
+    },
+    {
+      "id": "ResembleAI/Chatterbox-Multilingual-hi",
+      "url": "https://huggingface.co/ResembleAI/Chatterbox-Multilingual-hi",
+      "updated": "2026-06-10T16:29:54.000Z",
+      "downloads": 0,
+      "likes": 8,
+      "license": "mit"
+    },
+    {
+      "id": "neuphonic/neutts-nano-french-q4-gguf",
+      "url": "https://huggingface.co/neuphonic/neutts-nano-french-q4-gguf",
+      "updated": "2026-08-26T15:29:15.000Z",
+      "downloads": 170,
+      "likes": 8,
+      "license": "other"
+    },
+    {
+      "id": "neuphonic/neutts-nano-spanish-q8-gguf",
+      "url": "https://huggingface.co/neuphonic/neutts-nano-spanish-q8-gguf",
+      "updated": "2026-08-26T15:31:01.000Z",
+      "downloads": 122,
+      "likes": 7,
+      "license": "other"
+    },
+    {
+      "id": "neuphonic/neutts-nano-german-q8-gguf",
+      "url": "https://huggingface.co/neuphonic/neutts-nano-german-q8-gguf",
+      "updated": "2026-08-26T15:28:22.000Z",
+      "downloads": 290,
+      "likes": 7,
+      "license": "other"
+    },
+    {
+      "id": "neuphonic/neutts-2e-q4-gguf",
+      "url": "https://huggingface.co/neuphonic/neutts-2e-q4-gguf",
+      "updated": "2026-08-26T15:25:01.000Z",
+      "downloads": 327,
+      "likes": 7,
+      "license": "other"
+    },
+    {
+      "id": "FunAudioLLM/CosyVoice-ttsfrd",
+      "url": "https://huggingface.co/FunAudioLLM/CosyVoice-ttsfrd",
+      "updated": "2026-05-31T03:10:22.000Z",
+      "downloads": 0,
+      "likes": 6,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "neuphonic/neutts-nano-french-q8-gguf",
+      "url": "https://huggingface.co/neuphonic/neutts-nano-french-q8-gguf",
+      "updated": "2026-08-26T15:29:02.000Z",
+      "downloads": 146,
+      "likes": 6,
+      "license": "other"
+    },
+    {
+      "id": "neuphonic/neutts-2e-q8-gguf",
+      "url": "https://huggingface.co/neuphonic/neutts-2e-q8-gguf",
+      "updated": "2026-08-26T15:25:12.000Z",
+      "downloads": 367,
+      "likes": 6,
+      "license": "other"
+    },
+    {
+      "id": "FunAudioLLM/CosyVoice-300M-SFT",
+      "url": "https://huggingface.co/FunAudioLLM/CosyVoice-300M-SFT",
+      "updated": "2026-05-31T03:10:17.000Z",
+      "downloads": 532,
+      "likes": 5,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "k2-fsa/OmniVoice-Emilia",
+      "url": "https://huggingface.co/k2-fsa/OmniVoice-Emilia",
+      "updated": "2026-06-05T04:11:20.000Z",
+      "downloads": 42,
+      "likes": 5,
+      "license": "Needs review"
+    },
+    {
+      "id": "k2-fsa/TTS_eval_models",
+      "url": "https://huggingface.co/k2-fsa/TTS_eval_models",
+      "updated": "2026-04-22T05:02:44.000Z",
+      "downloads": 0,
+      "likes": 5,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "canopylabs/3b-zh-ft-research_release",
+      "url": "https://huggingface.co/canopylabs/3b-zh-ft-research_release",
+      "updated": "2025-04-09T13:23:51.000Z",
+      "downloads": 60,
+      "likes": 5,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "HumeAI/mlx-tada-1b",
+      "url": "https://huggingface.co/HumeAI/mlx-tada-1b",
+      "updated": "2026-03-24T18:44:41.000Z",
+      "downloads": 0,
+      "likes": 3,
+      "license": "llama3.2"
+    },
+    {
+      "id": "canopylabs/3b-fr-ft-research_release",
+      "url": "https://huggingface.co/canopylabs/3b-fr-ft-research_release",
+      "updated": "2025-04-09T13:24:03.000Z",
+      "downloads": 259,
+      "likes": 3,
+      "license": "apache-2.0"
+    },
+    {
+      "id": "ResembleAI/Chatterbox-Multilingual-es-es",
+      "url": "https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-es",
+      "updated": "2026-06-10T16:29:52.000Z",
+      "downloads": 0,
+      "likes": 2,
+      "license": "mit"
+    },
+    {
+      "id": "ResembleAI/Chatterbox-Multilingual-es-mx-latam",
+      "url": "https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-mx-latam",
+      "updated": "2026-06-10T16:29:49.000Z",
+      "downloads": 0,
+      "likes": 2,
+      "license": "mit"
+    },
+    {
+      "id": "ResembleAI/Chatterbox-Multilingual-zh-cmn",
+      "url": "https://huggingface.co/ResembleAI/Chatterbox-Multilingual-zh-cmn",
+      "updated": "2026-06-10T16:29:48.000Z",
+      "downloads": 0,
+      "likes": 1,
+      "license": "mit"
+    },
+    {
+      "id": "canopylabs/3b-fr-pretrain-research_release",
+      "url": "https://huggingface.co/canopylabs/3b-fr-pretrain-research_release",
+      "updated": "2025-04-09T13:24:08.000Z",
+      "downloads": 83,
+      "likes": 1,
+      "license": "llama3.2"
+    },
+    {
+      "id": "supertone-oss-archive/supertonic-3",
+      "url": "https://huggingface.co/supertone-oss-archive/supertonic-3",
+      "updated": "2026-09-08T02:10:00.000Z",
+      "downloads": 689,
+      "likes": 1,
+      "license": "openrail"
+    },
+    {
+      "id": "ai4bharat/bhili-tts",
+      "url": "https://huggingface.co/ai4bharat/bhili-tts",
+      "updated": "2026-09-01T13:33:19.000Z",
+      "downloads": 112,
+      "likes": 1,
+      "license": "mit"
+    },
+    {
+      "id": "ResembleAI/Chatterbox-Multilingual-pt-pt",
+      "url": "https://huggingface.co/ResembleAI/Chatterbox-Multilingual-pt-pt",
+      "updated": "2026-06-10T16:29:53.000Z",
+      "downloads": 0,
+      "likes": 0,
+      "license": "mit"
+    },
+    {
+      "id": "supertone-oss-archive/supertonic-2",
+      "url": "https://huggingface.co/supertone-oss-archive/supertonic-2",
+      "updated": "2026-09-08T02:09:56.000Z",
+      "downloads": 18,
+      "likes": 0,
+      "license": "openrail"
+    },
+    {
+      "id": "supertone-oss-archive/supertonic",
+      "url": "https://huggingface.co/supertone-oss-archive/supertonic",
+      "updated": "2026-09-08T02:09:18.000Z",
+      "downloads": 13,
+      "likes": 0,
+      "license": "openrail"
     }
   ],
   "changed_repositories": [],

@@ -1,9 +1,6 @@
 import Link from "next/link";
 import { CLOUD_URL } from "@/lib/site";
 import TrackedLink from "./TrackedLink";
-import { GithubIcon } from "./Icons";
-
-const REPO_URL = "https://github.com/sudomichael/openspeech";
 
 export default function Footer() {
   return (
@@ -11,10 +8,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-6 h-6 rounded-md bg-accent flex items-center justify-center text-accent-fg font-semibold text-xs">
-              O
-            </div>
-            <span className="font-semibold tracking-tight">OpenSpeech</span>
+            <span className="font-display text-lg font-bold tracking-tight [font-stretch:112%]">OpenSpeech</span>
           </div>
           <p className="text-sm text-fg-muted leading-relaxed max-w-sm">
             An open directory of open-source and open-weight text-to-speech models. Same scripts,
@@ -27,26 +21,7 @@ export default function Footer() {
           </div>
           <ul className="space-y-2 text-sm">
             <li><Link href="/new-models" className="text-fg-muted hover:text-fg">New models</Link></li>
-            <li>
-              <a
-                href={REPO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-fg-muted hover:text-fg inline-flex items-center gap-1.5"
-              >
-                <GithubIcon className="w-3.5 h-3.5" /> Source
-              </a>
-            </li>
-            <li>
-              <a
-                href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-fg-muted hover:text-fg"
-              >
-                Contribute a model
-              </a>
-            </li>
+            <li><TrackedLink href={`${CLOUD_URL}/help`} event="suggest_model" className="text-fg-muted hover:text-fg">Suggest a model or correction</TrackedLink></li>
             <li>
               <Link
                 href="/elevenlabs-alternatives"
@@ -56,20 +31,11 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <TrackedLink href={CLOUD_URL} className="text-fg-muted hover:text-fg">
-                Cloud studio
+              <TrackedLink href={`${CLOUD_URL}/studio/voiceover`} model="kokoro-82m" className="text-fg-muted hover:text-fg">
+                Paid voiceover studio
               </TrackedLink>
             </li>
-            <li>
-              <a
-                href={`${REPO_URL}/issues/new/choose`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-fg-muted hover:text-fg"
-              >
-                Open an issue
-              </a>
-            </li>
+            <li><TrackedLink href={`${CLOUD_URL}/help`} className="text-fg-muted hover:text-fg">Paid studio help</TrackedLink></li>
           </ul>
         </div>
         <div>

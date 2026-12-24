@@ -1,0 +1,242 @@
+{
+  "generatedAt": "2026-09-20T00:11:48.202Z",
+  "provider": "jaaari/kokoro-82m",
+  "providerVersion": "f559560eb822dc509045f3921a1921234918b91739db4bf3daab2169b71c7a13",
+  "settings": {
+    "speed": 1
+  },
+  "voices": [
+    {
+      "id": "af_bella",
+      "name": "Bella",
+      "accent": "american",
+      "gender": "f",
+      "samples": {
+        "neutral": {
+          "sample": "/samples/kokoro-hosted-v1/af_bella/neutral.wav",
+          "sha256": "dae719863c7119b67985097bb0b44ff34fb53c479f669633038e5e3a325f1134",
+          "bytes": 225644,
+          "durationSeconds": 4.7,
+          "sampleRate": 24000
+        },
+        "emotional": {
+          "sample": "/samples/kokoro-hosted-v1/af_bella/emotional.wav",
+          "sha256": "2e80bf9d81c4bb2d903c908f0411f367aa6a630b6e13ac52cecffb7ef6f73864",
+          "bytes": 194444,
+          "durationSeconds": 4.05,
+          "sampleRate": 24000
+        },
+        "numbers": {
+          "sample": "/samples/kokoro-hosted-v1/af_bella/numbers.wav",
+          "sha256": "9b0daa5b1f83db1f9fdb60d3efe79c16ce1dd9cdaaece342100b4007c0d8d052",
+          "bytes": 384044,
+          "durationSeconds": 8,
+          "sampleRate": 24000
+        }
+      }
+    },
+    {
+      "id": "af_nicole",
+      "name": "Nicole",
+      "accent": "american",
+      "gender": "f",
+      "samples": {
+        "neutral": {
+          "sample": "/samples/kokoro-hosted-v1/af_nicole/neutral.wav",
+          "sha256": "e57bd134f5546574d42aaae0443ed66e44781f902db9d52c9f31eec57a8e0764",
+          "bytes": 315644,
+          "durationSeconds": 6.575,
+          "sampleRate": 24000
+        },
+        "emotional": {
+          "sample": "/samples/kokoro-hosted-v1/af_nicole/emotional.wav",
+          "sha256": "887ec836eb6a02f4f37a07ff7908bea90ea38f5f4d3db507603b6229db3e71fa",
+          "bytes": 277244,
+          "durationSeconds": 5.775,
+          "sampleRate": 24000
+        },
+        "numbers": {
+          "sample": "/samples/kokoro-hosted-v1/af_nicole/numbers.wav",
+          "sha256": "8411e9a032d8f756494718df5929a23368ca9f69b36d00c1c9ff61efb67b8983",
+          "bytes": 538844,
+          "durationSeconds": 11.225,
+          "sampleRate": 24000
+        }
+      }
+    },
+    {
+      "id": "am_michael",
+      "name": "Michael",
+      "accent": "american",
+      "gender": "m",
+      "samples": {
+        "neutral": {
+          "sample": "/samples/kokoro-hosted-v1/am_michael/neutral.wav",
+          "sha256": "da8f055e00e72998d4b9a962f9c0218d19bcc9a3b50e184f5f9b8e4d13e0c6b1",
+          "bytes": 238844,
+          "durationSeconds": 4.975,
+          "sampleRate": 24000
+        },
+        "emotional": {
+          "sample": "/samples/kokoro-hosted-v1/am_michael/emotional.wav",
+          "sha256": "5e06ca9b5f7131dc8d9879175dc147bd8103846a94a7607a92ca7880bad3b8ae",
+          "bytes": 206444,
+          "durationSeconds": 4.3,
+          "sampleRate": 24000
+        },
+        "numbers": {
+          "sample": "/samples/kokoro-hosted-v1/am_michael/numbers.wav",
+          "sha256": "dbbbb8f2c313d3dd56d2f6ff777bfed03ca52dd2ee9456ef40e01f76cc002d80",
+          "bytes": 400844,
+          "durationSeconds": 8.35,
+          "sampleRate": 24000
+        }
+      }
+    },
+    {
+      "id": "am_adam",
+      "name": "Adam",
+      "accent": "american",
+      "gender": "m",
+      "samples": {
+        "neutral": {
+          "sample": "/samples/kokoro-hosted-v1/am_adam/neutral.wav",
+          "sha256": "6f319cee3a9c330decec992ca17a8681b4b1f78a6dfdae497037433ceebb4b91",
+          "bytes": 207644,
+          "durationSeconds": 4.325,
+          "sampleRate": 24000
+        },
+        "emotional": {
+          "sample": "/samples/kokoro-hosted-v1/am_adam/emotional.wav",
+          "sha256": "e6941ab5ca53dd2b29bf6ddfa2019037cfb1f11ab58df56c542bb6d6f311a704",
+          "bytes": 189644,
+          "durationSeconds": 3.95,
+          "sampleRate": 24000
+        },
+        "numbers": {
+          "sample": "/samples/kokoro-hosted-v1/am_adam/numbers.wav",
+          "sha256": "f273cd89fd8e64f2107885a3fee82e19db27c4e942990252eef1de3f7fb58f8e",
+          "bytes": 357644,
+          "durationSeconds": 7.45,
+          "sampleRate": 24000
+        }
+      }
+    },
+    {
+      "id": "bf_emma",
+      "name": "Emma",
+      "accent": "british",
+      "gender": "f",
+      "samples": {
+        "neutral": {
+          "sample": "/samples/kokoro-hosted-v1/bf_emma/neutral.wav",
+          "sha256": "ec156290d77ff79f5f8a9e69104dcc6c1c94507bc8f990b23e5845ab1fe66d55",
+          "bytes": 204044,
+          "durationSeconds": 4.25,
+          "sampleRate": 24000
+        },
+        "emotional": {
+          "sample": "/samples/kokoro-hosted-v1/bf_emma/emotional.wav",
+          "sha256": "e169f4fffff68e4518f7c626371824c3c717cfc1f97f08e4f453df6f416d3de8",
+          "bytes": 188444,
+          "durationSeconds": 3.925,
+          "sampleRate": 24000
+        },
+        "numbers": {
+          "sample": "/samples/kokoro-hosted-v1/bf_emma/numbers.wav",
+          "sha256": "519027f7f3b10aee16b26a3e5d971ee87c5fc4dc3986e118e6296fa11d635f02",
+          "bytes": 355244,
+          "durationSeconds": 7.4,
+          "sampleRate": 24000
+        }
+      }
+    },
+    {
+      "id": "bm_george",
+      "name": "George",
+      "accent": "british",
+      "gender": "m",
+      "samples": {
+        "neutral": {
+          "sample": "/samples/kokoro-hosted-v1/bm_george/neutral.wav",
+          "sha256": "bd5407ca2b22982e91d7cd3df7ad06f6e442c5dd472ee1f193534e59f20050c4",
+          "bytes": 237644,
+          "durationSeconds": 4.95,
+          "sampleRate": 24000
+        },
+        "emotional": {
+          "sample": "/samples/kokoro-hosted-v1/bm_george/emotional.wav",
+          "sha256": "e41355c9b68917f5a1674e8deef8f026fc34e49fe49eb332586c59ad23546baf",
+          "bytes": 210044,
+          "durationSeconds": 4.375,
+          "sampleRate": 24000
+        },
+        "numbers": {
+          "sample": "/samples/kokoro-hosted-v1/bm_george/numbers.wav",
+          "sha256": "e8ce79ec8299fa9892f6bc2ad208c92abfb39ed75ea90ee74ac5056671b5bf6a",
+          "bytes": 396044,
+          "durationSeconds": 8.25,
+          "sampleRate": 24000
+        }
+      }
+    },
+    {
+      "id": "af_sky",
+      "name": "Sky",
+      "accent": "american",
+      "gender": "f",
+      "samples": {
+        "neutral": {
+          "sample": "/samples/kokoro-hosted-v1/af_sky/neutral.wav",
+          "sha256": "51acd3983358c703b3668ba01be977ba835b409344fdfd9b1630eaf0a5ab07a7",
+          "bytes": 212444,
+          "durationSeconds": 4.425,
+          "sampleRate": 24000
+        },
+        "emotional": {
+          "sample": "/samples/kokoro-hosted-v1/af_sky/emotional.wav",
+          "sha256": "de2deac641b91153cb54948c993d88d4994ac6f3c1aec23fbbc558da5182c661",
+          "bytes": 178844,
+          "durationSeconds": 3.725,
+          "sampleRate": 24000
+        },
+        "numbers": {
+          "sample": "/samples/kokoro-hosted-v1/af_sky/numbers.wav",
+          "sha256": "83d9777eb8f6c8004b36d0638542476ad72758f4af9e653222ac0fd4923c56d6",
+          "bytes": 350444,
+          "durationSeconds": 7.3,
+          "sampleRate": 24000
+        }
+      }
+    },
+    {
+      "id": "am_onyx",
+      "name": "Onyx",
+      "accent": "american",
+      "gender": "m",
+      "samples": {
+        "neutral": {
+          "sample": "/samples/kokoro-hosted-v1/am_onyx/neutral.wav",
+          "sha256": "02e047a33f38488b232cbd889accdfe56927cc91501809c1cd65ace65e4d0948",
+          "bytes": 223244,
+          "durationSeconds": 4.65,
+          "sampleRate": 24000
+        },
+        "emotional": {
+          "sample": "/samples/kokoro-hosted-v1/am_onyx/emotional.wav",
+          "sha256": "5157f43ebe86cdc07133298fde8640d8845c508d5384f892634351998a0d1aed",
+          "bytes": 194444,
+          "durationSeconds": 4.05,
+          "sampleRate": 24000
+        },
+        "numbers": {
+          "sample": "/samples/kokoro-hosted-v1/am_onyx/numbers.wav",
+          "sha256": "e2486174b110c147e9c8c4a1497dfe9d5d294dc96fa367a3089ab0ed97e452e0",
+          "bytes": 344444,
+          "durationSeconds": 7.175,
+          "sampleRate": 24000
+        }
+      }
+    }
+  ]
+}

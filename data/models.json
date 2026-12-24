@@ -2,7 +2,7 @@
   {
     "id": "kokoro-82m",
     "name": "Kokoro-82M",
-    "tagline": "82M params, Apache 2.0, runs on a potato",
+    "tagline": "82M parameters, preset voices and CPU inference",
     "repo_url": "https://github.com/hexgrad/kokoro",
     "hf_url": "https://huggingface.co/hexgrad/Kokoro-82M",
     "license": "Apache-2.0",
@@ -30,9 +30,9 @@
         "gender": "f",
         "accent": "american",
         "samples": {
-          "neutral": "/samples/kokoro-82m/af_bella/neutral.wav",
-          "emotional": "/samples/kokoro-82m/af_bella/emotional.wav",
-          "numbers": "/samples/kokoro-82m/af_bella/numbers.wav"
+          "neutral": "/samples/kokoro-hosted-v1/af_bella/neutral.wav",
+          "emotional": "/samples/kokoro-hosted-v1/af_bella/emotional.wav",
+          "numbers": "/samples/kokoro-hosted-v1/af_bella/numbers.wav"
         }
       },
       {
@@ -41,9 +41,9 @@
         "gender": "f",
         "accent": "american",
         "samples": {
-          "neutral": "/samples/kokoro-82m/af_nicole/neutral.wav",
-          "emotional": "/samples/kokoro-82m/af_nicole/emotional.wav",
-          "numbers": "/samples/kokoro-82m/af_nicole/numbers.wav"
+          "neutral": "/samples/kokoro-hosted-v1/af_nicole/neutral.wav",
+          "emotional": "/samples/kokoro-hosted-v1/af_nicole/emotional.wav",
+          "numbers": "/samples/kokoro-hosted-v1/af_nicole/numbers.wav"
         }
       },
       {
@@ -52,9 +52,9 @@
         "gender": "m",
         "accent": "american",
         "samples": {
-          "neutral": "/samples/kokoro-82m/am_michael/neutral.wav",
-          "emotional": "/samples/kokoro-82m/am_michael/emotional.wav",
-          "numbers": "/samples/kokoro-82m/am_michael/numbers.wav"
+          "neutral": "/samples/kokoro-hosted-v1/am_michael/neutral.wav",
+          "emotional": "/samples/kokoro-hosted-v1/am_michael/emotional.wav",
+          "numbers": "/samples/kokoro-hosted-v1/am_michael/numbers.wav"
         }
       },
       {
@@ -63,9 +63,9 @@
         "gender": "m",
         "accent": "american",
         "samples": {
-          "neutral": "/samples/kokoro-82m/am_adam/neutral.wav",
-          "emotional": "/samples/kokoro-82m/am_adam/emotional.wav",
-          "numbers": "/samples/kokoro-82m/am_adam/numbers.wav"
+          "neutral": "/samples/kokoro-hosted-v1/am_adam/neutral.wav",
+          "emotional": "/samples/kokoro-hosted-v1/am_adam/emotional.wav",
+          "numbers": "/samples/kokoro-hosted-v1/am_adam/numbers.wav"
         }
       },
       {
@@ -74,9 +74,9 @@
         "gender": "f",
         "accent": "british",
         "samples": {
-          "neutral": "/samples/kokoro-82m/bf_emma/neutral.wav",
-          "emotional": "/samples/kokoro-82m/bf_emma/emotional.wav",
-          "numbers": "/samples/kokoro-82m/bf_emma/numbers.wav"
+          "neutral": "/samples/kokoro-hosted-v1/bf_emma/neutral.wav",
+          "emotional": "/samples/kokoro-hosted-v1/bf_emma/emotional.wav",
+          "numbers": "/samples/kokoro-hosted-v1/bf_emma/numbers.wav"
         }
       },
       {
@@ -85,9 +85,9 @@
         "gender": "m",
         "accent": "british",
         "samples": {
-          "neutral": "/samples/kokoro-82m/bm_george/neutral.wav",
-          "emotional": "/samples/kokoro-82m/bm_george/emotional.wav",
-          "numbers": "/samples/kokoro-82m/bm_george/numbers.wav"
+          "neutral": "/samples/kokoro-hosted-v1/bm_george/neutral.wav",
+          "emotional": "/samples/kokoro-hosted-v1/bm_george/emotional.wav",
+          "numbers": "/samples/kokoro-hosted-v1/bm_george/numbers.wav"
         }
       },
       {
@@ -96,9 +96,9 @@
         "gender": "f",
         "accent": "american",
         "samples": {
-          "neutral": "/samples/kokoro-82m/af_sky/neutral.wav",
-          "emotional": "/samples/kokoro-82m/af_sky/emotional.wav",
-          "numbers": "/samples/kokoro-82m/af_sky/numbers.wav"
+          "neutral": "/samples/kokoro-hosted-v1/af_sky/neutral.wav",
+          "emotional": "/samples/kokoro-hosted-v1/af_sky/emotional.wav",
+          "numbers": "/samples/kokoro-hosted-v1/af_sky/numbers.wav"
         }
       },
       {
@@ -107,23 +107,23 @@
         "gender": "m",
         "accent": "american",
         "samples": {
-          "neutral": "/samples/kokoro-82m/am_onyx/neutral.wav",
-          "emotional": "/samples/kokoro-82m/am_onyx/emotional.wav",
-          "numbers": "/samples/kokoro-82m/am_onyx/numbers.wav"
+          "neutral": "/samples/kokoro-hosted-v1/am_onyx/neutral.wav",
+          "emotional": "/samples/kokoro-hosted-v1/am_onyx/emotional.wav",
+          "numbers": "/samples/kokoro-hosted-v1/am_onyx/numbers.wav"
         }
       }
     ],
     "default_voice": "af_bella",
     "editorial": {
       "rank": "gold",
-      "pitch": "The current default recommendation.",
-      "good_for": "Excellent quality. Tiny model. Runs almost anywhere."
+      "pitch": "A compact starting point for preset-voice narration.",
+      "good_for": "CPU inference and short narration with preset voices."
     },
-    "about": "Kokoro is an 82-million-parameter text-to-speech model that consistently punches far above its weight, topping community TTS leaderboards against models many times its size. It ships with a set of polished preset voices and is fast enough to run in real time on modest hardware — which makes it even faster behind a hosted API.",
+    "about": "Kokoro is an 82-million-parameter speech model with preset voices. Listen to the same three scripts across eight English voices below, or open the voice library for hosted settings, sample provenance and a direct studio link. CPU inference is supported; speed depends on your hardware and runtime.",
     "best_for": "Lightweight narration and app voices when preset voices are enough.",
     "limitations": "No voice cloning. Language and voice quality vary; test names, numbers, and longer passages.",
     "hardware_notes": "CPU inference is supported. Speed depends on processor, text length, and runtime; the old speed estimate is not a standardized benchmark.",
-    "reviewed_at": "2026-09-14",
+    "reviewed_at": "2026-09-19",
     "sources": [
       {
         "label": "Official model card",
@@ -132,9 +132,24 @@
       {
         "label": "Official documentation",
         "url": "https://github.com/hexgrad/kokoro"
+      },
+      {
+        "label": "Hosted adapter and voice list",
+        "url": "https://replicate.com/jaaari/kokoro-82m"
       }
     ],
-    "quickstart": "# Install system dependency espeak-ng if required by your OS.\n# pip install kokoro soundfile\nfrom kokoro import KPipeline\nimport soundfile as sf\npipeline = KPipeline(lang_code=\"a\")\nfor i, (_, _, audio) in enumerate(pipeline(\"Hello from OpenSpeech.\", voice=\"af_bella\")):\n    sf.write(f\"speech-{i}.wav\", audio, 24000)"
+    "quickstart": "# Install system dependency espeak-ng if required by your OS.\n# pip install kokoro soundfile\nfrom kokoro import KPipeline\nimport soundfile as sf\npipeline = KPipeline(lang_code=\"a\")\nfor i, (_, _, audio) in enumerate(pipeline(\"Hello from OpenSpeech.\", voice=\"af_bella\")):\n    sf.write(f\"speech-{i}.wav\", audio, 24000)",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "notes": "Model terms allow commercial deployment. Reference voices and training acknowledgements remain separate; the hosted English presets are identified individually.",
+      "sources": [
+        "https://huggingface.co/hexgrad/Kokoro-82M",
+        "https://github.com/hexgrad/kokoro"
+      ]
+    }
   },
   {
     "id": "chatterbox",
@@ -185,8 +200,35 @@
       {
         "label": "Sample provider",
         "url": "https://replicate.com/resemble-ai/chatterbox"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/resemble-ai/chatterbox/blob/master/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/resemble-ai/chatterbox/blob/master/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/ResembleAI/chatterbox"
       }
-    ]
+    ],
+    "hf_url": "https://huggingface.co/ResembleAI/chatterbox",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "MIT",
+      "notes": "The official Chatterbox weights and code declare MIT. Use authorized reference speech; acknowledgements to an architecture are not themselves a license grant for other assets.",
+      "sources": [
+        "https://github.com/resemble-ai/chatterbox/blob/master/LICENSE",
+        "https://github.com/resemble-ai/chatterbox/blob/master/README.md",
+        "https://huggingface.co/ResembleAI/chatterbox"
+      ],
+      "checkpoint": "ResembleAI/chatterbox",
+      "weight_revision": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18"
+    }
   },
   {
     "id": "xtts-v2",
@@ -250,18 +292,45 @@
         "url": "https://docs.coqui.ai/en/latest/models/xtts.html"
       },
       {
-        "label": "Model card",
+        "label": "License review source",
         "url": "https://huggingface.co/coqui/XTTS-v2"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/coqui-ai/TTS/blob/dev/LICENSE.txt"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/coqui-ai/TTS/blob/dev/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/coqui/XTTS-v2/raw/6c2b0d75eae4b7047358e3b6bd9325f857d43f77/LICENSE.txt"
       }
     ],
-    "quickstart": "# Use the Python environment described in the Coqui documentation.\n# Provide a clean reference clip that you have permission to use.\nfrom TTS.api import TTS\ntts = TTS(\"tts_models/multilingual/multi-dataset/xtts_v2\").to(\"cuda\")\ntts.tts_to_file(text=\"Hello from OpenSpeech.\",\n    speaker_wav=\"reference.wav\", language=\"en\", file_path=\"speech.wav\")"
+    "quickstart": "# Use the Python environment described in the Coqui documentation.\n# Provide a clean reference clip that you have permission to use.\nfrom TTS.api import TTS\ntts = TTS(\"tts_models/multilingual/multi-dataset/xtts_v2\").to(\"cuda\")\ntts.tts_to_file(text=\"Hello from OpenSpeech.\",\n    speaker_wav=\"reference.wav\", language=\"en\", file_path=\"speech.wav\")",
+    "commercial_use": "noncommercial",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MPL-2.0",
+      "weights": "Coqui Public Model License 1.0",
+      "notes": "The CPML restricts both this model and its outputs to noncommercial use. Code licensing does not remove the weight restriction.",
+      "sources": [
+        "https://github.com/coqui-ai/TTS/blob/dev/LICENSE.txt",
+        "https://github.com/coqui-ai/TTS/blob/dev/README.md",
+        "https://huggingface.co/coqui/XTTS-v2",
+        "https://huggingface.co/coqui/XTTS-v2/raw/6c2b0d75eae4b7047358e3b6bd9325f857d43f77/LICENSE.txt"
+      ],
+      "checkpoint": "coqui/XTTS-v2",
+      "weight_revision": "6c2b0d75eae4b7047358e3b6bd9325f857d43f77"
+    }
   },
   {
     "id": "fish-speech",
     "name": "Fish Speech 1.5",
     "tagline": "Earlier Fish Speech voice-cloning model; compare with S2 Pro",
     "repo_url": "https://github.com/fishaudio/fish-speech",
-    "license": "Apache-2.0 (code) · CC-BY-NC-SA-4.0 (weights)",
+    "license": "Apache-2.0 (v1.5 code) · CC-BY-NC-SA-4.0 (weights)",
     "params": "0.5B",
     "vram_gb": 12,
     "languages": [
@@ -300,14 +369,44 @@
     "sample_version": "Fish Speech 1.5 · ttsds/fishspeech_1_5",
     "newer_model_id": "fish-audio-s2-pro",
     "best_for": "Comparing earlier Fish Speech recordings with newer releases.",
-    "limitations": "Historical sample set. Check the exact 1.5 code and weight licenses; current repository instructions target S2 Pro."
+    "limitations": "Historical sample set. Check the exact 1.5 code and weight licenses; current repository instructions target S2 Pro.",
+    "hf_url": "https://huggingface.co/fishaudio/fish-speech-1.5",
+    "commercial_use": "noncommercial",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0 (pinned v1.5.0 release)",
+      "weights": "CC-BY-NC-SA-4.0 (Fish Speech 1.5)",
+      "notes": "Fish Speech 1.5 weights are CC-BY-NC-SA-4.0. Its v1.5.0 code tag is Apache-2.0; the current main branch has moved to S2 under a research license. Keep the checkpoint and code revision matched.",
+      "sources": [
+        "https://github.com/fishaudio/fish-speech/blob/main/LICENSE",
+        "https://github.com/fishaudio/fish-speech/blob/main/README.md",
+        "https://huggingface.co/fishaudio/fish-speech-1.5",
+        "https://github.com/fishaudio/fish-speech/blob/v1.5.0/LICENSE"
+      ],
+      "checkpoint": "fishaudio/fish-speech-1.5",
+      "weight_revision": "275a984d33c33659e39eed41ff5bcd6e67517f4c"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/fishaudio/fish-speech/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/fishaudio/fish-speech/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/fishaudio/fish-speech-1.5"
+      }
+    ]
   },
   {
     "id": "piper",
     "name": "Piper",
     "tagline": "Tiny, fast, runs offline on a Raspberry Pi",
     "repo_url": "https://github.com/OHF-Voice/piper1-gpl",
-    "license": "GPL-3.0 (current engine); voice licenses vary",
+    "license": "GPL-3.0 engine; voice licenses vary",
     "params": "Voice-dependent",
     "vram_gb": 0,
     "languages": [
@@ -363,12 +462,39 @@
       {
         "label": "Recording source and voice attribution",
         "url": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/OHF-Voice/piper1-gpl/blob/main/COPYING"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/OHF-Voice/piper1-gpl/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/rhasspy/piper-voices"
       }
     ],
     "reviewed_at": "2026-09-14",
     "quickstart": "python -m piper.download_voices en_US-ljspeech-medium\npython -m piper -m en_US-ljspeech-medium.onnx -f output.wav -- \"Hello from OpenSpeech.\"",
     "limitations": "The current Piper engine uses GPL-3.0; each voice has its own terms. These recordings use the public-domain LJ Speech dataset voice. Older Rhasspy engine releases used MIT.",
-    "hardware_notes": "These samples were generated on an Apple Silicon CPU. No cross-model speed benchmark is claimed."
+    "hardware_notes": "These samples were generated on an Apple Silicon CPU. No cross-model speed benchmark is claimed.",
+    "hf_url": "https://huggingface.co/rhasspy/piper-voices",
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "GPL-3.0 (current OHF engine)",
+      "weights": "Varies by voice checkpoint",
+      "notes": "Commercial use of GPL code is possible, with distribution obligations. The umbrella voice-repository tag does not license every voice. Select and review the exact voice MODEL_CARD and dataset terms before deployment.",
+      "sources": [
+        "https://github.com/OHF-Voice/piper1-gpl/blob/main/COPYING",
+        "https://github.com/OHF-Voice/piper1-gpl/blob/main/README.md",
+        "https://huggingface.co/rhasspy/piper-voices"
+      ],
+      "checkpoint": "rhasspy/piper-voices",
+      "weight_revision": "c10ece1aade47bb51c153c893d14e5bf8e5b7117"
+    }
   },
   {
     "id": "bark",
@@ -470,7 +596,36 @@
     "editorial": {
       "pitch": "The chaotic one — generates laughter, sighs, even music. Use with intention."
     },
-    "about": "Bark, from Suno, is a generative text-to-audio model rather than a plain TTS system. Beyond multilingual speech it produces laughter, sighs, crying, music, and background sounds from inline cues — trading precise control for creative range. Still unmatched for character and chaos."
+    "about": "Bark, from Suno, is a generative text-to-audio model rather than a plain TTS system. Beyond multilingual speech it produces laughter, sighs, crying, music, and background sounds from inline cues — trading precise control for creative range. Still unmatched for character and chaos.",
+    "hf_url": "https://huggingface.co/suno/bark",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "MIT",
+      "notes": "The publisher explicitly permits commercial use of the released Bark checkpoints. Retain notices and separately check any reference recordings or added assets.",
+      "sources": [
+        "https://github.com/suno-ai/bark/blob/main/LICENSE",
+        "https://github.com/suno-ai/bark/blob/main/README.md",
+        "https://huggingface.co/suno/bark"
+      ],
+      "checkpoint": "suno/bark",
+      "weight_revision": "70a8a7d34168586dc5d028fa9666aceade177992"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/suno-ai/bark/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/suno-ai/bark/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/suno/bark"
+      }
+    ]
   },
   {
     "id": "f5-tts",
@@ -506,7 +661,36 @@
     "editorial": {
       "pitch": "Fast, flow-matched voice cloning. Zero-shot from a short reference."
     },
-    "about": "F5-TTS uses flow matching with a diffusion transformer to produce fluent, faithful zero-shot voice clones from a single short reference. It became a community favorite for its simple architecture, fast inference, and surprisingly robust cloning quality. The official pretrained weights are CC-BY-NC-4.0 (non-commercial); a community retrain called OpenF5-TTS is Apache-licensed for commercial use."
+    "about": "F5-TTS uses flow matching with a diffusion transformer to produce fluent, faithful zero-shot voice clones from a single short reference. It became a community favorite for its simple architecture, fast inference, and surprisingly robust cloning quality. The official pretrained weights are CC-BY-NC-4.0 (non-commercial); a community retrain called OpenF5-TTS is Apache-licensed for commercial use.",
+    "hf_url": "https://huggingface.co/SWivid/F5-TTS",
+    "commercial_use": "noncommercial",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "CC-BY-NC-4.0",
+      "notes": "The publisher explicitly limits pretrained weights because of the training-data license. MIT covers code, not commercial use of those weights.",
+      "sources": [
+        "https://github.com/SWivid/F5-TTS/blob/main/LICENSE",
+        "https://github.com/SWivid/F5-TTS/blob/main/README.md",
+        "https://huggingface.co/SWivid/F5-TTS"
+      ],
+      "checkpoint": "SWivid/F5-TTS",
+      "weight_revision": "84e5a410d9cead4de2f847e7c9369a6440bdfaca"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/SWivid/F5-TTS/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/SWivid/F5-TTS/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/SWivid/F5-TTS"
+      }
+    ]
   },
   {
     "id": "parler-tts",
@@ -582,7 +766,36 @@
       }
     ],
     "default_voice": "clear-female",
-    "about": "Parler-TTS, from Hugging Face's audio team, takes a different approach: instead of cloning a reference, you describe the speaker in text — \"a calm female voice with a slight British accent, speaking slowly\" — and it synthesizes that voice. Fully open training code and data recipes."
+    "about": "Parler-TTS, from Hugging Face's audio team, takes a different approach: instead of cloning a reference, you describe the speaker in text — \"a calm female voice with a slight British accent, speaking slowly\" — and it synthesizes that voice. Fully open training code and data recipes.",
+    "hf_url": "https://huggingface.co/parler-tts/parler-tts-mini-v1",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0 (parler-tts-mini-v1)",
+      "notes": "This decision covers the named Mini v1 checkpoint and official code. Preserve Apache notices and check any replacement checkpoint separately.",
+      "sources": [
+        "https://github.com/huggingface/parler-tts/blob/main/LICENSE",
+        "https://github.com/huggingface/parler-tts/blob/main/README.md",
+        "https://huggingface.co/parler-tts/parler-tts-mini-v1"
+      ],
+      "checkpoint": "parler-tts/parler-tts-mini-v1",
+      "weight_revision": "0392b9451a601e528fd863bbb0598431fee810d9"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/huggingface/parler-tts/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/huggingface/parler-tts/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/parler-tts/parler-tts-mini-v1"
+      }
+    ]
   },
   {
     "id": "dia",
@@ -607,8 +820,8 @@
         "gender": "f",
         "accent": "american",
         "samples": {
-          "neutral": "/samples/dia/s1/neutral.wav",
-          "emotional": "/samples/dia/s1/emotional.wav",
+          "neutral": null,
+          "emotional": null,
           "numbers": "/samples/dia/s1/numbers.wav"
         }
       },
@@ -624,11 +837,42 @@
         }
       }
     ],
-    "default_voice": "s1",
+    "samples_note": "Two recordings of Speaker 1 did not say their sentence, so we took them down.",
+    "default_voice": "s2",
     "editorial": {
       "pitch": "Sounds like a podcast — two-speaker dialogue out of the box."
     },
-    "about": "Dia generates full conversations directly from screenplay-style text — tag lines with [S1] and [S2] and it renders a natural two-voice dialogue in a single pass, complete with laughs, coughs, and throat-clears. A 1.6B model that went viral for podcast-style output rivaling paid tools. Nari Labs released Dia2 in November 2025."
+    "about": "Dia generates full conversations directly from screenplay-style text — tag lines with [S1] and [S2] and it renders a natural two-voice dialogue in a single pass, complete with laughs, coughs, and throat-clears. A 1.6B model that went viral for podcast-style output rivaling paid tools. Nari Labs released Dia2 in November 2025.",
+    "newer_model_id": "dia2-2b",
+    "hf_url": "https://huggingface.co/nari-labs/Dia-1.6B",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0 (Dia-1.6B)",
+      "notes": "Original Dia-1.6B, not Dia2. Third-party codecs and any supplied reference audio retain separate terms; the model license does not confer a right to copy a person’s voice.",
+      "sources": [
+        "https://github.com/nari-labs/dia/blob/main/LICENSE",
+        "https://github.com/nari-labs/dia/blob/main/README.md",
+        "https://huggingface.co/nari-labs/Dia-1.6B"
+      ],
+      "checkpoint": "nari-labs/Dia-1.6B",
+      "weight_revision": "257bc72f9b78182ccc6fa07675a9ae4c1a44e2cd"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/nari-labs/dia/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/nari-labs/dia/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/nari-labs/Dia-1.6B"
+      }
+    ]
   },
   {
     "id": "cosyvoice2",
@@ -667,14 +911,43 @@
     ],
     "default_voice": "default",
     "about": "CosyVoice 2 from Alibaba's FunAudioLLM team is engineered for real-time use: streaming synthesis at roughly 150ms first-packet latency with quality nearly identical to offline mode. It supports zero-shot cloning, cross-lingual synthesis, dialect control, and natural-language instructions over emotion and style. CosyVoice 3, a newer 0.5B Apache-2.0 model in the same family, has since been released.",
-    "newer_model_id": "cosyvoice3"
+    "newer_model_id": "cosyvoice3",
+    "hf_url": "https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0 (CosyVoice2-0.5B)",
+      "notes": "Version-specific model card and repository agree on Apache-2.0. Review the exact tokenizer and reference recordings used in a deployment.",
+      "sources": [
+        "https://github.com/QwenAudio/CosyVoice/blob/main/LICENSE",
+        "https://github.com/QwenAudio/CosyVoice/blob/main/README.md",
+        "https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B"
+      ],
+      "checkpoint": "FunAudioLLM/CosyVoice2-0.5B",
+      "weight_revision": "eec1ae6c79877dbd9379285cf8789c9e0879293d"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/QwenAudio/CosyVoice/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/QwenAudio/CosyVoice/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B"
+      }
+    ]
   },
   {
     "id": "indextts2",
     "name": "IndexTTS 2",
     "tagline": "Bilibili's TTS with multi-speaker and precise emotion control",
     "repo_url": "https://github.com/index-tts/index-tts",
-    "license": "Bilibili Model License (non-commercial without authorization)",
+    "license": "Bilibili Model Use License (commercial conditions)",
     "params": "1B",
     "vram_gb": 8,
     "languages": [
@@ -700,14 +973,53 @@
       }
     ],
     "default_voice": "default",
-    "about": "IndexTTS 2, from Bilibili, targets professional dubbing: it's the rare autoregressive TTS with explicit duration control (hit an exact clip length) and disentangled emotion control — take the voice from one reference and the emotion from another, or steer it with text."
+    "about": "IndexTTS 2, from Bilibili, targets professional dubbing: it's the rare autoregressive TTS with explicit duration control (hit an exact clip length) and disentangled emotion control — take the voice from one reference and the emotion from another, or steer it with text.",
+    "hf_url": "https://huggingface.co/IndexTeam/IndexTTS-2",
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "bilibili Model Use License Agreement",
+      "weights": "bilibili Model Use License Agreement",
+      "notes": "The agreement grants conditional use rather than a blanket noncommercial restriction. It includes scale thresholds, downstream obligations and restrictions on improving other AI models. The English and Chinese weight-license files disagree on the annual-revenue threshold (RMB 1 billion versus RMB 100 million); obtain publisher clarification before relying on that threshold.",
+      "sources": [
+        "https://github.com/index-tts/index-tts/blob/main/LICENSE",
+        "https://github.com/index-tts/index-tts/blob/main/README.md",
+        "https://huggingface.co/IndexTeam/IndexTTS-2",
+        "https://huggingface.co/IndexTeam/IndexTTS-2/raw/740dcaff396282ffb241903d150ac011cd4b1ede/LICENSE.txt",
+        "https://huggingface.co/IndexTeam/IndexTTS-2/raw/740dcaff396282ffb241903d150ac011cd4b1ede/LICENSE_ZH.txt"
+      ],
+      "checkpoint": "IndexTeam/IndexTTS-2",
+      "weight_revision": "740dcaff396282ffb241903d150ac011cd4b1ede"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/index-tts/index-tts/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/index-tts/index-tts/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/IndexTeam/IndexTTS-2"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/IndexTeam/IndexTTS-2/raw/740dcaff396282ffb241903d150ac011cd4b1ede/LICENSE.txt"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/IndexTeam/IndexTTS-2/raw/740dcaff396282ffb241903d150ac011cd4b1ede/LICENSE_ZH.txt"
+      }
+    ]
   },
   {
     "id": "vibevoice",
     "name": "VibeVoice",
     "tagline": "Microsoft's long-form TTS — 90 minutes, 4 speakers",
     "repo_url": "https://github.com/microsoft/VibeVoice",
-    "license": "MIT",
+    "license": "MIT; additional model-card restrictions",
     "params": "1.5B",
     "vram_gb": 16,
     "languages": [
@@ -738,7 +1050,36 @@
       }
     ],
     "default_voice": "default",
-    "about": "VibeVoice is Microsoft's long-form TTS: it can synthesize up to ~90 minutes of continuous audio with up to four distinct speakers in a single generation — built for podcast-style content. Ultra-low-frame-rate tokenizers keep generation efficient despite the scale."
+    "about": "VibeVoice is Microsoft's long-form TTS: it can synthesize up to ~90 minutes of continuous audio with up to four distinct speakers in a single generation — built for podcast-style content. Ultra-low-frame-rate tokenizers keep generation efficient despite the scale.",
+    "hf_url": "https://huggingface.co/microsoft/VibeVoice-1.5B",
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "MIT tag with additional model-card use restrictions",
+      "notes": "The model card adds prohibited scenarios and describes the release as research/development, warning against commercial deployment without further testing. Treat the MIT tag and model-card restrictions together; commercial deployment is not cleared by this review.",
+      "sources": [
+        "https://github.com/microsoft/VibeVoice/blob/main/LICENSE",
+        "https://github.com/microsoft/VibeVoice/blob/main/README.md",
+        "https://huggingface.co/microsoft/VibeVoice-1.5B"
+      ],
+      "checkpoint": "microsoft/VibeVoice-1.5B",
+      "weight_revision": "c00898d257e6b46004e3e2866a47534085fb685a"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/microsoft/VibeVoice/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/microsoft/VibeVoice/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/microsoft/VibeVoice-1.5B"
+      }
+    ]
   },
   {
     "id": "qwen3-tts",
@@ -789,14 +1130,25 @@
     ],
     "sample_version": "Qwen3-TTS · CustomVoice Serena",
     "best_for": "Multilingual preset voices, voice design, and cloning across model variants.",
-    "limitations": "CustomVoice, VoiceDesign, and Base checkpoints provide different capabilities. The demo uses the English Serena preset."
+    "limitations": "CustomVoice, VoiceDesign, and Base checkpoints provide different capabilities. The demo uses the English Serena preset.",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "notes": "Applies to official Qwen3 checkpoints. Select CustomVoice, Base or VoiceDesign explicitly; supplied references require their own rights.",
+      "sources": [
+        "https://github.com/QwenLM/Qwen3-TTS",
+        "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+      ]
+    }
   },
   {
     "id": "orpheus-tts",
     "name": "Orpheus TTS",
     "tagline": "Llama-3 based, empathetic, low-latency for interactive apps",
     "repo_url": "https://github.com/canopyai/Orpheus-TTS",
-    "license": "Apache-2.0",
+    "license": "Apache-2.0 declaration; upstream Llama terms",
     "params": "3B",
     "vram_gb": 12,
     "languages": [
@@ -873,8 +1225,35 @@
       {
         "label": "Sample provider",
         "url": "https://replicate.com/lucataco/orpheus-3b-0.1-ft"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/canopyai/Orpheus-TTS/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/canopyai/Orpheus-TTS/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/canopylabs/orpheus-3b-0.1-ft"
       }
-    ]
+    ],
+    "hf_url": "https://huggingface.co/canopylabs/orpheus-3b-0.1-ft",
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0 tag; Llama 3.2 base-model dependency",
+      "notes": "The official checkpoint declares Apache but identifies Llama-3.2-3B-Instruct as a base. Review the inherited Llama terms and gated access agreement for the exact stack; do not treat the Apache tag as removing upstream obligations.",
+      "sources": [
+        "https://github.com/canopyai/Orpheus-TTS/blob/main/LICENSE",
+        "https://github.com/canopyai/Orpheus-TTS/blob/main/README.md",
+        "https://huggingface.co/canopylabs/orpheus-3b-0.1-ft"
+      ],
+      "checkpoint": "canopylabs/orpheus-3b-0.1-ft",
+      "weight_revision": "4206a56e5a68cf6cf96900a8a78acd3370c02eb6"
+    }
   },
   {
     "id": "kittentts",
@@ -906,7 +1285,36 @@
       }
     ],
     "default_voice": "default",
-    "about": "KittenTTS is an ultra-lightweight English TTS model — around 15 million parameters, small enough to run without a GPU entirely. It trades some expressiveness for extreme efficiency, with a handful of clean preset voices. Via the API it's effectively instant."
+    "about": "KittenTTS is an ultra-lightweight English TTS model — around 15 million parameters, small enough to run without a GPU entirely. It trades some expressiveness for extreme efficiency, with a handful of clean preset voices. Via the API it's effectively instant.",
+    "hf_url": "https://huggingface.co/KittenML/kitten-tts-nano-0.1",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0 (kitten-tts-nano-0.1)",
+      "notes": "This review covers the original 15M developer-preview checkpoint used by this entry. Later Nano 0.8 weights are a separate checkpoint and are not represented by the older audio.",
+      "sources": [
+        "https://github.com/KittenML/KittenTTS/blob/main/LICENSE",
+        "https://github.com/KittenML/KittenTTS/blob/main/README.md",
+        "https://huggingface.co/KittenML/kitten-tts-nano-0.1"
+      ],
+      "checkpoint": "KittenML/kitten-tts-nano-0.1",
+      "weight_revision": "7d99aae46867223af52d5ea16d076d8839ce1a2e"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/KittenML/KittenTTS/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/KittenML/KittenTTS/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/KittenML/kitten-tts-nano-0.1"
+      }
+    ]
   },
   {
     "id": "openvoice-v2",
@@ -943,14 +1351,43 @@
       }
     ],
     "default_voice": "default",
-    "about": "OpenVoice v2 clones the tone color of a reference speaker and then lets you control style — emotion, accent, rhythm, pauses, intonation — independently. It supports cross-lingual cloning into languages the reference speaker never spoke, and v2 moved to a permissive MIT license."
+    "about": "OpenVoice v2 clones the tone color of a reference speaker and then lets you control style — emotion, accent, rhythm, pauses, intonation — independently. It supports cross-lingual cloning into languages the reference speaker never spoke, and v2 moved to a permissive MIT license.",
+    "hf_url": "https://huggingface.co/myshell-ai/OpenVoiceV2",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "MIT (OpenVoiceV2)",
+      "notes": "The publisher explicitly permits commercial use of V1 and V2. Voice-conversion weights do not license the reference voice or replacement base TTS engine.",
+      "sources": [
+        "https://github.com/myshell-ai/OpenVoice/blob/main/LICENSE",
+        "https://github.com/myshell-ai/OpenVoice/blob/main/README.md",
+        "https://huggingface.co/myshell-ai/OpenVoiceV2"
+      ],
+      "checkpoint": "myshell-ai/OpenVoiceV2",
+      "weight_revision": "f36e7edfe1684461a8343844af60babc2efbb727"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/myshell-ai/OpenVoice/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/myshell-ai/OpenVoice/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/myshell-ai/OpenVoiceV2"
+      }
+    ]
   },
   {
     "id": "styletts2",
     "name": "StyleTTS 2",
     "tagline": "Diffusion-based, human-level naturalness on LibriTTS",
     "repo_url": "https://github.com/yl4579/StyleTTS2",
-    "license": "MIT",
+    "license": "MIT code; pretrained voice conditions",
     "params": "148M",
     "vram_gb": 4,
     "languages": [
@@ -975,7 +1412,36 @@
       }
     ],
     "default_voice": "default",
-    "about": "StyleTTS 2 made waves by reaching human-level naturalness on standard English benchmarks using style diffusion and adversarial training with large speech-language models. It supports zero-shot speaker adaptation from a short reference clip and remains a favorite for natural prosody."
+    "about": "StyleTTS 2 made waves by reaching human-level naturalness on standard English benchmarks using style diffusion and adversarial training with large speech-language models. It supports zero-shot speaker adaptation from a short reference clip and remains a favorite for natural prosody.",
+    "hf_url": "https://huggingface.co/yl4579/StyleTTS2-LibriTTS",
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "Publisher pretrained-model conditions",
+      "notes": "The README requires permission or synthesized-speech disclosure for certain reference voices outside the training set. Its code license is MIT, but the pretrained-model terms must also be followed.",
+      "sources": [
+        "https://github.com/yl4579/StyleTTS2/blob/main/LICENSE",
+        "https://github.com/yl4579/StyleTTS2/blob/main/README.md",
+        "https://huggingface.co/yl4579/StyleTTS2-LibriTTS"
+      ],
+      "checkpoint": "yl4579/StyleTTS2-LibriTTS",
+      "weight_revision": "3aa7ba7f8f275ec13dce21682a61494c35089e2a"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/yl4579/StyleTTS2/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/yl4579/StyleTTS2/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/yl4579/StyleTTS2-LibriTTS"
+      }
+    ]
   },
   {
     "id": "melotts",
@@ -1012,14 +1478,43 @@
       }
     ],
     "default_voice": "default",
-    "about": "MeloTTS from MyShell.ai is one of the most-downloaded open TTS models on Hugging Face. It covers English (with multiple accents), Spanish, French, Chinese, Japanese and Korean, and was designed for real-time inference even on CPU. A clean, dependable choice for multilingual products."
+    "about": "MeloTTS from MyShell.ai is one of the most-downloaded open TTS models on Hugging Face. It covers English (with multiple accents), Spanish, French, Chinese, Japanese and Korean, and was designed for real-time inference even on CPU. A clean, dependable choice for multilingual products.",
+    "hf_url": "https://huggingface.co/myshell-ai/MeloTTS-English",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "MIT (MeloTTS-English)",
+      "notes": "Official code and the English checkpoint explicitly allow commercial use under MIT. Other language checkpoints and phonemizer dependencies need their own notice handling.",
+      "sources": [
+        "https://github.com/myshell-ai/MeloTTS/blob/main/LICENSE",
+        "https://github.com/myshell-ai/MeloTTS/blob/main/README.md",
+        "https://huggingface.co/myshell-ai/MeloTTS-English"
+      ],
+      "checkpoint": "myshell-ai/MeloTTS-English",
+      "weight_revision": "bb4fb7346d566d277ba8c8c7dbfdf6786139b8ef"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/myshell-ai/MeloTTS/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/myshell-ai/MeloTTS/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/myshell-ai/MeloTTS-English"
+      }
+    ]
   },
   {
     "id": "spark-tts",
     "name": "Spark-TTS",
     "tagline": "Built on Qwen2.5, zero-shot voice cloning + style control",
     "repo_url": "https://github.com/SparkAudio/Spark-TTS",
-    "license": "CC-BY-NC-SA-4.0",
+    "license": "Apache-2.0 code; CC-BY-NC-SA-4.0 weights",
     "params": "500M",
     "vram_gb": 8,
     "languages": [
@@ -1045,7 +1540,36 @@
       }
     ],
     "default_voice": "default",
-    "about": "Spark-TTS builds speech generation directly on a 0.5B Qwen backbone with a single-stream codec, making it unusually simple and efficient. It does zero-shot cloning plus controllable voice creation — set gender, pitch, and speaking style to synthesize a new voice from scratch."
+    "about": "Spark-TTS builds speech generation directly on a 0.5B Qwen backbone with a single-stream codec, making it unusually simple and efficient. It does zero-shot cloning plus controllable voice creation — set gender, pitch, and speaking style to synthesize a new voice from scratch.",
+    "hf_url": "https://huggingface.co/SparkAudio/Spark-TTS-0.5B",
+    "commercial_use": "noncommercial",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "CC-BY-NC-SA-4.0",
+      "notes": "The publisher documents a change from Apache to CC-BY-NC-SA for weights because of training data. The current code remains Apache; commercial use of these weights is not covered.",
+      "sources": [
+        "https://github.com/SparkAudio/Spark-TTS/blob/main/LICENSE",
+        "https://github.com/SparkAudio/Spark-TTS/blob/main/README.md",
+        "https://huggingface.co/SparkAudio/Spark-TTS-0.5B"
+      ],
+      "checkpoint": "SparkAudio/Spark-TTS-0.5B",
+      "weight_revision": "642071559bfc6346c2359d19dcb6be3f9dd8a05d"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/SparkAudio/Spark-TTS/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/SparkAudio/Spark-TTS/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/SparkAudio/Spark-TTS-0.5B"
+      }
+    ]
   },
   {
     "id": "megatts3",
@@ -1078,7 +1602,36 @@
       }
     ],
     "default_voice": "default",
-    "about": "MegaTTS 3 is ByteDance's open release: a compact 0.45B diffusion-transformer TTS with high-quality zero-shot cloning, bilingual Chinese/English support with code-switching, and unusual extras like adjustable accent intensity for pronunciation control."
+    "about": "MegaTTS 3 is ByteDance's open release: a compact 0.45B diffusion-transformer TTS with high-quality zero-shot cloning, bilingual Chinese/English support with code-switching, and unusual extras like adjustable accent intensity for pronunciation control.",
+    "hf_url": "https://huggingface.co/ByteDance/MegaTTS3",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "notes": "Official repository and checkpoint agree on Apache-2.0. Any separately downloaded reference latents, recordings or conversion dependencies need their own asset review.",
+      "sources": [
+        "https://github.com/bytedance/MegaTTS3/blob/main/LICENSE",
+        "https://github.com/bytedance/MegaTTS3/blob/main/readme.md",
+        "https://huggingface.co/ByteDance/MegaTTS3"
+      ],
+      "checkpoint": "ByteDance/MegaTTS3",
+      "weight_revision": "409a7002b006d80f0730fca6f80441b08c10e738"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/bytedance/MegaTTS3/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/bytedance/MegaTTS3/blob/main/readme.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/ByteDance/MegaTTS3"
+      }
+    ]
   },
   {
     "id": "whisperspeech",
@@ -1111,14 +1664,44 @@
       }
     ],
     "default_voice": "default",
-    "about": "WhisperSpeech, from Collabora, flips OpenAI's Whisper architecture around to generate speech instead of transcribing it. It's trained entirely on properly licensed open data — a deliberately transparent, commercially safe stack — with voice cloning from reference audio."
+    "about": "WhisperSpeech, from Collabora, flips OpenAI's Whisper architecture around to generate speech instead of transcribing it. It's trained entirely on properly licensed open data — a deliberately transparent, commercially safe stack — with voice cloning from reference audio.",
+    "hf_url": "https://huggingface.co/collabora/whisperspeech",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "MIT (collabora/whisperspeech)",
+      "notes": "The official repository and published checkpoint collection declare MIT. Pin the selected semantic/acoustic checkpoint pair; check the vocoder and added speaker references separately.",
+      "sources": [
+        "https://github.com/WhisperSpeech/WhisperSpeech/blob/main/LICENSE",
+        "https://github.com/WhisperSpeech/WhisperSpeech/blob/main/README.md",
+        "https://huggingface.co/collabora/whisperspeech"
+      ],
+      "checkpoint": "collabora/whisperspeech",
+      "weight_revision": "0f05dcab0838f1afc061063d432c2664901a5eef"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/WhisperSpeech/WhisperSpeech/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/WhisperSpeech/WhisperSpeech/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/collabora/whisperspeech"
+      }
+    ]
   },
   {
     "id": "higgs-audio-v2",
     "name": "Higgs Audio v2",
     "tagline": "Built on Llama 3.2 3B, 10M+ hours of training audio",
     "repo_url": "https://github.com/boson-ai/higgs-audio",
-    "license": "Apache-2.0",
+    "license": "Boson Higgs Audio 2 Community License (weights; conditional commercial use)",
+    "hf_url": "https://huggingface.co/bosonai/higgs-tts-2-3b-base",
     "params": "3B",
     "vram_gb": 12,
     "languages": [
@@ -1149,7 +1732,28 @@
       }
     ],
     "default_voice": "default",
-    "about": "Higgs Audio v2 builds audio generation on top of a Llama-3-class language model trained on 10M+ hours of audio. It wins the majority of emotion benchmarks against leading commercial models and does things few others can: multi-speaker dialogue, melodic humming, and voice cloning with deep prosody understanding. Higgs Audio v3 (4B params) moved to a non-commercial research license, so v2 remains the recommended open pick."
+    "about": "Higgs Audio v2 is now published as Higgs TTS 2. Its model weights use the Boson Higgs Audio 2 Community License, which incorporates Meta Llama terms; they are not Apache-2.0. The agreement includes attribution and use conditions, plus a separate-license requirement above 100,000 annual active users. Review the exact checkpoint license before using it in a commercial service. OpenSpeech has not independently established a quality ranking for this model.",
+    "limitations": "Custom weight license with conditions for hosted services. License label checked September 19, 2026; remaining performance, language and historical sample details still require a full review.",
+    "sources": [
+      {
+        "label": "Current model card",
+        "url": "https://huggingface.co/bosonai/higgs-tts-2-3b-base"
+      },
+      {
+        "label": "Weight license",
+        "url": "https://huggingface.co/bosonai/higgs-tts-2-3b-base/blob/main/LICENSE"
+      }
+    ],
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "See repository license",
+      "weights": "Boson Higgs Audio 2 Community License",
+      "notes": "Weight agreement includes attribution, incorporated Llama terms, use restrictions and a separate-license requirement above 100,000 annual active users.",
+      "sources": [
+        "https://huggingface.co/bosonai/higgs-tts-2-3b-base/blob/main/LICENSE"
+      ]
+    }
   },
   {
     "id": "gpt-sovits",
@@ -1186,6 +1790,34 @@
           "numbers": null
         }
       }
+    ],
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "MIT (lj1995/GPT-SoVITS collection)",
+      "notes": "The official code and weight collection declare MIT. The collection contains multiple versions and auxiliary models; retain their individual notices and do not assume a user-trained voice has transferable speaker rights.",
+      "sources": [
+        "https://github.com/RVC-Boss/GPT-SoVITS/blob/main/LICENSE",
+        "https://github.com/RVC-Boss/GPT-SoVITS/blob/main/README.md",
+        "https://huggingface.co/lj1995/GPT-SoVITS"
+      ],
+      "checkpoint": "lj1995/GPT-SoVITS",
+      "weight_revision": "336b2ec4e8d4ac74740798dd40af44e74659ecaf"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/RVC-Boss/GPT-SoVITS/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/RVC-Boss/GPT-SoVITS/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/lj1995/GPT-SoVITS"
+      }
     ]
   },
   {
@@ -1195,7 +1827,7 @@
     "about": "CSM-1B is the open model from Sesame, whose 'Maya' assistant demo went viral for sounding uncannily present — breath, hesitation, tone shifts and all. It generates speech conditioned on conversation context, so replies sound like part of a dialogue rather than isolated lines. The open release is the base generation model behind that demo.",
     "repo_url": "https://github.com/SesameAILabs/csm",
     "hf_url": "https://huggingface.co/sesame/csm-1b",
-    "license": "Apache-2.0",
+    "license": "Apache-2.0; gated Llama dependency",
     "params": "1B",
     "vram_gb": 8,
     "languages": [
@@ -1218,6 +1850,34 @@
           "emotional": "/samples/sesame-csm-1b/context/emotional.wav",
           "numbers": "/samples/sesame-csm-1b/context/numbers.wav"
         }
+      }
+    ],
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0 tag; gated Llama dependency",
+      "notes": "The release requires access to Llama-3.2-1B and uses Mimi. CSM’s Apache declaration does not replace the tokenizer/base-access agreement or codec terms. Reference voices also require permission.",
+      "sources": [
+        "https://github.com/SesameAILabs/csm/blob/main/LICENSE",
+        "https://github.com/SesameAILabs/csm/blob/main/README.md",
+        "https://huggingface.co/sesame/csm-1b"
+      ],
+      "checkpoint": "sesame/csm-1b",
+      "weight_revision": "c92a71e1c419772e25be7dc14d952c2521a740ab"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/SesameAILabs/csm/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/SesameAILabs/csm/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/sesame/csm-1b"
       }
     ]
   },
@@ -1256,6 +1916,34 @@
           "numbers": "/samples/zonos/reference/numbers.wav"
         }
       }
+    ],
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0 (Zonos-v0.1-transformer)",
+      "notes": "This review covers the original transformer checkpoint. Keep notices for the codec, phonemizer and reference audio; hybrid and later checkpoints require distinct checks.",
+      "sources": [
+        "https://github.com/Zyphra/Zonos/blob/main/LICENSE",
+        "https://github.com/Zyphra/Zonos/blob/main/README.md",
+        "https://huggingface.co/Zyphra/Zonos-v0.1-transformer"
+      ],
+      "checkpoint": "Zyphra/Zonos-v0.1-transformer",
+      "weight_revision": "9d8331fc49cb5ba8aad2bb56cafd809c66598f4e"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/Zyphra/Zonos/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/Zyphra/Zonos/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/Zyphra/Zonos-v0.1-transformer"
+      }
     ]
   },
   {
@@ -1265,7 +1953,7 @@
     "about": "NeuTTS Air from Neuphonic is built to run in real time on a CPU — a ~0.7B-parameter model on a Qwen backbone that still manages instant voice cloning from around three seconds of reference audio. It's designed for on-device privacy, which also makes it one of the cheapest modern TTS models to serve.",
     "repo_url": "https://github.com/neuphonic/neutts-air",
     "hf_url": "https://huggingface.co/neuphonic/neutts-air",
-    "license": "Apache-2.0",
+    "license": "Apache-2.0 Air weights; code-version conditions",
     "params": "748M",
     "vram_gb": 0,
     "languages": [
@@ -1289,6 +1977,34 @@
           "numbers": "/samples/neutts-air/reference/numbers.wav"
         }
       }
+    ],
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Current shared repository: NeuTTS Open License v1.0",
+      "weights": "Apache-2.0 (original Air checkpoint)",
+      "notes": "The current repository explicitly distinguishes Apache Air weights from newer Nano/2E models under the NeuTTS Open License. Pin a compatible code revision and review its license, the codec and reference voices. Do not transfer Air’s Apache tag to the current shared code or newer models.",
+      "sources": [
+        "https://github.com/neuphonic/neutts/blob/main/LICENSE",
+        "https://github.com/neuphonic/neutts/blob/main/README.md",
+        "https://huggingface.co/neuphonic/neutts-air"
+      ],
+      "checkpoint": "neuphonic/neutts-air",
+      "weight_revision": "3bf9403646f0ca46a3f2250355d2ce4d1f70559c"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/neuphonic/neutts/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/neuphonic/neutts/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/neuphonic/neutts-air"
+      }
     ]
   },
   {
@@ -1298,7 +2014,7 @@
     "about": "Step-Audio-EditX from StepFun AI is built around iterative editing rather than one-shot generation: you can take audio you already made and regenerate just the emotion, style, or a paralinguistic detail (breathing, laughter) without touching the words or re-cloning the voice. It tops recent open-model Elo rankings for emotion control, and also handles Cantonese and Sichuanese dialects alongside standard Mandarin and English.",
     "repo_url": "https://github.com/stepfun-ai/Step-Audio-EditX",
     "hf_url": "https://huggingface.co/stepfun-ai/Step-Audio-EditX",
-    "license": "Apache-2.0",
+    "license": "Apache-2.0 code; weight terms unresolved",
     "params": "3B",
     "vram_gb": 12,
     "languages": [
@@ -1322,6 +2038,34 @@
           "emotional": null,
           "numbers": null
         }
+      }
+    ],
+    "commercial_use": "unresolved",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "No explicit weight-license grant located",
+      "notes": "The repository and model card explicitly license code under Apache, but the checked weight repository has no license tag or separate weight-license file. Commercial use of the weights remains unresolved; this source review does not grant it.",
+      "sources": [
+        "https://github.com/stepfun-ai/Step-Audio-EditX/blob/main/LICENSE",
+        "https://github.com/stepfun-ai/Step-Audio-EditX/blob/main/README.md",
+        "https://huggingface.co/stepfun-ai/Step-Audio-EditX"
+      ],
+      "checkpoint": "stepfun-ai/Step-Audio-EditX",
+      "weight_revision": "5fe2f8a05c2353301ad47d3c1747b262115da138"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/stepfun-ai/Step-Audio-EditX/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/stepfun-ai/Step-Audio-EditX/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/stepfun-ai/Step-Audio-EditX"
       }
     ]
   },
@@ -1356,6 +2100,34 @@
           "emotional": null,
           "numbers": null
         }
+      }
+    ],
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT Python/client; Apache-2.0 Rust backend",
+      "weights": "CC-BY-4.0 (tts-1.6b-en_fr)",
+      "notes": "Attribute Kyutai and preserve notices. Voice references have their own licenses: some are CC0/CC-BY and some are noncommercial. Select an eligible reference rather than treating the whole voice repository as one license.",
+      "sources": [
+        "https://github.com/kyutai-labs/delayed-streams-modeling/blob/main/LICENSE-APACHE",
+        "https://github.com/kyutai-labs/delayed-streams-modeling/blob/main/README.md",
+        "https://huggingface.co/kyutai/tts-1.6b-en_fr"
+      ],
+      "checkpoint": "kyutai/tts-1.6b-en_fr",
+      "weight_revision": "f65439609986c392cb12df63938abcc550c3fb15"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/kyutai-labs/delayed-streams-modeling/blob/main/LICENSE-APACHE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/kyutai-labs/delayed-streams-modeling/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/kyutai/tts-1.6b-en_fr"
       }
     ]
   },
@@ -1393,10 +2165,22 @@
     ],
     "sources": [
       {
-        "label": "Official model card and inference example",
+        "label": "License review source",
         "url": "https://huggingface.co/maya-research/maya1"
       }
-    ]
+    ],
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Model-card examples under the stated release terms; separate runtime dependencies",
+      "weights": "Apache-2.0",
+      "notes": "The publisher explicitly permits commercial use and describes pretraining a Llama-style architecture. Architectural similarity alone is not proof of inherited Llama weights. Check the separately loaded SNAC codec and runtime licenses.",
+      "sources": [
+        "https://huggingface.co/maya-research/maya1"
+      ],
+      "checkpoint": "maya-research/maya1",
+      "weight_revision": "21c682a0afef8c13a89b2512733c8bf5f0c52eb7"
+    }
   },
   {
     "id": "soulx-podcast",
@@ -1441,6 +2225,34 @@
           "numbers": null
         }
       }
+    ],
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0 (SoulX-Podcast-1.7B)",
+      "notes": "The publisher explicitly applies Apache to code and model weights. Review speaker reference files and downstream codec dependencies separately.",
+      "sources": [
+        "https://github.com/Soul-AILab/SoulX-Podcast/blob/main/LICENSE",
+        "https://github.com/Soul-AILab/SoulX-Podcast/blob/main/readme.md",
+        "https://huggingface.co/Soul-AILab/SoulX-Podcast-1.7B"
+      ],
+      "checkpoint": "Soul-AILab/SoulX-Podcast-1.7B",
+      "weight_revision": "7d381e3aa4f2ac9e23201b57957fd0499f8f2fd1"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/Soul-AILab/SoulX-Podcast/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/Soul-AILab/SoulX-Podcast/blob/main/readme.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/Soul-AILab/SoulX-Podcast-1.7B"
+      }
     ]
   },
   {
@@ -1450,7 +2262,7 @@
     "about": "Muyan-TTS from MYZY-AI is a LLaMA-3.2-3B-based pipeline trained on more than 100,000 hours of podcast audio for a total training cost of around $50,000. Unusually for open TTS, MYZY-AI released the full training code, not just inference — letting anyone reproduce or fine-tune the pipeline from scratch.",
     "repo_url": "https://github.com/MYZY-AI/Muyan-TTS",
     "hf_url": "https://huggingface.co/MYZY-AI/Muyan-TTS",
-    "license": "Apache-2.0",
+    "license": "Apache-2.0 declaration; upstream Llama terms",
     "params": "3B",
     "vram_gb": 10,
     "languages": [
@@ -1473,6 +2285,34 @@
           "emotional": null,
           "numbers": null
         }
+      }
+    ],
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0 tag; Llama-3.2-3B base",
+      "notes": "The repository identifies Llama-3.2-3B as its training base. Account for that upstream agreement as well as the publisher’s Apache declaration and codec/reference assets.",
+      "sources": [
+        "https://github.com/MYZY-AI/Muyan-TTS/blob/main/LICENSE",
+        "https://github.com/MYZY-AI/Muyan-TTS/blob/main/README.md",
+        "https://huggingface.co/MYZY-AI/Muyan-TTS"
+      ],
+      "checkpoint": "MYZY-AI/Muyan-TTS",
+      "weight_revision": "64cd5c9ddf0e7f06d556bd94fac4afa8c30d47ed"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://github.com/MYZY-AI/Muyan-TTS/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/MYZY-AI/Muyan-TTS/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/MYZY-AI/Muyan-TTS"
       }
     ]
   },
@@ -1515,6 +2355,24 @@
           "numbers": null
         }
       }
+    ],
+    "commercial_use": "noncommercial",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Check the chosen inference runtime separately",
+      "weights": "CC-BY-NC-4.0",
+      "notes": "The official card says the model inherits the noncommercial license of its supplied voice references. It is not an unrestricted commercial backend.",
+      "sources": [
+        "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603"
+      ],
+      "checkpoint": "mistralai/Voxtral-4B-TTS-2603",
+      "weight_revision": "b81be46c3777f88621676791b512bb01dc1cb970"
+    },
+    "sources": [
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603"
+      }
     ]
   },
   {
@@ -1555,8 +2413,24 @@
       {
         "label": "Recording source and voice attribution",
         "url": "https://replicate.com/kjjk10/llasa-3b-long"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/HKUSTAudio/Llasa-3B"
       }
-    ]
+    ],
+    "commercial_use": "noncommercial",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Check the selected inference recipe separately",
+      "weights": "CC-BY-NC-4.0; Llama base also identified",
+      "notes": "The official card explicitly prohibits free commercial use. Its Llama and codec dependencies do not override that restriction.",
+      "sources": [
+        "https://huggingface.co/HKUSTAudio/Llasa-3B"
+      ],
+      "checkpoint": "HKUSTAudio/Llasa-3B",
+      "weight_revision": "740b08c956fdde4a5a33f2caffbf004ff76e2748"
+    }
   },
   {
     "id": "chatterbox-turbo",
@@ -1605,7 +2479,18 @@
         "url": "https://huggingface.co/ResembleAI/chatterbox-turbo"
       }
     ],
-    "sample_version": "Chatterbox Turbo · Replicate preset Andy"
+    "sample_version": "Chatterbox Turbo · Replicate preset Andy",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "MIT",
+      "notes": "Official Turbo model terms allow commercial use. Reference audio and named preset rights require separate consideration.",
+      "sources": [
+        "https://github.com/resemble-ai/chatterbox",
+        "https://huggingface.co/ResembleAI/chatterbox-turbo"
+      ]
+    }
   },
   {
     "id": "chatterbox-nano",
@@ -1650,15 +2535,37 @@
         "url": "https://github.com/resemble-ai/chatterbox"
       },
       {
-        "label": "Model card",
+        "label": "License review source",
         "url": "https://huggingface.co/ResembleAI/chatterbox-nano"
       },
       {
         "label": "Recording source and voice attribution",
         "url": "https://huggingface.co/spaces/ResembleAI/chatterbox-nano-demo"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/resemble-ai/chatterbox/blob/master/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/resemble-ai/chatterbox/blob/master/README.md"
       }
     ],
-    "sample_version": "Chatterbox Nano 110M · official demo · synthetic Bella reference"
+    "sample_version": "Chatterbox Nano 110M · official demo · synthetic Bella reference",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "MIT (chatterbox-nano)",
+      "notes": "The separate Nano checkpoint card declares MIT. Use the documented nano configuration and authorized references; do not substitute Turbo audio as evidence of Nano quality.",
+      "sources": [
+        "https://github.com/resemble-ai/chatterbox/blob/master/LICENSE",
+        "https://github.com/resemble-ai/chatterbox/blob/master/README.md",
+        "https://huggingface.co/ResembleAI/chatterbox-nano"
+      ],
+      "checkpoint": "ResembleAI/chatterbox-nano",
+      "weight_revision": "71ccd1d0081b430592cea481f4307e764e07bc64"
+    }
   },
   {
     "id": "chatterbox-multilingual-v3",
@@ -1725,10 +2632,32 @@
         "url": "https://github.com/resemble-ai/chatterbox"
       },
       {
-        "label": "Model card",
+        "label": "License review source",
         "url": "https://huggingface.co/ResembleAI/chatterbox"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/resemble-ai/chatterbox/blob/master/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/resemble-ai/chatterbox/blob/master/README.md"
       }
-    ]
+    ],
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "MIT (Chatterbox multilingual collection)",
+      "notes": "The official multilingual collection declares MIT. Select the V3 file/configuration explicitly; this collection-level license review does not imply V2 and V3 samples or performance are interchangeable.",
+      "sources": [
+        "https://github.com/resemble-ai/chatterbox/blob/master/LICENSE",
+        "https://github.com/resemble-ai/chatterbox/blob/master/README.md",
+        "https://huggingface.co/ResembleAI/chatterbox"
+      ],
+      "checkpoint": "ResembleAI/chatterbox",
+      "weight_revision": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18"
+    }
   },
   {
     "id": "cosyvoice3",
@@ -1781,11 +2710,33 @@
         "url": "https://github.com/QwenAudio/CosyVoice"
       },
       {
-        "label": "Model card",
+        "label": "License review source",
         "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/QwenAudio/CosyVoice/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/QwenAudio/CosyVoice/blob/main/README.md"
       }
     ],
-    "sample_version": "Fun-CosyVoice3-0.5B-2512"
+    "sample_version": "Fun-CosyVoice3-0.5B-2512",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0 (Fun-CosyVoice3-0.5B-2512)",
+      "notes": "The dated CosyVoice3 checkpoint and repository agree on Apache. Use matching tokenizer/configuration and separately authorized reference recordings.",
+      "sources": [
+        "https://github.com/QwenAudio/CosyVoice/blob/main/LICENSE",
+        "https://github.com/QwenAudio/CosyVoice/blob/main/README.md",
+        "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512"
+      ],
+      "checkpoint": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+      "weight_revision": "29e01c4e8d000f4bcd70751be16fa94bf3d85a18"
+    }
   },
   {
     "id": "pocket-tts",
@@ -1843,7 +2794,18 @@
         "url": "https://huggingface.co/kyutai/tts-voices"
       }
     ],
-    "sample_version": "Pocket TTS · English 2026-01 checkpoint · Alba · local CPU"
+    "sample_version": "Pocket TTS · English 2026-01 checkpoint · Alba · local CPU",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "CC-BY-4.0",
+      "notes": "Weights require attribution. Reference-voice licenses vary; verify the selected voice separately. This entry covers the original English checkpoint; newer language checkpoints need individual review.",
+      "sources": [
+        "https://github.com/kyutai-labs/pocket-tts",
+        "https://huggingface.co/kyutai/pocket-tts"
+      ]
+    }
   },
   {
     "id": "fish-audio-s2-pro",
@@ -1903,7 +2865,17 @@
         "url": "https://huggingface.co/fishaudio/s2-pro"
       }
     ],
-    "sample_version": "Fish Audio S2 Pro"
+    "sample_version": "Fish Audio S2 Pro",
+    "commercial_use": "noncommercial",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Fish Audio Research License",
+      "weights": "Fish Audio Research License",
+      "notes": "Research and noncommercial use only under these terms; obtain a separate commercial license for a paid service.",
+      "sources": [
+        "https://huggingface.co/fishaudio/s2-pro"
+      ]
+    }
   },
   {
     "id": "moss-tts-v1-5",
@@ -1959,11 +2931,33 @@
         "url": "https://github.com/OpenMOSS/MOSS-TTS"
       },
       {
-        "label": "Model card",
+        "label": "License review source",
         "url": "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/OpenMOSS/MOSS-TTS/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/OpenMOSS/MOSS-TTS/blob/main/README.md"
       }
     ],
-    "release_date": "2026-05-26"
+    "release_date": "2026-05-26",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0 (MOSS-TTS-v1.5)",
+      "notes": "The versioned official weights and code declare Apache. The separately loaded MOSS audio tokenizer and any reference voice should be checked with the selected deployment recipe.",
+      "sources": [
+        "https://github.com/OpenMOSS/MOSS-TTS/blob/main/LICENSE",
+        "https://github.com/OpenMOSS/MOSS-TTS/blob/main/README.md",
+        "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5"
+      ],
+      "checkpoint": "OpenMOSS-Team/MOSS-TTS-v1.5",
+      "weight_revision": "cdd3b911b1585e3f2dbc7775ef10f9926f58850a"
+    }
   },
   {
     "id": "moss-tts-local-v1-5",
@@ -2019,15 +3013,37 @@
         "url": "https://github.com/OpenMOSS/MOSS-TTS"
       },
       {
-        "label": "Model card",
+        "label": "License review source",
         "url": "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5"
       },
       {
         "label": "SGLang-Omni setup",
         "url": "https://www.lmsys.org/blog/2026-06-17-moss-tts-local-v15/"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/OpenMOSS/MOSS-TTS/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/OpenMOSS/MOSS-TTS/blob/main/README.md"
       }
     ],
-    "release_date": "2026-06-18"
+    "release_date": "2026-06-18",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0 (Local-Transformer-v1.5)",
+      "notes": "This review covers the Local Transformer checkpoint, not the Delay model. Preserve notices and separately review its tokenizer/reference assets.",
+      "sources": [
+        "https://github.com/OpenMOSS/MOSS-TTS/blob/main/LICENSE",
+        "https://github.com/OpenMOSS/MOSS-TTS/blob/main/README.md",
+        "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5"
+      ],
+      "checkpoint": "OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5",
+      "weight_revision": "be7766a6735b98bd793f7c79fb720b4d0f5d13b8"
+    }
   },
   {
     "id": "moss-tts-nano",
@@ -2036,7 +3052,7 @@
     "about": "Compact CPU speech generation with streaming and voice cloning. Supports 48 kHz stereo through a separate audio tokenizer. Follow the ONNX CPU guide for lightweight deployment; language coverage depends on the checkpoint.",
     "repo_url": "https://github.com/OpenMOSS/MOSS-TTS-Nano",
     "hf_url": "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Nano-100M",
-    "license": "Apache-2.0 (code) · weight terms require review",
+    "license": "Apache-2.0",
     "params": "100M",
     "vram_gb": 0,
     "languages": [
@@ -2073,20 +3089,38 @@
         "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano"
       },
       {
-        "label": "Model card",
+        "label": "License review source",
         "url": "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Nano-100M"
       },
       {
-        "label": "Code license",
+        "label": "License review source",
         "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano/blob/main/LICENSE"
       },
       {
         "label": "Recording source and voice attribution",
         "url": "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Nano-100M-ONNX"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano/blob/main/README.md"
       }
     ],
     "release_date": "2026-04-10",
-    "sample_version": "MOSS-TTS Nano 100M · official ONNX CPU checkpoint · synthetic Bella reference"
+    "sample_version": "MOSS-TTS Nano 100M · official ONNX CPU checkpoint · synthetic Bella reference",
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0; root LICENSE now present",
+      "weights": "Apache-2.0 model-card declaration",
+      "notes": "The README’s warning applies only before a root LICENSE exists; that Apache license is now present. The weight card also declares Apache. Check the separately loaded tokenizer and selected reference voices.",
+      "sources": [
+        "https://github.com/OpenMOSS/MOSS-TTS-Nano/blob/main/LICENSE",
+        "https://github.com/OpenMOSS/MOSS-TTS-Nano/blob/main/README.md",
+        "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Nano-100M"
+      ],
+      "checkpoint": "OpenMOSS-Team/MOSS-TTS-Nano-100M",
+      "weight_revision": "44502f80dbf9743528fa921cc544d662c685ebec"
+    }
   },
   {
     "id": "omnivoice",
@@ -2142,10 +3176,32 @@
         "url": "https://github.com/k2-fsa/OmniVoice"
       },
       {
-        "label": "Model card",
+        "label": "License review source",
         "url": "https://huggingface.co/k2-fsa/OmniVoice"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/k2-fsa/OmniVoice/blob/master/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/k2-fsa/OmniVoice/blob/master/README.md"
       }
-    ]
+    ],
+    "commercial_use": "noncommercial",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "CC-BY-NC, explicitly stated in repository",
+      "notes": "The model card lacks a license tag, but the official repository explicitly limits pretrained weights to CC-BY-NC because of training data. The code’s Apache license is not a commercial weight grant.",
+      "sources": [
+        "https://github.com/k2-fsa/OmniVoice/blob/master/LICENSE",
+        "https://github.com/k2-fsa/OmniVoice/blob/master/README.md",
+        "https://huggingface.co/k2-fsa/OmniVoice"
+      ],
+      "checkpoint": "k2-fsa/OmniVoice",
+      "weight_revision": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4"
+    }
   },
   {
     "id": "tada-3b-ml",
@@ -2154,7 +3210,7 @@
     "about": "Aligned text and speech generation with multilingual reference prompts. Requires the separate TADA codec and access to the Llama base model. Non-English reference audio should include a transcript.",
     "repo_url": "https://github.com/HumeAI/tada",
     "hf_url": "https://huggingface.co/HumeAI/tada-3b-ml",
-    "license": "MIT (code) · Llama 3.2 Community License (weights)",
+    "license": "MIT code; Llama 3.2 weights",
     "params": "3B base / ~4B total",
     "vram_gb": null,
     "languages": [
@@ -2199,9 +3255,422 @@
         "url": "https://github.com/HumeAI/tada"
       },
       {
-        "label": "Model card",
+        "label": "License review source",
         "url": "https://huggingface.co/HumeAI/tada-3b-ml"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/HumeAI/tada/blob/main/LICENSE"
+      },
+      {
+        "label": "License review source",
+        "url": "https://github.com/HumeAI/tada/blob/main/README.md"
+      },
+      {
+        "label": "License review source",
+        "url": "https://huggingface.co/HumeAI/tada-3b-ml/raw/713298b823669995b71fdd76ce7826eac90d81da/LICENSE"
       }
-    ]
+    ],
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT (LICENSE_CODE)",
+      "weights": "Llama 3.2 Community License",
+      "notes": "The publisher explicitly separates MIT code from Llama 3.2 weights. Follow the upstream agreement, attribution/use policy and access requirements; separately check the TADA codec and reference recordings.",
+      "sources": [
+        "https://github.com/HumeAI/tada/blob/main/LICENSE",
+        "https://github.com/HumeAI/tada/blob/main/README.md",
+        "https://huggingface.co/HumeAI/tada-3b-ml",
+        "https://huggingface.co/HumeAI/tada-3b-ml/raw/713298b823669995b71fdd76ce7826eac90d81da/LICENSE"
+      ],
+      "checkpoint": "HumeAI/tada-3b-ml",
+      "weight_revision": "713298b823669995b71fdd76ce7826eac90d81da"
+    }
+  },
+  {
+    "id": "voxcpm2",
+    "name": "VoxCPM2",
+    "tagline": "Multilingual speech with voice design and reference conditioning",
+    "about": "Evaluate multilingual narration and controllable voice generation. Language and speed claims come from the publisher. OpenSpeech has not yet measured this checkpoint or verified reference-voice rights.",
+    "repo_url": "https://github.com/OpenBMB/VoxCPM",
+    "hf_url": "https://huggingface.co/openbmb/VoxCPM2",
+    "license": "Apache-2.0",
+    "params": "2B",
+    "vram_gb": null,
+    "languages": [
+      "ar",
+      "my",
+      "zh",
+      "da",
+      "nl",
+      "en",
+      "fi",
+      "fr",
+      "de",
+      "el",
+      "he",
+      "hi",
+      "id",
+      "it",
+      "ja",
+      "km",
+      "ko",
+      "lo",
+      "ms",
+      "no",
+      "pl",
+      "pt",
+      "ru",
+      "es",
+      "sw",
+      "sv",
+      "tl",
+      "th",
+      "tr",
+      "vi"
+    ],
+    "voice_cloning": true,
+    "streaming": true,
+    "realtime_factor": null,
+    "install": "pip install voxcpm",
+    "category": "flagship",
+    "default_voice": "default",
+    "voices": [
+      {
+        "id": "default",
+        "name": "Samples pending",
+        "gender": "n",
+        "accent": "unspecified",
+        "samples": {
+          "neutral": null,
+          "emotional": null,
+          "numbers": null
+        }
+      }
+    ],
+    "added_at": "2026-09-20",
+    "reviewed_at": "2026-09-20",
+    "best_for": "Evaluate multilingual narration and controllable voice generation.",
+    "limitations": "Language and speed claims come from the publisher. OpenSpeech has not yet measured this checkpoint or verified reference-voice rights.",
+    "hardware_notes": "No OpenSpeech hardware benchmark yet; follow the checkpoint documentation.",
+    "sources": [
+      {
+        "label": "Official repository",
+        "url": "https://github.com/OpenBMB/VoxCPM"
+      },
+      {
+        "label": "Model card and weight terms",
+        "url": "https://huggingface.co/openbmb/VoxCPM2"
+      }
+    ],
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "notes": "Language and speed claims come from the publisher. OpenSpeech has not yet measured this checkpoint or verified reference-voice rights.",
+      "sources": [
+        "https://github.com/OpenBMB/VoxCPM",
+        "https://huggingface.co/openbmb/VoxCPM2"
+      ]
+    }
+  },
+  {
+    "id": "soprano-1-1",
+    "name": "Soprano 1.1",
+    "tagline": "Compact English speech model for low-latency inference",
+    "about": "Evaluate economical English narration on CPU or GPU. No voice cloning. Uncommon words can need pronunciation adjustments. Published speed claims are hardware-specific and have not been reproduced here.",
+    "repo_url": "https://github.com/ekwek1/soprano",
+    "hf_url": "https://huggingface.co/ekwek/Soprano-1.1-80M",
+    "license": "Apache-2.0",
+    "params": "80M",
+    "vram_gb": 0,
+    "languages": [
+      "en"
+    ],
+    "voice_cloning": false,
+    "streaming": true,
+    "realtime_factor": null,
+    "install": "pip install soprano-tts",
+    "category": "lightweight",
+    "default_voice": "default",
+    "voices": [
+      {
+        "id": "default",
+        "name": "Samples pending",
+        "gender": "n",
+        "accent": "unspecified",
+        "samples": {
+          "neutral": null,
+          "emotional": null,
+          "numbers": null
+        }
+      }
+    ],
+    "added_at": "2026-09-20",
+    "reviewed_at": "2026-09-20",
+    "best_for": "Evaluate economical English narration on CPU or GPU.",
+    "limitations": "No voice cloning. Uncommon words can need pronunciation adjustments. Published speed claims are hardware-specific and have not been reproduced here.",
+    "hardware_notes": "No OpenSpeech hardware benchmark yet; follow the checkpoint documentation.",
+    "sources": [
+      {
+        "label": "Official repository",
+        "url": "https://github.com/ekwek1/soprano"
+      },
+      {
+        "label": "Model card and weight terms",
+        "url": "https://huggingface.co/ekwek/Soprano-1.1-80M"
+      }
+    ],
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "notes": "No voice cloning. Uncommon words can need pronunciation adjustments. Published speed claims are hardware-specific and have not been reproduced here.",
+      "sources": [
+        "https://github.com/ekwek1/soprano",
+        "https://huggingface.co/ekwek/Soprano-1.1-80M"
+      ]
+    }
+  },
+  {
+    "id": "glm-tts",
+    "name": "GLM-TTS",
+    "tagline": "English and Chinese reference-conditioned speech",
+    "about": "Evaluate English and Chinese voice-conditioned speech. Supplied example prompt audio has separate research-only terms. Bring an authorized reference; do not use those examples as commercial presets. Hardware and quality remain unmeasured here.",
+    "repo_url": "https://github.com/zai-org/GLM-TTS",
+    "hf_url": "https://huggingface.co/zai-org/GLM-TTS",
+    "license": "MIT",
+    "params": "See model card",
+    "vram_gb": null,
+    "languages": [
+      "en",
+      "zh"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "git clone https://github.com/zai-org/GLM-TTS.git",
+    "category": "voice-cloning",
+    "default_voice": "default",
+    "voices": [
+      {
+        "id": "default",
+        "name": "Samples pending",
+        "gender": "n",
+        "accent": "unspecified",
+        "samples": {
+          "neutral": null,
+          "emotional": null,
+          "numbers": null
+        }
+      }
+    ],
+    "added_at": "2026-09-20",
+    "reviewed_at": "2026-09-20",
+    "best_for": "Evaluate English and Chinese voice-conditioned speech.",
+    "limitations": "Supplied example prompt audio has separate research-only terms. Bring an authorized reference; do not use those examples as commercial presets. Hardware and quality remain unmeasured here. Streaming support was not verified in the cited repository.",
+    "hardware_notes": "No OpenSpeech hardware benchmark yet; follow the checkpoint documentation.",
+    "sources": [
+      {
+        "label": "Official repository",
+        "url": "https://github.com/zai-org/GLM-TTS"
+      },
+      {
+        "label": "Model card and weight terms",
+        "url": "https://huggingface.co/zai-org/GLM-TTS"
+      }
+    ],
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "MIT",
+      "notes": "Supplied example prompt audio has separate research-only terms. Bring an authorized reference; do not use those examples as commercial presets. Hardware and quality remain unmeasured here.",
+      "sources": [
+        "https://github.com/zai-org/GLM-TTS",
+        "https://huggingface.co/zai-org/GLM-TTS"
+      ]
+    }
+  },
+  {
+    "id": "dia2-2b",
+    "name": "Dia2 2B",
+    "tagline": "Streaming English dialogue with audio conditioning",
+    "about": "Evaluate short two-speaker English dialogue. The model card limits generation to two minutes. Codec and other third-party licenses remain applicable. No OpenSpeech benchmark or hosted integration yet.",
+    "repo_url": "https://github.com/nari-labs/dia2",
+    "hf_url": "https://huggingface.co/nari-labs/Dia2-2B",
+    "license": "Apache-2.0",
+    "params": "2B",
+    "vram_gb": null,
+    "languages": [
+      "en"
+    ],
+    "voice_cloning": true,
+    "streaming": true,
+    "realtime_factor": null,
+    "install": "git clone https://github.com/nari-labs/dia2.git",
+    "category": "dialogue",
+    "default_voice": "default",
+    "voices": [
+      {
+        "id": "default",
+        "name": "Samples pending",
+        "gender": "n",
+        "accent": "unspecified",
+        "samples": {
+          "neutral": null,
+          "emotional": null,
+          "numbers": null
+        }
+      }
+    ],
+    "added_at": "2026-09-20",
+    "reviewed_at": "2026-09-20",
+    "best_for": "Evaluate short two-speaker English dialogue.",
+    "limitations": "The model card limits generation to two minutes. Codec and other third-party licenses remain applicable. No OpenSpeech benchmark or hosted integration yet.",
+    "hardware_notes": "No OpenSpeech hardware benchmark yet; follow the checkpoint documentation.",
+    "sources": [
+      {
+        "label": "Official repository",
+        "url": "https://github.com/nari-labs/dia2"
+      },
+      {
+        "label": "Model card and weight terms",
+        "url": "https://huggingface.co/nari-labs/Dia2-2B"
+      }
+    ],
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "notes": "The model card limits generation to two minutes. Codec and other third-party licenses remain applicable. No OpenSpeech benchmark or hosted integration yet.",
+      "sources": [
+        "https://github.com/nari-labs/dia2",
+        "https://huggingface.co/nari-labs/Dia2-2B"
+      ]
+    }
+  },
+  {
+    "id": "auk",
+    "name": "AuK",
+    "tagline": "Instruction-guided speech generation and editing",
+    "about": "Evaluate speech editing and instruction-controlled generation. Recent specialist release. Speed, memory, reference handling and output quality have not been validated by OpenSpeech. Follow the publisher cookbook.",
+    "repo_url": "https://github.com/Tencent-Hunyuan/AuK",
+    "hf_url": "https://huggingface.co/tencent/AuK",
+    "license": "MIT",
+    "params": "1.5B",
+    "vram_gb": null,
+    "languages": [
+      "en",
+      "zh"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "See the official repository installation guide.",
+    "category": "controllable",
+    "default_voice": "default",
+    "voices": [
+      {
+        "id": "default",
+        "name": "Samples pending",
+        "gender": "n",
+        "accent": "unspecified",
+        "samples": {
+          "neutral": null,
+          "emotional": null,
+          "numbers": null
+        }
+      }
+    ],
+    "added_at": "2026-09-20",
+    "reviewed_at": "2026-09-20",
+    "best_for": "Evaluate speech editing and instruction-controlled generation.",
+    "limitations": "Recent specialist release. Speed, memory, reference handling and output quality have not been validated by OpenSpeech. Follow the publisher cookbook.",
+    "hardware_notes": "No OpenSpeech hardware benchmark yet; follow the checkpoint documentation.",
+    "sources": [
+      {
+        "label": "Official repository",
+        "url": "https://github.com/Tencent-Hunyuan/AuK"
+      },
+      {
+        "label": "Model card and weight terms",
+        "url": "https://huggingface.co/tencent/AuK"
+      }
+    ],
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "MIT",
+      "notes": "Recent specialist release. Speed, memory, reference handling and output quality have not been validated by OpenSpeech. Follow the publisher cookbook.",
+      "sources": [
+        "https://github.com/Tencent-Hunyuan/AuK",
+        "https://huggingface.co/tencent/AuK"
+      ]
+    }
+  },
+  {
+    "id": "auk-flash",
+    "name": "AuK-Flash",
+    "tagline": "Distilled four-step speech generation and editing",
+    "about": "Evaluate lower-latency speech editing against the base AuK model. Four-step inference is a publisher capability claim, not an OpenSpeech speed measurement. Reference rights and deployment behavior require task-specific review.",
+    "repo_url": "https://github.com/Tencent-Hunyuan/AuK",
+    "hf_url": "https://huggingface.co/tencent/AuK-Flash",
+    "license": "MIT",
+    "params": "1.5B",
+    "vram_gb": null,
+    "languages": [
+      "en",
+      "zh"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "See the official repository installation guide.",
+    "category": "controllable",
+    "default_voice": "default",
+    "voices": [
+      {
+        "id": "default",
+        "name": "Samples pending",
+        "gender": "n",
+        "accent": "unspecified",
+        "samples": {
+          "neutral": null,
+          "emotional": null,
+          "numbers": null
+        }
+      }
+    ],
+    "added_at": "2026-09-20",
+    "reviewed_at": "2026-09-20",
+    "best_for": "Evaluate lower-latency speech editing against the base AuK model.",
+    "limitations": "Four-step inference is a publisher capability claim, not an OpenSpeech speed measurement. Reference rights and deployment behavior require task-specific review.",
+    "hardware_notes": "No OpenSpeech hardware benchmark yet; follow the checkpoint documentation.",
+    "sources": [
+      {
+        "label": "Official repository",
+        "url": "https://github.com/Tencent-Hunyuan/AuK"
+      },
+      {
+        "label": "Model card and weight terms",
+        "url": "https://huggingface.co/tencent/AuK-Flash"
+      }
+    ],
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-09-20",
+      "code": "MIT",
+      "weights": "MIT",
+      "notes": "Four-step inference is a publisher capability claim, not an OpenSpeech speed measurement. Reference rights and deployment behavior require task-specific review.",
+      "sources": [
+        "https://github.com/Tencent-Hunyuan/AuK",
+        "https://huggingface.co/tencent/AuK-Flash"
+      ]
+    }
   }
 ]

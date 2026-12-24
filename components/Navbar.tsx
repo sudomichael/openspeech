@@ -2,9 +2,8 @@ import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
 import SearchTrigger from "./SearchTrigger";
 import MobileMenu from "./MobileMenu";
-import { GithubIcon } from "./Icons";
-
-const REPO_URL = "https://github.com/sudomichael/openspeech";
+import TrackedLink from "./TrackedLink";
+import { CLOUD_URL } from "@/lib/site";
 
 const NAV_LINKS = [
   { href: "/directory", label: "Directory" },
@@ -18,20 +17,12 @@ export default function Navbar() {
   return (
     <nav className="sticky top-0 z-40 backdrop-blur-md bg-canvas/80 border-b border-border">
       <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-7 h-7 rounded-md bg-accent flex items-center justify-center text-accent-fg font-semibold text-sm">
-            O
-          </div>
-          <span className="font-semibold tracking-tight text-[15px]">
-            OpenSpeech
-          </span>
-          <span className="hidden sm:inline text-[10px] uppercase tracking-widest text-fg-subtle ml-1 border border-border rounded px-1.5 py-0.5">
-            beta
-          </span>
+        <Link href="/" className="flex shrink-0 items-center gap-2 group">
+          <span className="font-display text-lg font-bold tracking-tight [font-stretch:112%]">OpenSpeech</span>
         </Link>
 
-        <div className="flex items-center gap-1 sm:gap-2 text-sm">
-          <SearchTrigger />
+        <div className="flex min-w-0 items-center gap-1 sm:gap-2 text-sm">
+          <span className="lg:hidden xl:inline-flex"><SearchTrigger /></span>
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -41,25 +32,12 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <a
-            href={REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3 py-1.5 rounded-md text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors inline-flex items-center gap-1.5"
-          >
-            <GithubIcon />
-            <span className="hidden sm:inline">GitHub</span>
-          </a>
           <ThemeToggle />
-          <a
-            href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex ml-1 px-3.5 py-1.5 rounded-md bg-accent text-accent-fg text-[13px] font-medium hover:opacity-90 transition-opacity"
-          >
-            Contribute
-          </a>
-          <MobileMenu links={NAV_LINKS} repoUrl={REPO_URL} />
+          <TrackedLink href={`${CLOUD_URL}/studio/voiceover`} model="kokoro-82m"
+            className="hidden lg:inline-flex ml-1 shrink-0 items-center justify-center gap-2 rounded-md bg-fg text-canvas px-3.5 py-2 text-[13px] font-medium hover:opacity-90">
+            Create voiceover <span className="text-[10px] uppercase tracking-wide opacity-75">Paid</span>
+          </TrackedLink>
+          <MobileMenu links={NAV_LINKS} />
         </div>
       </div>
     </nav>

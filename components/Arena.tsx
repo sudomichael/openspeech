@@ -5,6 +5,7 @@ import type { Model, ScriptId } from "@/lib/types";
 import { scripts } from "@/lib/data";
 import { PauseIcon, PlayIcon } from "./Icons";
 import { claimPlayback } from "@/lib/audio-bus";
+import { recordingNote } from "@/lib/recording-notes";
 import { notifyVoteCast } from "./Leaderboard";
 
 const SCRIPT_IDS: ScriptId[] = ["neutral", "emotional", "numbers"];
@@ -22,7 +23,7 @@ function pickPair(models: Model[]): Pair | null {
   const scriptId = SCRIPT_IDS[Math.floor(Math.random() * SCRIPT_IDS.length)];
   const withSample = models.filter((m) => {
     const v = m.voices.find((v) => v.id === m.default_voice) ?? m.voices[0];
-    return !!v.samples[scriptId];
+    return !!v.samples[scriptId] && !recordingNote(v.samples[scriptId]);
   });
   if (withSample.length < 2) return null;
   const shuffled = [...withSample].sort(() => Math.random() - 0.5);
@@ -127,7 +128,7 @@ export default function Arena({ models }: { models: Model[] }) {
         </div>
         <div className="text-[11px] text-fg-subtle">Round {round}</div>
       </div>
-      <p className="display text-xl italic mb-6">
+      <p className="display text-xl mb-6">
         &ldquo;{scripts[pair.scriptId].text}&rdquo;
       </p>
 

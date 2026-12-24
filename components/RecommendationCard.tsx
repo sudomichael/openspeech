@@ -3,45 +3,32 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { Model } from "@/lib/types";
+import { paidWork } from "@/lib/paid-work";
 import SamplePlayer from "./SamplePlayer";
 import { ArrowRight } from "./Icons";
 import { useCompare } from "./CompareProvider";
 
-const RANK_STYLES: Record<string, { medal: string; label: string; ring: string }> = {
-  gold: {
-    medal: "🥇",
-    label: "Best overall",
-    ring: "ring-amber-300/40 dark:ring-amber-400/30",
-  },
-  silver: {
-    medal: "🥈",
-    label: "Runner-up",
-    ring: "ring-zinc-300/40 dark:ring-zinc-300/20",
-  },
-  bronze: {
-    medal: "🥉",
-    label: "Third place",
-    ring: "ring-orange-300/40 dark:ring-orange-400/20",
-  },
+const TASKS: Record<string, { label: string; description: string }> = {
+  "kokoro-82m": { label: "Everyday narration", description: "Compact English speech with eight hosted voices and paragraph editing from $0.02 per 1,000 characters." },
+  "qwen3-tts": { label: "Multilingual research", description: "An open speech family with multilingual capabilities. Check each checkpoint and the narrower hosted preset before choosing." },
+  "chatterbox-turbo": { label: "Expressive short speech", description: "A compact expressive model to evaluate for short clips. The hosted preset accepts up to 500 characters per recording." },
 };
 
 export default function RecommendationCard({ model }: { model: Model }) {
   const [voiceId, setVoiceId] = useState(model.default_voice);
   const voice = model.voices.find((v) => v.id === voiceId) ?? model.voices[0];
-  const compare = useCompare();
-  const rank = model.editorial?.rank ?? "gold";
-  const style = RANK_STYLES[rank];
+  const compare = useCompare(), paid = paidWork(model);
+  const task = TASKS[model.id];
   const selected = compare.isSelected(model.id);
 
   return (
     <div
-      className={`group relative flex flex-col bg-surface border border-border rounded-xl p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-all duration-200 ring-1 ${style.ring}`}
+      className={`group relative flex flex-col bg-surface border border-border rounded-xl p-6`}
     >
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2.5">
-          <span className="text-2xl leading-none">{style.medal}</span>
           <div className="text-[10px] uppercase tracking-wider text-fg-subtle font-semibold">
-            {style.label}
+            {task?.label ?? "Model to evaluate"}
           </div>
         </div>
         <button
@@ -69,14 +56,11 @@ export default function RecommendationCard({ model }: { model: Model }) {
         {model.name}
       </Link>
 
+      <p className="mb-2 text-sm"><a href={paid.source} title={paid.reason} className="font-medium underline decoration-border underline-offset-2 hover:decoration-fg">{paid.label}</a></p>
       <p className="text-base text-fg leading-snug mb-2">
-        {model.editorial?.pitch ?? model.tagline}
+        {task?.description ?? model.tagline}
       </p>
-      {model.editorial?.good_for && (
-        <p className="text-sm text-fg-muted leading-relaxed mb-5">
-          {model.editorial.good_for}
-        </p>
-      )}
+
 
       <div className="mt-auto pt-2">
         <div className="flex items-center justify-between gap-2 mb-3">

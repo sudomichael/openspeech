@@ -4,7 +4,7 @@ import { track } from "@/lib/analytics";
 import { CLOUD_URL } from "@/lib/site";
 import type { ComponentProps } from "react";
 
-export default function TrackedLink({ event = "cloud_click", model, children, href, onClick, ...props }: ComponentProps<"a"> & { event?: string; model?: string }) {
+export default function TrackedLink({ event = "cloud_click", model, voice, children, href, onClick, ...props }: ComponentProps<"a"> & { event?: string; model?: string; voice?: string }) {
   let destination = href;
   try {
     const url = new URL(href ?? "");
@@ -17,6 +17,10 @@ export default function TrackedLink({ event = "cloud_click", model, children, hr
   } catch { /* Relative links need no cross-site attribution. */ }
   return <a {...props} href={destination} onClick={(e) => {
     onClick?.(e);
-    if (!e.defaultPrevented) track(event, { model: model ?? "all" });
+    if (!e.defaultPrevented) {
+      let destinationPath = "unknown";
+      try { destinationPath = new URL(destination ?? "", window.location.origin).pathname; } catch {}
+      track(event, { model: model ?? "all", ...(voice ? { voice } : {}), destination: destinationPath, source_path: window.location.pathname });
+    }
   }}>{children}</a>;
 }

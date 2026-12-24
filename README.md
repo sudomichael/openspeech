@@ -1,45 +1,90 @@
 # OpenSpeech
 
-**An open directory of open-source text-to-speech models.**
-Every voice reads the same three scripts so you can actually compare them.
+**Hear open text-to-speech models read the same script, and see which ones you may use in paid work.**
 
-🌐 **Live at [openspeech.dev](https://www.openspeech.dev)**
+50 open models in one directory: recordings (29 models so far), the hardware they need, how to install them, and a license check of the code and the voice weights, done separately.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Site](https://img.shields.io/badge/site-openspeech.dev-blue)](https://www.openspeech.dev)
+[openspeech.dev](https://www.openspeech.dev) · [Compare voices](https://www.openspeech.dev/compare) · [Ask from your AI assistant](#ask-from-your-ai-assistant) · [Suggest a model](#suggest-a-model)
 
----
+![The front page of openspeech.dev: one sentence, drawn in the shape of the voice that reads it](.github/images/openspeech.png)
 
-## Why
+## Which voices may I use in paid work?
 
-ElevenLabs is expensive. Open-source TTS has caught up — but the models are scattered across GitHub, Hugging Face, and a dozen comparison blog posts. Finding one and actually *hearing* it usually means cloning a repo, fighting CUDA, and praying the weights still download.
+Many "open" speech models have open code but voice weights that forbid commercial use. We read both licenses for all 50 models (last check: 20 September 2026) and link the source of every answer in [`data/models.json`](data/models.json).
 
-OpenSpeech fixes that:
+30 models have licenses that allow it:
 
-- Every voice reads the same three scripts.
-- Specs, license, and install in one place.
-- Filter by license, VRAM, language, capability.
-- Add a new model with one PR.
+<details open>
+<summary><strong>The 30 models</strong></summary>
 
-## What's inside
+| Model | License | Languages | Voice cloning | Runs on |
+|---|---|---:|---|---|
+| [Kokoro-82M](https://www.openspeech.dev/models/kokoro-82m) | Apache-2.0 | 8 | no | CPU |
+| [Chatterbox](https://www.openspeech.dev/models/chatterbox) | MIT | 1 | yes | 8 GB GPU |
+| [Bark](https://www.openspeech.dev/models/bark) | MIT | 13 | yes | 12 GB GPU |
+| [Parler-TTS](https://www.openspeech.dev/models/parler-tts) | Apache-2.0 | 1 | no | 6 GB GPU |
+| [Dia](https://www.openspeech.dev/models/dia) | Apache-2.0 | 1 | yes | 10 GB GPU |
+| [CosyVoice 2](https://www.openspeech.dev/models/cosyvoice2) | Apache-2.0 | 7 | yes | 6 GB GPU |
+| [Qwen3-TTS](https://www.openspeech.dev/models/qwen3-tts) | Apache-2.0 | 10 | yes | 8 GB GPU |
+| [KittenTTS](https://www.openspeech.dev/models/kittentts) | Apache-2.0 | 1 | no | CPU |
+| [OpenVoice v2](https://www.openspeech.dev/models/openvoice-v2) | MIT | 6 | yes | 4 GB GPU |
+| [MeloTTS](https://www.openspeech.dev/models/melotts) | MIT | 6 | no | CPU |
+| [MegaTTS 3](https://www.openspeech.dev/models/megatts3) | Apache-2.0 | 2 | yes | 8 GB GPU |
+| [WhisperSpeech](https://www.openspeech.dev/models/whisperspeech) | MIT | 2 | yes | 6 GB GPU |
+| [GPT-SoVITS](https://www.openspeech.dev/models/gpt-sovits) | MIT | 5 | yes | 4 GB GPU |
+| [Zonos](https://www.openspeech.dev/models/zonos) | Apache-2.0 | 5 | yes | 8 GB GPU |
+| [Maya1](https://www.openspeech.dev/models/maya1) | Apache-2.0 | 1 | no | 12 GB GPU |
+| [SoulX-Podcast](https://www.openspeech.dev/models/soulx-podcast) | Apache-2.0 | 2 | yes | 8 GB GPU |
+| [Chatterbox Turbo](https://www.openspeech.dev/models/chatterbox-turbo) | MIT | 1 | yes | see page |
+| [Chatterbox Nano](https://www.openspeech.dev/models/chatterbox-nano) | MIT | 1 | yes | CPU |
+| [Chatterbox Multilingual V3](https://www.openspeech.dev/models/chatterbox-multilingual-v3) | MIT | 23 | yes | see page |
+| [CosyVoice 3](https://www.openspeech.dev/models/cosyvoice3) | Apache-2.0 | 9 | yes | see page |
+| [Pocket TTS](https://www.openspeech.dev/models/pocket-tts) | MIT (code) · CC-BY-4.0 (weights) | 6 | yes | CPU |
+| [MOSS-TTS v1.5](https://www.openspeech.dev/models/moss-tts-v1-5) | Apache-2.0 | 12 | yes | see page |
+| [MOSS-TTS Local Transformer v1.5](https://www.openspeech.dev/models/moss-tts-local-v1-5) | Apache-2.0 | 12 | yes | see page |
+| [MOSS-TTS Nano](https://www.openspeech.dev/models/moss-tts-nano) | Apache-2.0 | 2 | yes | CPU |
+| [VoxCPM2](https://www.openspeech.dev/models/voxcpm2) | Apache-2.0 | 30 | yes | see page |
+| [Soprano 1.1](https://www.openspeech.dev/models/soprano-1-1) | Apache-2.0 | 1 | no | CPU |
+| [GLM-TTS](https://www.openspeech.dev/models/glm-tts) | MIT | 2 | yes | see page |
+| [Dia2 2B](https://www.openspeech.dev/models/dia2-2b) | Apache-2.0 | 1 | yes | see page |
+| [AuK](https://www.openspeech.dev/models/auk) | MIT | 2 | yes | see page |
+| [AuK-Flash](https://www.openspeech.dev/models/auk-flash) | MIT | 2 | yes | see page |
 
-- 44 model entries, including version-specific recent releases
-- Standardized neutral, emotional, and numbers recordings, with missing samples clearly labeled
-- Custom-text comparisons for Kokoro, Chatterbox Turbo, Orpheus, and Qwen3-TTS
-- Source-linked model decisions, license notes, and installation examples
-- Weekly new-model discovery and review pull requests
+</details>
 
-See [September improvements and operations](docs/improvements-2026-09.md) for configuration, limits, analytics, and the recurring catalog workflow.
+- **With conditions (11):** Kyutai TTS (some of its voices are noncommercial), Piper, IndexTTS 2, VibeVoice, Orpheus TTS, StyleTTS 2, Higgs Audio v2, Sesame CSM-1B, NeuTTS Air, Muyan-TTS, TADA 3B Multilingual
+- **Not for commercial use without a separate license (8):** XTTS v2, Fish Speech 1.5, F5-TTS, Spark-TTS, Voxtral TTS, Llasa, Fish Audio S2 Pro, OmniVoice
+- **Unclear (1):** Step-Audio-EditX
 
-## Stack
+This is our reading, not legal advice. Licenses change: check the linked source before you ship. Copy a real person's voice only with their permission.
 
-- [Next.js 16](https://nextjs.org) (App Router, static site)
-- [Tailwind CSS v4](https://tailwindcss.com)
-- [Replicate](https://replicate.com) for sample generation
-- Catalog data lives in JSON in `data/`; Redis handles votes, demo quotas, and waitlist signup
+## Ask from your AI assistant
 
-## Run locally
+OpenSpeech is also an MCP server, so Claude, Cursor, VS Code and others can look up a model for you. It is free, read-only and needs no account.
+
+```bash
+claude mcp add --transport http openspeech https://www.openspeech.dev/mcp
+```
+
+For other assistants, add `https://www.openspeech.dev/mcp` as a remote MCP server. Then ask, for example: "Which open voice model speaks German, runs without a GPU and may be used in a product?"
+
+| Tool | What it answers |
+|---|---|
+| `find_tts_model` | Which models fit a language, a budget of GPU memory, or commercial use |
+| `compare_tts_models` | Two to four models next to each other |
+| `get_tts_model` | License, hardware, install command and recordings of one model |
+
+## Use the data
+
+[`data/models.json`](data/models.json) holds everything the site shows. For example, all models that may be used commercially and run without a GPU:
+
+```bash
+jq -r '.[] | select(.commercial_use == "permissive" and .vram_gb == 0) | .name' data/models.json
+```
+
+## Run it yourself
+
+You need Node 22 or newer.
 
 ```bash
 git clone https://github.com/sudomichael/openspeech
@@ -48,34 +93,22 @@ npm install
 npm run dev
 ```
 
-The samples are committed to `public/samples/` — you don't need a Replicate token just to browse. Or just visit [openspeech.dev](https://www.openspeech.dev) and skip the clone entirely.
+Open http://localhost:3000. The recordings are in the repository, so no keys are needed. Voting and saved listening reviews need a Redis database (`UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`); everything else works without it.
 
-## Generate new samples
+Built with Next.js, Tailwind CSS and plain JSON files.
 
-To add a new model or regenerate existing ones:
+## Suggest a model
 
-```bash
-echo "REPLICATE_API_TOKEN=r8_..." > .env.local
-npx tsx scripts/generate-replicate.ts          # full run
-npx tsx scripts/generate-replicate.ts --missing  # only missing samples
-```
+- [Send us the name of a model](https://app.openspeech.dev/help), or
+- add it yourself: one entry in `data/models.json` and three recordings. [CONTRIBUTING.md](CONTRIBUTING.md) shows how.
+- Heard a broken recording or found a wrong license? [Tell us](https://app.openspeech.dev/help).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
+29 of the 50 models have recordings so far. The other 21 are the most useful place to help.
 
-## Contributing
+## No server, no setup
 
-We want this to be the obvious place to compare open-source TTS. **Adding a model is one PR.**
-
-- 🆕 [Add a new model](CONTRIBUTING.md#adding-a-model)
-- 🐛 [Report a broken sample](https://github.com/sudomichael/openspeech/issues/new/choose)
-- 🗣️ [Suggest a model](https://github.com/sudomichael/openspeech/issues/new/choose)
-
-## Credits
-
-- Model list curated from [awesome-ai-voice](https://github.com/wildminder/awesome-ai-voice)
-- Sample generation via [Replicate](https://replicate.com)
-- Not affiliated with any model author
+[OpenSpeech Studio](https://app.openspeech.dev) is our paid service: write a script, pick an open voice, download the finished audio. It pays for this directory. The studio's code is not part of this repository.
 
 ## License
 
-MIT for the code. Each model retains its own license — see the individual model cards.
+The code is [MIT](LICENSE). Each model, voice and recording keeps the license of its own project. The first model list came from [awesome-ai-voice](https://github.com/wildminder/awesome-ai-voice). We are not affiliated with any model author.

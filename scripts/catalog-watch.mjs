@@ -1,8 +1,13 @@
 /** Weekly discovery: primary-source metadata only; never relabel existing audio. */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+let githubToken = process.env.GITHUB_TOKEN;
+if (!githubToken) {
+  try { githubToken = execFileSync('gh', ['auth', 'token'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { /* Public fallback; report rate limits. */ }
+}
 const models = JSON.parse(await readFile('data/models.json', 'utf8'));
-const authors = ['ResembleAI', 'Qwen', 'FunAudioLLM', 'fishaudio', 'kyutai', 'microsoft', 'OpenMOSS-Team', 'mistralai', 'bosonai', 'nari-labs', 'HumeAI', 'k2-fsa', 'hexgrad', 'canopylabs', 'maya-research', 'Soul-AILab'];
+const authors = ['ResembleAI', 'Qwen', 'FunAudioLLM', 'fishaudio', 'kyutai', 'microsoft', 'OpenMOSS-Team', 'mistralai', 'bosonai', 'nari-labs', 'HumeAI', 'k2-fsa', 'hexgrad', 'canopylabs', 'maya-research', 'Soul-AILab', 'openbmb', 'ekwek', 'zai-org', 'tencent', 'supertone-oss-archive', 'neuphonic', 'KittenML', 'ai4bharat'];
 const headers = process.env.HF_TOKEN ? { Authorization: `Bearer ${process.env.HF_TOKEN}` } : {};
 const failures = [];
 async function get(url) {
@@ -17,19 +22,22 @@ for (const author of authors) {
 // Also discover publishers outside the watch list, with popularity as a review aid.
 const trending = await get('https://huggingface.co/api/models?pipeline_tag=text-to-speech&sort=trendingScore&direction=-1&limit=50&full=true');
 if (Array.isArray(trending)) fetched.push(...trending);
-const known = new Set(models.map((m) => m.hf_url?.replace('https://huggingface.co/', '')).filter(Boolean));
-const candidates = [...new Map(fetched.map((m) => [m.id, m])).values()].filter((m) => !known.has(m.id)).map((m) => ({
+const normalize = value => value.toLowerCase().replace(/\/$/, '');
+const known = new Set(models.flatMap(m => [m.hf_url, ...(m.sources ?? []).map(s => s.url)]).filter(url => /^https:\/\/huggingface.co\/[^/]+\/[^/]+\/?$/.test(url ?? '')).map(url => normalize(url.replace('https://huggingface.co/', ''))));
+const candidates = [...new Map(fetched.map((m) => [normalize(m.id), m])).values()].filter((m) => !known.has(normalize(m.id))).map((m) => ({
   id: m.id, url: `https://huggingface.co/${m.id}`, updated: m.lastModified ?? m.last_modified ?? null,
   downloads: m.downloads ?? 0, likes: m.likes ?? 0, license: m.cardData?.license ?? m.tags?.find((t) => t.startsWith('license:'))?.slice(8) ?? 'Needs review',
-})).sort((a,b) => b.likes - a.likes).slice(0,60);
+})).sort((a,b) => b.likes - a.likes);
 const snapshot = {};
+const attemptedRepos = new Set();
 for (const model of models) {
   const match = model.repo_url.match(/^https:\/\/github.com\/([^/]+\/[^/#]+)/);
   if (!match) continue;
   const repo = match[1];
-  if (snapshot[repo]) continue;
+  if (attemptedRepos.has(repo)) continue;
+  attemptedRepos.add(repo);
   try {
-    const r = await fetch(`https://api.github.com/repos/${repo}/readme`, { headers: { Accept: 'application/vnd.github.raw+json', ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) }, signal: AbortSignal.timeout(20000) });
+    const r = await fetch(`https://api.github.com/repos/${repo}/readme`, { headers: { Accept: 'application/vnd.github.raw+json', ...(githubToken ? { Authorization: `Bearer ${githubToken}` } : {}) }, signal: AbortSignal.timeout(20000) });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     snapshot[repo] = createHash('sha256').update(await r.text()).digest('hex');
   } catch (error) { failures.push({ url: model.repo_url, error: error.message }); }

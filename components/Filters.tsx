@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import type { Model } from "@/lib/types";
+import { paidWorkLabels } from "@/lib/paid-work";
 
 export type FilterState = {
   query: string;
   samplesOnly: boolean;
   license: string;
+  commercial?: string;
   maxVram: number | null;
   voiceCloning: boolean;
   streaming: boolean;
@@ -55,6 +57,13 @@ export default function Filters({ state, setState, models }: Props) {
           </select>
         </div>
 
+        <div>
+          <label htmlFor="filter-commercial" className={labelCls}>Paid work</label>
+          <select id="filter-commercial" value={state.commercial ?? ""} onChange={e => update("commercial", e.target.value)} className={selectCls}>
+            <option value="">All models</option>
+            {Object.entries(paidWorkLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </div>
         <div>
           <label htmlFor="filter-license" className={labelCls}>License</label>
           <select

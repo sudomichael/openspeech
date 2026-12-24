@@ -3,128 +3,47 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HostedCta from "@/components/HostedCta";
+import TrackedLink from "@/components/TrackedLink";
 import { ArrowRight } from "@/components/Icons";
 import { getModel } from "@/lib/data";
-import { languageNames } from "@/lib/site";
+import { CLOUD_URL, languageNames } from "@/lib/site";
 import type { Model } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "12 open-source ElevenLabs alternatives, compared (2026)",
+  title: "Open-source ElevenLabs alternatives: prices, samples and licenses",
   description:
-    "The best open-source ElevenLabs alternatives — Chatterbox, GPT-SoVITS, Kokoro, XTTS v2, Sesame CSM and more. Listen to standardized voice samples, compare specs, and self-host or use a hosted API.",
+    "Compare Kokoro, Qwen3-TTS, Chatterbox, VoxCPM2, Soprano and Pocket TTS by task, license and cost. See current hosted prices and self-hosting options.",
   alternates: { canonical: "/elevenlabs-alternatives" },
   openGraph: {
-    title: "12 open-source ElevenLabs alternatives, compared (2026)",
+    title: "Open-source ElevenLabs alternatives: prices, samples and licenses",
     description:
-      "Voice cloning, streaming, and long-form open-source TTS — with real, standardized voice samples for every model.",
+      "Task-based open-model choices with explicit license restrictions, samples where available and current hosting costs.",
     url: "/elevenlabs-alternatives",
   },
   twitter: {
     card: "summary_large_image",
-    title: "12 open-source ElevenLabs alternatives, compared (2026)",
+    title: "Open-source ElevenLabs alternatives: prices, samples and licenses",
     description:
-      "Voice cloning, streaming, and long-form open-source TTS — with real, standardized voice samples for every model.",
+      "Task-based open-model choices with explicit license restrictions, samples where available and current hosting costs.",
   },
 };
 
 type Pick = { id: string; bestFor: string; blurb: string };
 
 const PICKS: Pick[] = [
-  {
-    id: "chatterbox",
-    bestFor: "Best overall alternative",
-    blurb:
-      "Resemble AI's MIT-licensed model is the closest like-for-like swap: zero-shot voice cloning from seconds of audio, an emotion-exaggeration dial ElevenLabs doesn't have, and blind-test results where listeners frequently prefer it over commercial systems.",
-  },
-  {
-    id: "kokoro-82m",
-    bestFor: "Best on a budget",
-    blurb:
-      "At 82M parameters Kokoro tops quality-per-dollar charts. No cloning, but its preset voices are clean and consistent — and it's small enough to run almost anywhere.",
-  },
-  {
-    id: "xtts-v2",
-    bestFor: "Best multilingual cloning",
-    blurb:
-      "The community classic: clone a voice from ~6 seconds and speak it in 17 languages, including cross-language cloning. Mind the Coqui Public Model License if you use it commercially.",
-  },
-  {
-    id: "f5-tts",
-    bestFor: "Best one-shot cloning",
-    blurb:
-      "A single short reference clip is enough. F5-TTS's flow-matching design makes cloning fast, stable, and surprisingly faithful — a favorite for dubbing and narration pipelines.",
-  },
-  {
-    id: "gpt-sovits",
-    bestFor: "Best few-shot cloning",
-    blurb:
-      "The biggest community in open voice cloning. Zero-shot works from seconds of audio, but give it one minute of a voice and its few-shot training produces clones with fidelity zero-shot models can't match.",
-  },
-  {
-    id: "sesame-csm-1b",
-    bestFor: "Best for voice assistants",
-    blurb:
-      "The open model behind Sesame's viral 'Maya' demo. It conditions speech on conversation context, so replies carry the hesitations and tone shifts of a real back-and-forth.",
-  },
-  {
-    id: "orpheus-tts",
-    bestFor: "Best for conversation",
-    blurb:
-      "Built on Llama 3B, Orpheus nails conversational intonation and supports inline emotive tags — <laugh>, <sigh> — plus low-latency streaming for voice agents.",
-  },
-  {
-    id: "cosyvoice2",
-    bestFor: "Best for real-time agents",
-    blurb:
-      "Alibaba's streaming model answers in ~150ms with quality nearly identical to offline synthesis, with instruction control over emotion and dialect. The pick for interactive voice.",
-  },
-  {
-    id: "vibevoice",
-    bestFor: "Best for long-form",
-    blurb:
-      "Microsoft's VibeVoice generates up to ~90 minutes of continuous audio with up to four speakers in one pass — podcast-scale output no commercial API matches today.",
-  },
-  {
-    id: "dia",
-    bestFor: "Best for dialogue",
-    blurb:
-      "Write a screenplay with [S1]/[S2] tags and Dia performs the whole scene — two voices, laughs, coughs and all — in a single generation.",
-  },
-  {
-    id: "higgs-audio-v2",
-    bestFor: "Best expressiveness",
-    blurb:
-      "Boson AI's LLM-based model wins most emotion benchmarks against leading commercial systems and handles multi-speaker dialogue and even humming.",
-  },
-  {
-    id: "bark",
-    bestFor: "Best for creative audio",
-    blurb:
-      "Suno's Bark goes beyond speech: laughter, music, sound effects and nonverbal chaos from inline cues. Less control, more character.",
-  },
+  { id: "kokoro-82m", bestFor: "Economical narration", blurb: "Eight English voices in our paid studio. The paragraph editor combines recordings into an MP3 or WAV. No voice cloning. Compare the existing samples with your own script." },
+  { id: "qwen3-tts", bestFor: "Multilingual and controlled speech", blurb: "The upstream family offers presets, design and cloning modes. Our current hosted integration exposes an English preset; not all upstream capabilities are available in our studio." },
+  { id: "chatterbox-turbo", bestFor: "Expressive short speech", blurb: "An MIT-licensed speech model with expressive controls. Our hosted preset accepts up to 500 characters. Its generation price is higher than Kokoro." },
+  { id: "voxcpm2", bestFor: "Multilingual voice design", blurb: "A 2B model with Apache-licensed code and weights. Evaluate the official checkpoint on your languages and scripts. Not currently hosted by OpenSpeech." },
+  { id: "soprano-1-1", bestFor: "Compact English inference", blurb: "An 80M English model supporting CPU and GPU inference. No cloning. We measured local generation; cloud economics and blind quality comparisons remain unverified." },
+  { id: "pocket-tts", bestFor: "CPU speech generation", blurb: "The original English checkpoint has CC-BY-4.0 weights. Reference-voice licenses need separate review. Newer language checkpoints require their own checks." },
 ];
-
 const FAQ = [
-  {
-    q: "What is the best open-source alternative to ElevenLabs?",
-    a: "For most people it's Chatterbox — MIT-licensed, zero-shot voice cloning, and quality that holds up in blind tests against commercial systems. For pure narration on small hardware, Kokoro is hard to beat. For multilingual cloning, XTTS v2 or F5-TTS.",
-  },
-  {
-    q: "Is there a free ElevenLabs alternative?",
-    a: "Every model on this page is open source and free to self-host if you have the GPU and the patience. You can listen to standardized samples for each one right here before you pick.",
-  },
-  {
-    q: "Can open-source TTS clone voices like ElevenLabs?",
-    a: "Yes. Chatterbox, GPT-SoVITS, XTTS v2, F5-TTS, OpenVoice v2 and others clone from a few seconds of reference audio. Quality is competitive — and unlike a closed API, you can inspect exactly how your voice data is used.",
-  },
-  {
-    q: "What's the catch with self-hosting these models?",
-    a: "Setup and hardware. Each model has its own Python environment, weights, and quirks, and most want a CUDA GPU. If you'd rather skip that, OpenSpeech Cloud offers prepaid studio and API access to verified Replicate models, including open models and premium providers. Check its current hosted catalog and per-model prices.",
-  },
-  {
-    q: "How do I compare these models fairly?",
-    a: "Every model in this directory reads the same three scripts — neutral, emotional, and numbers — so you're comparing voices, not cherry-picked demos. You can also pit them head-to-head in the Arena.",
-  },
+  { q: "Which open model should I try first?", a: "Kokoro is our starting point for economical English narration. Evaluate Qwen3-TTS and Chatterbox for different speech styles. We have not established an overall quality winner." },
+  { q: "Are these models free for commercial use?", a: "Review code, weights, tokenizers and reference voices separately. Permissive model terms still have conditions. Fish S2 Pro requires a separate commercial license; XTTS and F5 weights also have restrictions. Higgs weights use a custom community agreement." },
+  { q: "Is OpenSpeech cheaper than ElevenLabs?", a: "At exactly 1,000 characters, OpenSpeech Kokoro costs $0.02 versus the current $0.05 ElevenLabs Flash/Turbo direct API rate. This compares generation charges, not quality or feature parity. A $0.01 recording minimum and whole-cent rounding affect shorter scripts; credit packs start at $5." },
+  { q: "What does self-hosting cost?", a: "Model weights can be free to use while compute, storage, idle capacity and maintenance still cost money. Benchmark your actual deployment and include failed attempts. Local CPU timing is not a measured cloud bill." },
+  { q: "How should I compare quality?", a: "Use the same original scripts and record the checkpoint, voice and settings. Listen for missing words, repetition, pronunciation and clean endings. Existing samples are auditions; missing samples and incomplete reviews are labeled." },
 ];
 
 export default function Page() {
@@ -164,16 +83,13 @@ export default function Page() {
           {/* Hero */}
           <div className="border-b border-border pb-10 mb-10 max-w-3xl">
             <span className="inline-block text-xs text-fg-muted border border-border rounded-full px-3 py-1 mb-5">
-              Updated for 2026
+              Reviewed September 20, 2026
             </span>
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-4">
               Open-source ElevenLabs alternatives, compared.
             </h1>
             <p className="text-lg text-fg-muted leading-relaxed">
-              Twelve open models that clone voices, stream in real time, and
-              read long-form — every one with standardized voice samples so
-              you can hear the difference before you commit. Self-host them
-              free, or use them hosted.
+              Choose by the recording you need: economical narration, expressive speech, multilingual output or local inference. These are task-based candidates, with samples where available and explicit licensing differences.
             </p>
           </div>
 
@@ -184,16 +100,13 @@ export default function Page() {
                 Why people look for an alternative
               </h2>
               <p className="text-fg-muted text-sm leading-relaxed mb-8 max-w-2xl">
-                ElevenLabs makes excellent voices, but the model is a
-                subscription: you buy a monthly credit allowance, and what you
-                don&rsquo;t use expires. Open-source TTS has closed most of
-                the quality gap — the models below are the proof, and you can
-                listen for yourself.
+                Kokoro costs $0.02 per 1,000 characters in OpenSpeech, with a $0.01 minimum per recording and whole-cent rounding. At exactly 1,000 characters that is 60% below ElevenLabs Flash/Turbo’s $0.05 direct API rate. Paragraph projects sum individual paragraph prices. This compares usage charges, not feature parity or voice quality. <a href="https://elevenlabs.io/pricing/api" className="underline">Official ElevenLabs API prices</a>, checked September 20, 2026. <TrackedLink href={`${CLOUD_URL}/studio/voiceover`} model="kokoro-82m" className="underline text-highlight">Create an affordable voiceover →</TrackedLink>
               </p>
 
+              <p className="mb-8 text-sm"><Link href="/benchmarks" className="underline text-highlight">Hear the same-script benchmark and inspect the measurements →</Link></p>
               {/* The list */}
               <h2 className="text-xl font-semibold tracking-tight mb-5">
-                The 12 best open-source alternatives
+                Six candidates worth evaluating
               </h2>
               <div className="flex flex-col gap-4">
                 {picks.map((p, i) => (
@@ -286,7 +199,7 @@ function AlternativeCard({
           href={`/models/${model.id}`}
           className="text-fg-muted hover:text-fg transition-colors inline-flex items-center gap-1"
         >
-          Samples &amp; specs
+          Sources, samples &amp; setup
           <ArrowRight className="w-3 h-3" />
         </Link>
       </div>

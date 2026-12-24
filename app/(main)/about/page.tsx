@@ -1,10 +1,9 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { ArrowRight, GithubIcon } from "@/components/Icons";
+import TrackedLink from "@/components/TrackedLink";
+import { CLOUD_URL } from "@/lib/site";
 
 export const metadata = { title: "About OpenSpeech & our comparison method", description: "How OpenSpeech compares open speech models: standardized scripts, labeled checkpoints, sources, and independent editorial guidance.", alternates: { canonical: "/about" } };
-
-const REPO_URL = "https://github.com/sudomichael/openspeech";
 
 export default function About() {
   return (
@@ -18,7 +17,7 @@ export default function About() {
             </h1>
             <div className="text-lg text-fg-muted leading-relaxed space-y-5">
               <p>
-                ElevenLabs is expensive. Open-source TTS has caught up — but the
+                Open speech models offer different price, voice and deployment choices. The
                 models are scattered across GitHub, Hugging Face, and a dozen
                 comparison blog posts. Finding one and actually <em>hearing</em>{" "}
                 it usually means cloning a repo, fighting CUDA, and praying the
@@ -63,23 +62,9 @@ export default function About() {
             </div>
 
             <div className="mt-10 flex flex-wrap gap-3">
-              <a
-                href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-accent text-accent-fg rounded-full px-5 py-2.5 text-sm font-medium hover:opacity-90 transition-opacity"
-              >
-                Contribute
-                <ArrowRight />
-              </a>
-              <a
-                href={REPO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-border bg-surface hover:bg-surface-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors"
-              >
-                <GithubIcon /> GitHub
-              </a>
+              <TrackedLink href={`${CLOUD_URL}/help`} event="suggest_model" className="inline-flex items-center gap-2 bg-accent text-accent-fg rounded-full px-5 py-2.5 text-sm font-medium hover:opacity-90 transition-opacity">
+                Suggest a model or a correction
+              </TrackedLink>
             </div>
           </div>
         </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { claimPlayback } from "@/lib/audio-bus";
 import { track } from "@/lib/analytics";
+import { recordingNote } from "@/lib/recording-notes";
 
 export type AudioItem = { id: string; name: string; src: string | null; voice?: string };
 
@@ -74,6 +75,7 @@ export default function AudioSequence({ items, script }: { items: AudioItem[]; s
               if (active.current === index) { if (sequence.current) void play(index + 1, true); else stop(); }
             }} />
         </> : <p className="mt-3 text-sm text-fg-muted">Standardized sample pending</p>}
+        {recordingNote(item.src) && <p className="mt-2 text-xs text-fg-muted">Not as written: an automatic check heard “{recordingNote(item.src)!.heard}”</p>}
         {errors[item.id] && <p role="status" className="text-xs text-red-600 dark:text-red-400 mt-2">{errors[item.id]}</p>}
       </div>)}
     </div>

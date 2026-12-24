@@ -19,40 +19,44 @@
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-display);
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --radius-xl: 0.25rem;
+  --color-unspoken: var(--unspoken);
 }
 
 :root {
-  /* Light: warm paper. Ink text. Amber highlight (matches OpenSpeech Cloud). */
-  --canvas: #faf9f7;
+  /* White paper, black ink, one signal colour for the voice that is speaking (same as app.openspeech.dev) */
+  --canvas: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f2f1ec;
-  --fg: #1c1b17;
-  --fg-muted: #57554b;
-  --fg-subtle: #8d8a7d;
-  --border: #e6e4db;
-  --border-strong: #d3d0c4;
-  --accent: #1c1b17;
-  --accent-fg: #faf9f7;
-  --accent-soft: #f2f1ec;
-  --highlight: #b45309;
-  --highlight-soft: #f8ecdd;
+  --surface-2: #f1f3f5;
+  --fg: #0b0d10;
+  --fg-muted: #565c64;
+  --fg-subtle: #6d747d;
+  --unspoken: #7a828b;
+  --border: #d9dde1;
+  --border-strong: #a2a9b1;
+  --accent: #0b0d10;
+  --accent-fg: #ffffff;
+  --accent-soft: #f1f3f5;
+  --highlight: #d9290a;
+  --highlight-soft: #f1f3f5;
 }
 
 .dark {
-  --canvas: #0f0e0c;
-  --surface: #171613;
-  --surface-2: #1e1d19;
-  --fg: #f1efe8;
-  --fg-muted: #a5a297;
-  --fg-subtle: #6f6d63;
-  --border: #2b2a24;
-  --border-strong: #403e35;
-  --accent: #f1efe8;
-  --accent-fg: #0f0e0c;
-  --accent-soft: #24221d;
-  --highlight: #f5a742;
-  --highlight-soft: #33250c;
+  --canvas: #0b0d10;
+  --surface: #0b0d10;
+  --surface-2: #181c21;
+  --fg: #f5f7f9;
+  --fg-muted: #a4acb5;
+  --fg-subtle: #878f99;
+  --unspoken: #7d8690;
+  --border: #2b3138;
+  --border-strong: #5e6670;
+  --accent: #f5f7f9;
+  --accent-fg: #0b0d10;
+  --accent-soft: #181c21;
+  --highlight: #ff5a36;
+  --highlight-soft: #181c21;
 }
 
 html {
@@ -73,19 +77,47 @@ body {
 }
 
 .display {
-  font-family: var(--font-display), Georgia, serif;
-  font-feature-settings: "liga", "dlig";
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-.grain {
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    var(--border) 1px,
-    transparent 0
-  );
-  background-size: 24px 24px;
-  background-position: 0 0;
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-stretch: 110%;
+}
+
+/* A line set as it was spoken: loud words are heavier and wider, high words sit higher. */
+.spoken-line {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 6.6vw, 5rem);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.spoken-line :is([data-word], [data-state]) {
+  display: inline-block;
+  max-width: 100%;
+  font-weight: calc(330 + 520 * var(--loud));
+  font-stretch: calc(92% + 24% * var(--loud));
+  transform: translateY(calc(var(--pitch, 0) * -0.03em));
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2), color 0.12s;
+}
+.spoken-line [data-state="next"] {
+  color: var(--unspoken);
+}
+.spoken-line [data-state="now"] {
+  color: var(--highlight);
+}
+.spoken-line[data-long] {
+  font-size: clamp(1.7rem, 4.3vw, 3.25rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .spoken-line [data-state] {
+    transition: none;
+  }
 }
 
 ::selection {
@@ -108,42 +140,4 @@ body {
 :focus-visible {
   outline: 2px solid var(--highlight);
   outline-offset: 2px;
-}
-
-/* Hero entrance */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-rise {
-  animation: rise 0.5s ease-out both;
-}
-
-/* Decorative waveform (hero) */
-.waveform-bar {
-  animation: waveform 1.8s ease-in-out infinite alternate;
-  transform-origin: center;
-}
-
-@keyframes waveform {
-  from {
-    transform: scaleY(0.45);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-rise,
-  .waveform-bar {
-    animation: none;
-  }
 }
