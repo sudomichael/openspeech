@@ -340,6 +340,7 @@ export default async function ModelPage({
               {/* Install */}
               <h2 id="install" className="text-xl font-semibold tracking-tight mb-4 scroll-mt-24">Run {model.name}</h2>
               <InstallSnippet code={model.install} model={model.id} />
+              {model.install_note && <p role="note" className="mb-6 max-w-3xl border-l-4 border-highlight pl-4 text-sm leading-relaxed"><strong>Correction.</strong> {model.install_note}</p>}
               {model.quickstart && <><h3 className="text-base font-semibold mb-3">First audio example</h3><p className="text-sm text-fg-muted mb-3">Based on the author’s API. Install the documented dependencies and choose a compatible Python environment first.</p><InstallSnippet code={model.quickstart} model={model.id} /></>}
               <div className="mb-10 text-sm"><h3 className="font-semibold mb-2">Sources &amp; setup details</h3><ul className="space-y-2">{(model.sources ?? [{ label: "Official repository", url: model.repo_url }]).map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="text-highlight underline">{source.label} ↗</a></li>)}</ul></div>
 

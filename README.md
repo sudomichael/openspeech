@@ -8,6 +8,8 @@
 
 ![The front page of openspeech.dev: one sentence, drawn in the shape of the voice that reads it](.github/images/openspeech.png)
 
+**Correction, December 24, 2026:** some install commands on our pages named packages that are not from the model's publisher, among them `qwen3-tts`. If you installed one, [see which and how to remove it](CHANGELOG.md).
+
 ## Which voices may I use in paid work?
 
 Many "open" speech models have open code but voice weights that forbid commercial use. We read both licenses for all 50 models (last check: 20 September 2026) and link the source of every answer in [`data/models.json`](data/models.json).

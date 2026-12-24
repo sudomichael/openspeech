@@ -399,7 +399,8 @@
         "label": "License review source",
         "url": "https://huggingface.co/fishaudio/fish-speech-1.5"
       }
-    ]
+    ],
+    "install_note": "From May 31 to December 24, 2026 this page named the package fish-speech. It is not from Fish Audio, and we have not checked what it does. If you installed it, remove it: pip uninstall fish-speech"
   },
   {
     "id": "piper",
@@ -795,7 +796,8 @@
         "label": "License review source",
         "url": "https://huggingface.co/parler-tts/parler-tts-mini-v1"
       }
-    ]
+    ],
+    "install_note": "From May 31 to December 24, 2026 this page named the package parler-tts. It is not from the Parler-TTS team, and we have not checked what it does. If you installed it, remove it: pip uninstall parler-tts"
   },
   {
     "id": "dia",
@@ -940,7 +942,8 @@
         "label": "License review source",
         "url": "https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B"
       }
-    ]
+    ],
+    "install_note": "From May 31 to December 24, 2026 this page named the package cosyvoice. It is not from the CosyVoice team, and we have not checked what it does. If you installed it, remove it: pip uninstall cosyvoice"
   },
   {
     "id": "indextts2",
@@ -1080,7 +1083,8 @@
         "url": "https://huggingface.co/microsoft/VibeVoice-1.5B"
       }
     ],
-    "limitations": "Microsoft removed the code that runs this model from its repository, so there is no official way to run it today. VibeVoice-Realtime-0.5B still has official code."
+    "limitations": "Microsoft removed the code that runs this model from its repository, so there is no official way to run it today. VibeVoice-Realtime-0.5B still has official code.",
+    "install_note": "From May 31 to December 24, 2026 this page named the package vibevoice. It is not from Microsoft, and we have not checked what it does. If you installed it, remove it: pip uninstall vibevoice"
   },
   {
     "id": "qwen3-tts",
@@ -1149,7 +1153,8 @@
     },
     "hf_url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
     "quickstart": "import soundfile as sf\nimport torch\nfrom qwen_tts import Qwen3TTSModel\n\nmodel = Qwen3TTSModel.from_pretrained(\"Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice\", device_map=\"cuda:0\", dtype=torch.bfloat16)\nwavs, rate = model.generate_custom_voice(text=\"Hello from OpenSpeech.\", language=\"English\", speaker=\"Ryan\")\nsf.write(\"output.wav\", wavs[0], rate)",
-    "release_date": "2026-01-22"
+    "release_date": "2026-01-22",
+    "install_note": "From May 31 to December 24, 2026 this page named the package qwen3-tts. It is not from the Qwen team, and we have not checked what it does. If you installed it, remove it: pip uninstall qwen3-tts"
   },
   {
     "id": "orpheus-tts",
@@ -1323,7 +1328,8 @@
         "url": "https://huggingface.co/KittenML/kitten-tts-nano-0.1"
       }
     ],
-    "quickstart": null
+    "quickstart": null,
+    "install_note": "From May 31 to December 24, 2026 this page named the package kittentts. It is not from KittenML, and we have not checked what it does. If you installed it, remove it: pip uninstall kittentts"
   },
   {
     "id": "openvoice-v2",
@@ -1450,7 +1456,8 @@
         "label": "License review source",
         "url": "https://huggingface.co/yl4579/StyleTTS2-LibriTTS"
       }
-    ]
+    ],
+    "install_note": "From May 31 to December 24, 2026 this page named the package styletts2. It is not from the StyleTTS 2 authors, and we have not checked what it does. If you installed it, remove it: pip uninstall styletts2"
   },
   {
     "id": "melotts",

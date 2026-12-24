@@ -1,24 +1,151 @@
 {
- "about": "Every package name we tell people to install, with the official page that names it. A name that is not here fails the tests: someone else may own it.",
+ "about": "Every package name we tell people to install: the official page that names it, and its owners on PyPI on 2026-12-24. A name that is not here fails the tests. scripts/catalog/packages.mjs compares the owners.",
  "packages": {
-  "kokoro": "https://github.com/hexgrad/kokoro",
-  "soundfile": "https://github.com/bastibe/python-soundfile",
-  "chatterbox-tts": "https://github.com/resemble-ai/chatterbox",
-  "TTS": "https://github.com/coqui-ai/TTS",
-  "piper-tts": "https://github.com/OHF-Voice/piper1-gpl",
-  "f5-tts": "https://github.com/SWivid/F5-TTS",
-  "qwen-tts": "https://github.com/QwenLM/Qwen3-TTS",
-  "orpheus-speech": "https://github.com/canopyai/Orpheus-TTS",
-  "kittenml": "https://github.com/KittenML/KittenTTS",
-  "whisperspeech": "https://github.com/WhisperSpeech/WhisperSpeech",
-  "moshi": "https://github.com/kyutai-labs/delayed-streams-modeling",
-  "pocket-tts": "https://github.com/kyutai-labs/pocket-tts",
-  "omnivoice": "https://github.com/k2-fsa/OmniVoice",
-  "hume-tada": "https://github.com/HumeAI/tada",
-  "voxcpm": "https://github.com/OpenBMB/VoxCPM",
-  "soprano-tts": "https://github.com/ekwek1/soprano",
-  "huggingface_hub": "https://github.com/huggingface/huggingface_hub",
-  "vllm": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603",
-  "vllm-omni": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603"
+  "kokoro": {
+   "named_by": "https://github.com/hexgrad/kokoro",
+   "owners": [
+    "hexgrad"
+   ],
+   "organization": null
+  },
+  "soundfile": {
+   "named_by": "https://github.com/bastibe/python-soundfile",
+   "owners": [
+    "bastibe"
+   ],
+   "organization": null
+  },
+  "chatterbox-tts": {
+   "named_by": "https://github.com/resemble-ai/chatterbox",
+   "owners": [],
+   "organization": "resemble-ai"
+  },
+  "TTS": {
+   "named_by": "https://github.com/coqui-ai/TTS",
+   "owners": [
+    "coqui",
+    "erogol"
+   ],
+   "organization": null
+  },
+  "piper-tts": {
+   "named_by": "https://github.com/OHF-Voice/piper1-gpl",
+   "owners": [
+    "balloob",
+    "synesthesiam"
+   ],
+   "organization": null
+  },
+  "f5-tts": {
+   "named_by": "https://github.com/SWivid/F5-TTS",
+   "owners": [
+    "SWivid",
+    "mrfakename"
+   ],
+   "organization": null
+  },
+  "qwen-tts": {
+   "named_by": "https://github.com/QwenLM/Qwen3-TTS",
+   "owners": [
+    "bakerbunker"
+   ],
+   "organization": null
+  },
+  "orpheus-speech": {
+   "named_by": "https://github.com/canopyai/Orpheus-TTS",
+   "owners": [
+    "canopylabs"
+   ],
+   "organization": null
+  },
+  "kittenml": {
+   "named_by": "https://github.com/KittenML/KittenTTS",
+   "owners": [
+    "stellonlabs"
+   ],
+   "organization": null
+  },
+  "whisperspeech": {
+   "named_by": "https://github.com/WhisperSpeech/WhisperSpeech",
+   "owners": [
+    "AI_for_Lawyers",
+    "jpcl"
+   ],
+   "organization": null
+  },
+  "moshi": {
+   "named_by": "https://github.com/kyutai-labs/delayed-streams-modeling",
+   "owners": [
+    "adefossez",
+    "gabrieldemarmiesse",
+    "laurent.m"
+   ],
+   "organization": null
+  },
+  "pocket-tts": {
+   "named_by": "https://github.com/kyutai-labs/pocket-tts",
+   "owners": [
+    "gabrieldemarmiesse",
+    "rfbr"
+   ],
+   "organization": null
+  },
+  "omnivoice": {
+   "named_by": "https://github.com/k2-fsa/OmniVoice",
+   "owners": [
+    "zhu-han"
+   ],
+   "organization": null
+  },
+  "hume-tada": {
+   "named_by": "https://github.com/HumeAI/tada",
+   "owners": [
+    "humepypi",
+    "sharathrao"
+   ],
+   "organization": null
+  },
+  "voxcpm": {
+   "named_by": "https://github.com/OpenBMB/VoxCPM",
+   "owners": [
+    "a710128"
+   ],
+   "organization": null
+  },
+  "soprano-tts": {
+   "named_by": "https://github.com/ekwek1/soprano",
+   "owners": [
+    "ekwek"
+   ],
+   "organization": null
+  },
+  "huggingface_hub": {
+   "named_by": "https://github.com/huggingface/huggingface_hub",
+   "owners": [
+    "Wauplin",
+    "celinah",
+    "chaumond",
+    "lysandre",
+    "xcid"
+   ],
+   "organization": null
+  },
+  "vllm": {
+   "named_by": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603",
+   "owners": [
+    "wskwon",
+    "youkaichao",
+    "zhuohan123"
+   ],
+   "organization": "vllm"
+  },
+  "vllm-omni": {
+   "named_by": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603",
+   "owners": [
+    "khluu000",
+    "rogerwyf"
+   ],
+   "organization": "vllm"
+  }
  }
 }

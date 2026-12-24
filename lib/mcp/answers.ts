@@ -253,6 +253,7 @@ export function modelDetails(name: string, link: Link): Answer {
       m.limitations ? `Limits: ${m.limitations}` : "",
       newer ? `Newer version in the directory: ${newer.name}.` : "",
       `Install: ${m.install}`,
+      m.install_note ? `Correction: ${m.install_note}` : "",
       m.quickstart ? `Example:\n${m.quickstart}` : "",
       `Code: ${m.repo_url}`,
       `${hasSamples(m) ? "Listen to every voice" : "Page (no recording yet)"}: ${page}`,

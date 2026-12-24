@@ -38,6 +38,8 @@ export type Model = {
   streaming: boolean;
   realtime_factor: number | null;
   install: string;
+  /** A correction shown beside the command. */
+  install_note?: string;
   category: string;
   default_voice: string;
   voices: Voice[];
