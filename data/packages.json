@@ -363,6 +363,122 @@
     "sfl"
    ],
    "organization": null
+  },
+  "outetts": {
+   "named_by": "https://huggingface.co/saheedniyi/YarnGPT2",
+   "owners": [
+    "outeai"
+   ],
+   "organization": null
+  },
+  "uroman": {
+   "named_by": "https://huggingface.co/saheedniyi/YarnGPT2",
+   "owners": [
+    "uhermjakob"
+   ],
+   "organization": null
+  },
+  "tortoise-tts": {
+   "named_by": "https://huggingface.co/jbetker/tortoise-tts-v2",
+   "owners": [
+    "manmay-nakhashi"
+   ],
+   "organization": null
+  },
+  "datasets": {
+   "named_by": "https://huggingface.co/microsoft/speecht5_tts",
+   "owners": [
+    "Thomwolf",
+    "albertvillanova",
+    "lhoestq",
+    "lysandre"
+   ],
+   "organization": null
+  },
+  "snac": {
+   "named_by": "https://huggingface.co/maya-research/Veena",
+   "owners": [
+    "hubert.siuzdak"
+   ],
+   "organization": null
+  },
+  "bitsandbytes": {
+   "named_by": "https://huggingface.co/maya-research/Veena",
+   "owners": [
+    "Titus-von-Koeller",
+    "timdettmers"
+   ],
+   "organization": null
+  },
+  "accelerate": {
+   "named_by": "https://huggingface.co/facebook/mms-tts-eng",
+   "owners": [
+    "Thomwolf",
+    "lysandre",
+    "muellerzr",
+    "sunmarc"
+   ],
+   "organization": null
+  },
+  "scipy": {
+   "named_by": "https://huggingface.co/facebook/mms-tts-eng",
+   "owners": [
+    "matthew.brett",
+    "pv",
+    "rgommers",
+    "rkern",
+    "treddy"
+   ],
+   "organization": "scipy"
+  },
+  "kani-tts-2": {
+   "named_by": "https://huggingface.co/nineninesix/kani-tts-2-en",
+   "owners": [
+    "Simon_lob"
+   ],
+   "organization": null
+  },
+  "silma-tts": {
+   "named_by": "https://huggingface.co/silma-ai/silma-tts",
+   "owners": [
+    "silma-ai"
+   ],
+   "organization": null
+  },
+  "zerotts": {
+   "named_by": "https://huggingface.co/zeroweight-ai/ZeroTTS",
+   "owners": [
+    "zeroweightai"
+   ],
+   "organization": null
+  },
+  "librosa": {
+   "named_by": "https://huggingface.co/CAMB-AI/MARS5-TTS",
+   "owners": [
+    "Brian.McFee"
+   ],
+   "organization": null
+  },
+  "vocos": {
+   "named_by": "https://huggingface.co/CAMB-AI/MARS5-TTS",
+   "owners": [
+    "hubert.siuzdak"
+   ],
+   "organization": null
+  },
+  "encodec": {
+   "named_by": "https://huggingface.co/CAMB-AI/MARS5-TTS",
+   "owners": [
+    "adefossez"
+   ],
+   "organization": null
+  },
+  "regex": {
+   "named_by": "https://huggingface.co/CAMB-AI/MARS5-TTS",
+   "owners": [
+    "mrabarnett"
+   ],
+   "organization": null
   }
  }
 }

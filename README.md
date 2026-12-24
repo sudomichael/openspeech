@@ -2,7 +2,7 @@
 
 **Hear open text-to-speech models read the same script, and see which ones you may use in paid work.**
 
-90 open models in one directory: recordings (29 models so far), the hardware they need, how to install them, and a license check of the code and the voice weights, done separately.
+115 open models in one directory: recordings (29 models so far), the hardware they need, how to install them, and a license check of the code and the voice weights, done separately.
 
 [openspeech.dev](https://www.openspeech.dev) · [Compare voices](https://www.openspeech.dev/compare) · [Ask from your AI assistant](#ask-from-your-ai-assistant) · [Suggest a model](#suggest-a-model)
 
@@ -12,12 +12,12 @@
 
 ## Which voices may I use in paid work?
 
-Many "open" speech models have open code but voice weights that forbid commercial use. We read both licenses for all 90 models (last check: 24 December 2026) and link the source of every answer in [`data/models.json`](data/models.json).
+Many "open" speech models have open code but voice weights that forbid commercial use. We read both licenses for all 115 models (last check: 24 December 2026) and link the source of every answer in [`data/models.json`](data/models.json).
 
-56 models have licenses that allow it:
+69 models have licenses that allow it:
 
 <details open>
-<summary><strong>The 56 models</strong></summary>
+<summary><strong>The 69 models</strong></summary>
 
 | Model | License | Languages | Voice cloning | Runs on |
 |---|---|---:|---|---|
@@ -77,11 +77,24 @@ Many "open" speech models have open code but voice weights that forbid commercia
 | [LongCat-AudioDiT2](https://www.openspeech.dev/models/longcat-audiodit2) | MIT | 2 | yes | see page |
 | [chibi-tts](https://www.openspeech.dev/models/chibi-tts) | Apache-2.0 | 1 | no | CPU |
 | [yazgı-tts-1](https://www.openspeech.dev/models/yazgi-tts-1) | Apache-2.0 | 1 | yes | CPU |
+| [MetaVoice-1B](https://www.openspeech.dev/models/metavoice) | Apache-2.0 | 1 | yes | 12 GB GPU |
+| [YarnGPT2](https://www.openspeech.dev/models/yarngpt) | Apache-2.0 | 4 | no | see page |
+| [Tortoise TTS](https://www.openspeech.dev/models/tortoise-tts) | Apache-2.0 | 1 | yes | 4 GB GPU |
+| [dots.tts](https://www.openspeech.dev/models/dots-tts) | Apache-2.0 | 24 | yes | see page |
+| [Indic Parler-TTS](https://www.openspeech.dev/models/indic-parler-tts) | Apache-2.0 | 21 | no | see page |
+| [KugelAudio 0 Open](https://www.openspeech.dev/models/kugelaudio) | MIT | 23 | no | 19 GB GPU |
+| [OuteTTS 1.0](https://www.openspeech.dev/models/outetts) | Apache-2.0 | 14 | yes | see page |
+| [SpeechT5](https://www.openspeech.dev/models/speecht5) | MIT | 1 | no | see page |
+| [Veena](https://www.openspeech.dev/models/veena) | Apache-2.0 | 2 | no | see page |
+| [SILMA TTS](https://www.openspeech.dev/models/silma-tts) | Apache-2.0 | 2 | yes | see page |
+| [ZeroTTS](https://www.openspeech.dev/models/zerotts) | MIT | 1 | yes | CPU |
+| [FreyaTTS Small](https://www.openspeech.dev/models/freya-tts) | Apache-2.0 | 1 | no | 1.5 GB GPU |
+| [Confucius4-TTS](https://www.openspeech.dev/models/confucius4-tts) | Apache-2.0 | 14 | yes | see page |
 
 </details>
 
-- **With conditions (21):** Piper, IndexTTS 2, VibeVoice, Orpheus TTS, StyleTTS 2, Higgs Audio v2, Sesame CSM-1B, NeuTTS Air, Kyutai TTS (some of its voices are noncommercial), Muyan-TTS, TADA 3B Multilingual, Fish Audio Drama 3, Kitten TTS 2, Supertonic 3, Higgs TTS 3, IndexTTS 2.5, VibeVoice Realtime, Magpie TTS Multilingual, sanoTTS, Robin, Gepard 1.0
-- **Not for commercial use without a separate license (12):** XTTS v2, Fish Speech 1.5, F5-TTS, Spark-TTS, Voxtral TTS, Llasa, Fish Audio S2 Pro, OmniVoice, Breeze TTS 2, Underdog Woof, VoXtream3, Wilga
+- **With conditions (28):** Piper, IndexTTS 2, VibeVoice, Orpheus TTS, StyleTTS 2, Higgs Audio v2, Sesame CSM-1B, NeuTTS Air, Kyutai TTS (some of its voices are noncommercial), Muyan-TTS, TADA 3B Multilingual, Fish Audio Drama 3, Kitten TTS 2, Supertonic 3, Higgs TTS 3, IndexTTS 2.5, VibeVoice Realtime, Magpie TTS Multilingual, sanoTTS, Robin, Gepard 1.0, IndicF5, MioTTS, Dramabox, KaniTTS 2, Miso TTS 8B, MARS5, Scenema Audio
+- **Not for commercial use without a separate license (17):** XTTS v2, Fish Speech 1.5, F5-TTS, Spark-TTS, Voxtral TTS, Llasa, Fish Audio S2 Pro, OmniVoice, Breeze TTS 2, Underdog Woof, VoXtream3, Wilga, VoiceCraft, ZipVoice, Echo-TTS, MMS-TTS, MiraTTS
 - **Unclear (1):** Step-Audio-EditX
 
 This is our reading, not legal advice. Licenses change: check the linked source before you ship. Copy a real person's voice only with their permission.
@@ -131,7 +144,7 @@ Built with Next.js, Tailwind CSS and plain JSON files.
 - add it yourself: one entry in `data/models.json` and three recordings. [CONTRIBUTING.md](CONTRIBUTING.md) shows how.
 - Heard a broken recording or found a wrong license? [Tell us](https://app.openspeech.dev/help).
 
-29 of the 90 models have recordings so far. The other 61 are the most useful place to help.
+29 of the 115 models have recordings so far. The other 86 are the most useful place to help.
 
 ## No server, no setup
 

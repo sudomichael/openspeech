@@ -6,6 +6,7 @@
 - Every entry now has `checked_on`, the day we last compared it with the publisher's pages, and `publisher`. New entries also name the page each fact was read on.
 - `scripts/catalog/run.mjs` compares the listed licenses with the ones we read, looks for new models, and checks that the install packages still have the same owners.
 - **Twenty more model families:** Chotu-TTS, Underdog Woof, Irodori-TTS v5, Mithi, VoXtream3, PiVo, Antalia-2 Mini, Pokka, Wilga, Inflect Mini v3, VelvetVoice, tiny-ava, tiny-voca Arabic, Kartoffel-TinyVoca, Robin, Nara Mini v1, LongCat-AudioDiT2, chibi-tts, yazgı-tts-1, Gepard 1.0.
+- **Older models people still look for:** MetaVoice-1B, VoiceCraft, YarnGPT2, Tortoise TTS, dots.tts, Indic Parler-TTS, IndicF5, KugelAudio 0 Open, ZipVoice, Echo-TTS, MioTTS, OuteTTS 1.0, SpeechT5, Dramabox, Veena, MMS-TTS, KaniTTS 2, Miso TTS 8B, SILMA TTS, MiraTTS, ZeroTTS, FreyaTTS Small, Confucius4-TTS, MARS5, Scenema Audio. Every other older model we looked at is in `data/catalog-skipped.json` with the reason.
 - Sentences that ranked one voice above another are gone. The list says what a model is made for, in the publisher's words.
 - **Models we ran ourselves:** Piper, Kokoro, Kitten TTS 2 Mini, F5-TTS and Qwen3-TTS 0.6B, each from its install command to the first sound on a Mac. The result is in `ran_by_us`. The other models say "Not run by us".
 - Kokoro's plain install fails with PyTorch 2.16. Our command now asks for an older PyTorch.

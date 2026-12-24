@@ -6946,5 +6946,1780 @@
         "https://github.com/nineninesix-ai/gepard-inference"
       ]
     }
+  },
+  {
+    "id": "metavoice",
+    "name": "MetaVoice-1B",
+    "publisher": "MetaVoice",
+    "tagline": "English speech that copies a voice from 30 seconds of sound",
+    "about": "MetaVoice-1B is an English model from February 2024, trained on 100,000 hours of speech. It copies American and British voices from a 30-second recording. For other accents you can train it further with as little as one minute of sound.",
+    "repo_url": "https://github.com/metavoiceio/metavoice-src",
+    "hf_url": "https://huggingface.co/metavoiceio/metavoice-1B-v0.1",
+    "license": "Apache-2.0",
+    "params": "1.2B",
+    "vram_gb": 12,
+    "languages": [
+      "en"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "git clone https://github.com/metavoiceio/metavoice-src.git\ncd metavoice-src\npip install -r requirements.txt\npip install torch==2.2.1 torchaudio==2.2.1\npip install -e .",
+    "category": "voice-cloning",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2024-02-06",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/metavoiceio/metavoice-1B-v0.1"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/metavoiceio/metavoice-src"
+      }
+    ],
+    "best_for": "English narration in a copied voice, and training on your own recordings.",
+    "limitations": "English only, and it pins an old PyTorch (2.2.1). The first start takes 30 to 90 seconds.",
+    "hardware_notes": "Needs a graphics card with 12 GB of memory or more.",
+    "quickstart": "python -i fam/llm/fast_inference.py\n# then, at the Python prompt:\ntts.synthesise(text=\"Hello from OpenSpeech.\", spk_ref_path=\"assets/bria.mp3\")",
+    "fact_sources": {
+      "license": "https://huggingface.co/metavoiceio/metavoice-1B-v0.1",
+      "languages": "https://huggingface.co/metavoiceio/metavoice-1B-v0.1",
+      "params": "https://huggingface.co/metavoiceio/metavoice-1B-v0.1",
+      "hardware": "https://github.com/metavoiceio/metavoice-src",
+      "install": "https://github.com/metavoiceio/metavoice-src"
+    },
+    "indexable": true,
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "notes": "The publisher writes that the model can be used without restrictions.",
+      "sources": [
+        "https://huggingface.co/metavoiceio/metavoice-1B-v0.1",
+        "https://github.com/metavoiceio/metavoice-src"
+      ]
+    }
+  },
+  {
+    "id": "voicecraft",
+    "name": "VoiceCraft",
+    "publisher": "Puyuan Peng and others",
+    "tagline": "Change words inside a recording, or copy the voice",
+    "about": "VoiceCraft can do something most models cannot: it replaces words in the middle of an existing recording and keeps the voice. It also reads new text in a voice it has heard for a few seconds.",
+    "repo_url": "https://github.com/jasonppy/VoiceCraft",
+    "hf_url": "https://huggingface.co/pyp1/VoiceCraft",
+    "license": "Coqui Public Model License 1.0.0",
+    "params": "830M (small: 330M)",
+    "vram_gb": null,
+    "languages": [
+      "en"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "git clone https://github.com/jasonppy/VoiceCraft.git\ncd VoiceCraft\n# The full list of packages is in the README, under \"Environment setup\".\n# With Docker on Linux and an NVIDIA card:\n./start-jupyter.sh",
+    "category": "voice-cloning",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2024-03-25",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/pyp1/VoiceCraft"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/jasonppy/VoiceCraft"
+      },
+      {
+        "label": "License",
+        "url": "https://github.com/jasonppy/VoiceCraft/blob/master/LICENSE-MODEL"
+      }
+    ],
+    "best_for": "Research on repairing and editing recordings.",
+    "limitations": "English only and not for paid work. The setup has many old, fixed package versions; the authors offer notebooks and a Docker image to avoid that.",
+    "hardware_notes": "The setup guide is written for NVIDIA graphics cards. No memory need is stated.",
+    "fact_sources": {
+      "license": "https://github.com/jasonppy/VoiceCraft/blob/master/LICENSE-MODEL",
+      "languages": "https://huggingface.co/pyp1/VoiceCraft",
+      "params": "https://huggingface.co/pyp1/VoiceCraft",
+      "hardware": "https://github.com/jasonppy/VoiceCraft",
+      "install": "https://github.com/jasonppy/VoiceCraft"
+    },
+    "indexable": true,
+    "commercial_use": "noncommercial",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "CC-BY-NC-SA-4.0",
+      "weights": "Coqui Public Model License 1.0.0",
+      "notes": "The code is CC-BY-NC-SA-4.0 and the weights are under the Coqui Public Model License. Both exclude commercial use.",
+      "sources": [
+        "https://github.com/jasonppy/VoiceCraft/blob/master/LICENSE-MODEL",
+        "https://huggingface.co/pyp1/VoiceCraft",
+        "https://github.com/jasonppy/VoiceCraft"
+      ]
+    }
+  },
+  {
+    "id": "yarngpt",
+    "name": "YarnGPT2",
+    "publisher": "Saheed Azeez",
+    "tagline": "Nigerian English, Yoruba, Igbo and Hausa",
+    "about": "YarnGPT2 speaks English with a Nigerian accent, and also Yoruba, Igbo and Hausa. It has ten English voices and several for each of the other languages.",
+    "repo_url": "https://github.com/saheedniyi02/yarngpt",
+    "hf_url": "https://huggingface.co/saheedniyi/YarnGPT2",
+    "license": "Apache-2.0",
+    "params": "366M",
+    "vram_gb": null,
+    "languages": [
+      "en",
+      "yo",
+      "ig",
+      "ha"
+    ],
+    "voice_cloning": false,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "git clone https://github.com/saheedniyi02/yarngpt.git\npip install outetts uroman",
+    "category": "lightweight",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2025-02-02",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/saheedniyi/YarnGPT2"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/saheedniyi02/yarngpt"
+      }
+    ],
+    "best_for": "Stories, lessons and apps for listeners in Nigeria.",
+    "limitations": "The author says it does not catch every Nigerian accent, and that part of the training data was made by a machine. No simple installer: you follow the example on the page.",
+    "hardware_notes": "The model file takes 731 MB. The page states no memory need.",
+    "download_bytes": 741000000,
+    "versions": [
+      {
+        "name": "YarnGPT2",
+        "hf_url": "https://huggingface.co/saheedniyi/YarnGPT2",
+        "params": "366M",
+        "languages": 4,
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "YarnGPT",
+        "hf_url": "https://huggingface.co/saheedniyi/YarnGPT",
+        "params": "366M",
+        "languages": 1,
+        "license": "Apache-2.0",
+        "note": "The first version, English only, with 12 voices."
+      }
+    ],
+    "fact_sources": {
+      "license": "https://huggingface.co/saheedniyi/YarnGPT2",
+      "languages": "https://huggingface.co/saheedniyi/YarnGPT2",
+      "params": "https://huggingface.co/saheedniyi/YarnGPT2",
+      "hardware": "https://huggingface.co/saheedniyi/YarnGPT2",
+      "install": "https://huggingface.co/saheedniyi/YarnGPT2"
+    },
+    "indexable": true,
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "MIT",
+      "weights": "Apache-2.0",
+      "notes": "The model page says Apache-2.0, the code page says MIT. Both allow paid work. The training data includes films and podcasts.",
+      "sources": [
+        "https://huggingface.co/saheedniyi/YarnGPT2",
+        "https://github.com/saheedniyi02/yarngpt"
+      ]
+    }
+  },
+  {
+    "id": "tortoise-tts",
+    "name": "Tortoise TTS",
+    "publisher": "James Betker",
+    "tagline": "A slow, careful English model from 2022",
+    "about": "Tortoise copies a voice from a few short clips. It was named for its speed, but later versions are much quicker and can stream. It comes with ready voices and can also invent a random one.",
+    "repo_url": "https://github.com/neonbjb/tortoise-tts",
+    "hf_url": "https://huggingface.co/jbetker/tortoise-tts-v2",
+    "license": "Apache-2.0",
+    "params": "Not stated",
+    "vram_gb": 4,
+    "languages": [
+      "en"
+    ],
+    "voice_cloning": true,
+    "streaming": true,
+    "realtime_factor": null,
+    "install": "pip install tortoise-tts",
+    "category": "voice-cloning",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2022-04-18",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/jbetker/tortoise-tts-v2"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/neonbjb/tortoise-tts"
+      },
+      {
+        "label": "License",
+        "url": "https://huggingface.co/jbetker/tortoise-tts-v2/blob/main/LICENSE"
+      }
+    ],
+    "best_for": "English narration where waiting is fine, and learning how voice copying works.",
+    "limitations": "English only. The author warns that a clip can go wrong and may need a second try.",
+    "hardware_notes": "Needs an NVIDIA graphics card; 4 GB is enough for the faster mode. There are separate steps for Macs with Apple chips.",
+    "quickstart": "git clone https://github.com/neonbjb/tortoise-tts.git\ncd tortoise-tts\npython tortoise/do_tts.py --text \"Hello from OpenSpeech.\" --voice random --preset fast",
+    "fact_sources": {
+      "license": "https://huggingface.co/jbetker/tortoise-tts-v2/blob/main/LICENSE",
+      "languages": "https://huggingface.co/jbetker/tortoise-tts-v2",
+      "params": "https://huggingface.co/jbetker/tortoise-tts-v2",
+      "hardware": "https://github.com/neonbjb/tortoise-tts",
+      "install": "https://github.com/neonbjb/tortoise-tts"
+    },
+    "indexable": true,
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "notes": "The license file is next to the model and in the code.",
+      "sources": [
+        "https://huggingface.co/jbetker/tortoise-tts-v2/blob/main/LICENSE",
+        "https://huggingface.co/jbetker/tortoise-tts-v2",
+        "https://github.com/neonbjb/tortoise-tts"
+      ]
+    }
+  },
+  {
+    "id": "dots-tts",
+    "name": "dots.tts",
+    "publisher": "dots studio",
+    "tagline": "Voice copying in 24 languages, with 48 kHz sound",
+    "about": "dots.tts copies a voice from a recording and its transcript. It comes in three versions: Base for training, SOAR for the closest copy, and MF for speed.",
+    "repo_url": "https://github.com/studio-dots-ai/dots.tts",
+    "hf_url": "https://huggingface.co/dots-studio/dots.tts-soar",
+    "license": "Apache-2.0",
+    "params": "2B",
+    "vram_gb": null,
+    "languages": [
+      "en",
+      "zh",
+      "yue",
+      "ar",
+      "cs",
+      "nl",
+      "fi",
+      "fr",
+      "de",
+      "el",
+      "hi",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "es",
+      "th",
+      "tr",
+      "uk",
+      "vi"
+    ],
+    "voice_cloning": true,
+    "streaming": true,
+    "realtime_factor": null,
+    "install": "conda create -n dots_tts python=3.10 -y\nconda activate dots_tts\npython -m pip install \"git+https://github.com/studio-dots-ai/dots.tts.git\" -c \"https://raw.githubusercontent.com/studio-dots-ai/dots.tts/main/constraints/recommended.txt\"",
+    "category": "voice-cloning",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2026-06-04",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/dots-studio/dots.tts-soar"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/studio-dots-ai/dots.tts"
+      }
+    ],
+    "best_for": "Copying a voice across languages, and training on your own recordings.",
+    "limitations": "You need a recording; without one the voice is random. The publisher reports more mistakes in Arabic, Hindi, Turkish and Vietnamese.",
+    "hardware_notes": "Made for NVIDIA graphics cards. The publisher states no memory need.",
+    "quickstart": "dots.tts \\\n  --model-name-or-path dots-studio/dots.tts-soar \\\n  --text \"Hello from OpenSpeech.\" \\\n  --prompt-audio reference.wav \\\n  --prompt-text \"The exact words of the recording.\" \\\n  --output clone.wav",
+    "versions": [
+      {
+        "name": "SOAR",
+        "hf_url": "https://huggingface.co/dots-studio/dots.tts-soar",
+        "params": "2B",
+        "languages": 24,
+        "license": "Apache-2.0",
+        "note": "For the closest copy of a voice."
+      },
+      {
+        "name": "MF",
+        "hf_url": "https://huggingface.co/dots-studio/dots.tts-mf",
+        "params": "2B",
+        "languages": 24,
+        "license": "Apache-2.0",
+        "note": "Needs fewer steps, so it is quicker."
+      },
+      {
+        "name": "Base",
+        "hf_url": "https://huggingface.co/dots-studio/dots.tts-base",
+        "params": "2B",
+        "languages": 24,
+        "license": "Apache-2.0",
+        "note": "The starting point for training."
+      }
+    ],
+    "fact_sources": {
+      "license": "https://huggingface.co/dots-studio/dots.tts-soar",
+      "languages": "https://github.com/studio-dots-ai/dots.tts",
+      "params": "https://huggingface.co/dots-studio/dots.tts-soar",
+      "hardware": "https://huggingface.co/dots-studio/dots.tts-soar",
+      "install": "https://huggingface.co/dots-studio/dots.tts-base"
+    },
+    "indexable": true,
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "notes": "All three versions and the code are Apache-2.0. The publisher asks you not to imitate people without permission.",
+      "sources": [
+        "https://huggingface.co/dots-studio/dots.tts-soar",
+        "https://github.com/studio-dots-ai/dots.tts"
+      ]
+    }
+  },
+  {
+    "id": "indic-parler-tts",
+    "name": "Indic Parler-TTS",
+    "publisher": "AI4Bharat",
+    "tagline": "20 Indian languages, with voices you describe in words",
+    "about": "Indic Parler-TTS speaks 20 Indian languages and English with 69 voices. You write how the voice should sound: high or low, fast or slow, happy or like a newsreader. Moods are officially supported in ten of the languages.",
+    "repo_url": "https://github.com/huggingface/parler-tts",
+    "hf_url": "https://huggingface.co/ai4bharat/indic-parler-tts",
+    "license": "Apache-2.0",
+    "params": "938M",
+    "vram_gb": null,
+    "languages": [
+      "en",
+      "as",
+      "bn",
+      "brx",
+      "doi",
+      "gu",
+      "hi",
+      "kn",
+      "kok",
+      "mai",
+      "ml",
+      "mni",
+      "mr",
+      "ne",
+      "or",
+      "sa",
+      "sat",
+      "sd",
+      "ta",
+      "te",
+      "ur"
+    ],
+    "voice_cloning": false,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "pip install git+https://github.com/huggingface/parler-tts.git",
+    "category": "controllable",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2024-10-28",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/ai4bharat/indic-parler-tts"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/huggingface/parler-tts"
+      }
+    ],
+    "best_for": "Apps, lessons and stories for people in India.",
+    "limitations": "No voice copying. The files need a free Hugging Face account: you share your contact details with the publisher first. AI4Bharat now recommends its newer Indic-Speak, whose terms are only shown after signing in.",
+    "hardware_notes": "The model file takes 3.75 GB. The page states no memory need.",
+    "download_bytes": 3763000000,
+    "fact_sources": {
+      "license": "https://huggingface.co/ai4bharat/indic-parler-tts",
+      "languages": "https://huggingface.co/ai4bharat/indic-parler-tts",
+      "params": "https://huggingface.co/ai4bharat/indic-parler-tts",
+      "hardware": "https://huggingface.co/ai4bharat/indic-parler-tts",
+      "install": "https://huggingface.co/ai4bharat/indic-parler-tts"
+    },
+    "indexable": true,
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "notes": "The model page states Apache-2.0, as does the Parler-TTS code it runs on.",
+      "sources": [
+        "https://huggingface.co/ai4bharat/indic-parler-tts",
+        "https://github.com/huggingface/parler-tts"
+      ]
+    }
+  },
+  {
+    "id": "indicf5",
+    "name": "IndicF5",
+    "publisher": "AI4Bharat",
+    "tagline": "Copies a voice in 11 Indian languages",
+    "about": "IndicF5 reads text in 11 Indian languages in the voice of a short recording. It was trained on 1,417 hours of speech, and the recording may be in a different language from the text.",
+    "repo_url": "https://github.com/AI4Bharat/IndicF5",
+    "hf_url": "https://huggingface.co/ai4bharat/IndicF5",
+    "license": "MIT",
+    "params": "351M",
+    "vram_gb": null,
+    "languages": [
+      "as",
+      "bn",
+      "gu",
+      "hi",
+      "kn",
+      "ml",
+      "mr",
+      "or",
+      "pa",
+      "ta",
+      "te"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "conda create -n indicf5 python=3.10 -y\nconda activate indicf5\npip install git+https://github.com/ai4bharat/IndicF5.git",
+    "category": "voice-cloning",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2025-03-11",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/ai4bharat/IndicF5"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/AI4Bharat/IndicF5"
+      }
+    ],
+    "best_for": "One voice across several Indian languages.",
+    "limitations": "No English. You always need a recording and its exact words. The files need a free Hugging Face account: you share your contact details with the publisher first.",
+    "hardware_notes": "The model file takes 1.4 GB. The page states no memory need.",
+    "quickstart": "from transformers import AutoModel\nimport soundfile as sf\n\nmodel = AutoModel.from_pretrained(\"ai4bharat/IndicF5\", trust_remote_code=True)\naudio = model(\"नमस्ते!\", ref_audio_path=\"reference.wav\", ref_text=\"The exact words of the recording.\")\nsf.write(\"hello.wav\", audio, 24000)",
+    "download_bytes": 1406000000,
+    "fact_sources": {
+      "license": "https://huggingface.co/ai4bharat/IndicF5",
+      "languages": "https://huggingface.co/ai4bharat/IndicF5",
+      "params": "https://huggingface.co/ai4bharat/IndicF5",
+      "hardware": "https://huggingface.co/ai4bharat/IndicF5",
+      "install": "https://huggingface.co/ai4bharat/IndicF5"
+    },
+    "indexable": true,
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "No license file",
+      "weights": "MIT",
+      "notes": "The model page states MIT, but the code repository has no license file. The page also asks you to copy only voices you have permission for.",
+      "sources": [
+        "https://huggingface.co/ai4bharat/IndicF5",
+        "https://github.com/AI4Bharat/IndicF5"
+      ]
+    }
+  },
+  {
+    "id": "kugelaudio",
+    "name": "KugelAudio 0 Open",
+    "publisher": "KugelAudio",
+    "tagline": "23 European languages from a German team",
+    "about": "KugelAudio is built on Microsoft VibeVoice and trained for European languages, from Portuguese to Ukrainian. It has four ready voices: two German and two English ones.",
+    "repo_url": "https://github.com/Kugelaudio/kugelaudio-open",
+    "hf_url": "https://huggingface.co/kugelaudio/kugelaudio-0-open",
+    "license": "MIT",
+    "params": "7B",
+    "vram_gb": 19,
+    "languages": [
+      "en",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "pt",
+      "nl",
+      "pl",
+      "ru",
+      "uk",
+      "cs",
+      "ro",
+      "hu",
+      "sv",
+      "da",
+      "fi",
+      "no",
+      "el",
+      "bg",
+      "sk",
+      "hr",
+      "sr",
+      "tr"
+    ],
+    "voice_cloning": false,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "git clone https://github.com/Kugelaudio/kugelaudio-open.git\ncd kugelaudio-open\npip install uv",
+    "category": "flagship",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2026-01-11",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/kugelaudio/kugelaudio-0-open"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/Kugelaudio/kugelaudio-open"
+      }
+    ],
+    "best_for": "Reading texts aloud in German and other European languages.",
+    "limitations": "Copying your own voice is not part of the open version. The publisher says languages with less training data sound weaker. It puts an inaudible watermark into the sound.",
+    "hardware_notes": "Needs about 19 GB of GPU memory, and somewhat less after the setup removes parts it does not need.",
+    "quickstart": "uv run python start.py generate \"Hallo, das ist KugelAudio!\" -o hello.wav",
+    "download_bytes": 18688000000,
+    "fact_sources": {
+      "license": "https://huggingface.co/kugelaudio/kugelaudio-0-open",
+      "languages": "https://huggingface.co/kugelaudio/kugelaudio-0-open",
+      "params": "https://huggingface.co/kugelaudio/kugelaudio-0-open",
+      "hardware": "https://huggingface.co/kugelaudio/kugelaudio-0-open",
+      "install": "https://github.com/Kugelaudio/kugelaudio-open"
+    },
+    "indexable": true,
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "MIT",
+      "weights": "MIT",
+      "notes": "The model page states MIT. We leave out its \"pip install kugelaudio-open\" line, because no package with that name existed when we looked.",
+      "sources": [
+        "https://huggingface.co/kugelaudio/kugelaudio-0-open",
+        "https://github.com/Kugelaudio/kugelaudio-open"
+      ]
+    }
+  },
+  {
+    "id": "zipvoice",
+    "name": "ZipVoice",
+    "publisher": "k2-fsa",
+    "tagline": "Small voice copying model for English and Chinese",
+    "about": "ZipVoice copies a voice from a short recording and its words. A second version, ZipVoice-Dialog, makes a conversation between two people, also in stereo.",
+    "repo_url": "https://github.com/k2-fsa/ZipVoice",
+    "hf_url": "https://huggingface.co/k2-fsa/ZipVoice",
+    "license": "CC-BY-NC-4.0",
+    "params": "123M",
+    "vram_gb": 0,
+    "languages": [
+      "en",
+      "zh"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "git clone https://github.com/k2-fsa/ZipVoice.git\ncd ZipVoice\npip install -r requirements.txt",
+    "category": "voice-cloning",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2025-06-15",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/k2-fsa/ZipVoice"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/k2-fsa/ZipVoice"
+      }
+    ],
+    "best_for": "Research and noncommercial projects on modest computers.",
+    "limitations": "English and Chinese only. Not for paid work.",
+    "hardware_notes": "Runs on a graphics card or on an ordinary processor; with ONNX files the processor gets faster.",
+    "quickstart": "python3 -m zipvoice.bin.infer_zipvoice \\\n    --model-name zipvoice \\\n    --prompt-wav reference.wav \\\n    --prompt-text \"The exact words of the recording.\" \\\n    --text \"Hello from OpenSpeech.\" \\\n    --res-wav-path hello.wav",
+    "fact_sources": {
+      "license": "https://huggingface.co/k2-fsa/ZipVoice",
+      "languages": "https://huggingface.co/k2-fsa/ZipVoice",
+      "params": "https://huggingface.co/k2-fsa/ZipVoice",
+      "hardware": "https://github.com/k2-fsa/ZipVoice",
+      "install": "https://github.com/k2-fsa/ZipVoice"
+    },
+    "indexable": true,
+    "commercial_use": "noncommercial",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "Apache-2.0",
+      "weights": "CC-BY-NC-4.0",
+      "notes": "The code is Apache-2.0. The weights are noncommercial because of the data they were trained on, says the publisher.",
+      "sources": [
+        "https://huggingface.co/k2-fsa/ZipVoice",
+        "https://github.com/k2-fsa/ZipVoice"
+      ]
+    }
+  },
+  {
+    "id": "echo-tts",
+    "name": "Echo-TTS",
+    "publisher": "Jordan Darefsky",
+    "tagline": "Copies a voice from up to five minutes of sound",
+    "about": "Echo-TTS makes up to 30 seconds of speech at a time. It can listen to five minutes of a voice first, though ten seconds also work. A small web page to try it is part of the code.",
+    "repo_url": "https://github.com/jordandare/echo-tts",
+    "hf_url": "https://huggingface.co/jordand/echo-tts-base",
+    "license": "CC-BY-NC-SA-4.0",
+    "params": "Not stated",
+    "vram_gb": 8,
+    "languages": [
+      "en"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "git clone https://github.com/jordandare/echo-tts.git\ncd echo-tts\npip install -r requirements.txt",
+    "category": "voice-cloning",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2025-12-04",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/jordand/echo-tts-base"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/jordandare/echo-tts"
+      }
+    ],
+    "best_for": "Research and noncommercial projects with one copied voice.",
+    "limitations": "30 seconds in one go. Even the sound it makes is for noncommercial use only.",
+    "hardware_notes": "Needs an NVIDIA graphics card with 8 GB of memory or more. For 8 GB you change two settings.",
+    "quickstart": "python gradio_app.py",
+    "fact_sources": {
+      "license": "https://huggingface.co/jordand/echo-tts-base",
+      "languages": "https://github.com/jordandare/echo-tts",
+      "params": "https://huggingface.co/jordand/echo-tts-base",
+      "hardware": "https://github.com/jordandare/echo-tts",
+      "install": "https://github.com/jordandare/echo-tts"
+    },
+    "indexable": true,
+    "commercial_use": "noncommercial",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "MIT",
+      "weights": "CC-BY-NC-SA-4.0",
+      "notes": "The author states that the sound it makes is also CC-BY-NC-SA-4.0, because of a part taken from Fish Speech.",
+      "sources": [
+        "https://huggingface.co/jordand/echo-tts-base",
+        "https://github.com/jordandare/echo-tts"
+      ]
+    }
+  },
+  {
+    "id": "miotts",
+    "name": "MioTTS",
+    "publisher": "Aratako",
+    "tagline": "Japanese and English in four sizes, from 0.1B up",
+    "about": "MioTTS speaks Japanese and English and copies a voice from a short clip. The four sizes run in programs people already use for text models, such as Ollama, llama.cpp and vLLM.",
+    "repo_url": "https://github.com/Aratako/MioTTS-Inference",
+    "hf_url": "https://huggingface.co/Aratako/MioTTS-2.6B",
+    "license": "LFM Open License v1.0",
+    "params": "0.1B to 2.6B",
+    "vram_gb": null,
+    "languages": [
+      "en",
+      "ja"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "git clone https://github.com/Aratako/MioTTS-Inference.git\ncd MioTTS-Inference\nuv sync",
+    "category": "lightweight",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2026-02-09",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/Aratako/MioTTS-2.6B"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/Aratako/MioTTS-Inference"
+      },
+      {
+        "label": "License",
+        "url": "https://huggingface.co/Aratako/MioTTS-2.6B/blob/main/LICENSE"
+      }
+    ],
+    "best_for": "Japanese speech on a computer that already runs Ollama or llama.cpp.",
+    "limitations": "Two programs have to run: one for the model, one that turns its answer into sound.",
+    "hardware_notes": "The page gives speeds for an NVIDIA RTX 5090 but no memory need. Small files for llama.cpp and Ollama exist.",
+    "quickstart": "# Window 1\nllama-server -hf Aratako/MioTTS-GGUF -hff MioTTS-1.2B-BF16.gguf -c 8192 --cont-batching --batch_size 8 --port 8000\n# Window 2\npython run_server.py --llm-base-url http://localhost:8000/v1",
+    "versions": [
+      {
+        "name": "MioTTS 2.6B",
+        "hf_url": "https://huggingface.co/Aratako/MioTTS-2.6B",
+        "params": "2.6B",
+        "languages": 2,
+        "license": "LFM Open License v1.0"
+      },
+      {
+        "name": "MioTTS 1.2B",
+        "hf_url": "https://huggingface.co/Aratako/MioTTS-1.2B",
+        "params": "1.2B",
+        "languages": 2,
+        "license": "LFM Open License v1.0"
+      },
+      {
+        "name": "MioTTS 0.4B",
+        "hf_url": "https://huggingface.co/Aratako/MioTTS-0.4B",
+        "params": "0.4B",
+        "languages": 2,
+        "license": "LFM Open License v1.0"
+      },
+      {
+        "name": "MioTTS 0.1B",
+        "hf_url": "https://huggingface.co/Aratako/MioTTS-0.1B",
+        "params": "0.1B",
+        "languages": 2,
+        "license": "Falcon-LLM License"
+      }
+    ],
+    "fact_sources": {
+      "license": "https://huggingface.co/Aratako/MioTTS-2.6B/blob/main/LICENSE",
+      "languages": "https://huggingface.co/Aratako/MioTTS-2.6B",
+      "params": "https://huggingface.co/Aratako/MioTTS-2.6B",
+      "hardware": "https://huggingface.co/Aratako/MioTTS-2.6B",
+      "install": "https://github.com/Aratako/MioTTS-Inference"
+    },
+    "indexable": true,
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "See the repository",
+      "weights": "LFM Open License v1.0 (0.1B: Falcon-LLM License)",
+      "notes": "Paid work is allowed for companies below 10 million US dollars in yearly revenue. The 0.1B size has a different license.",
+      "sources": [
+        "https://huggingface.co/Aratako/MioTTS-2.6B/blob/main/LICENSE",
+        "https://huggingface.co/Aratako/MioTTS-2.6B",
+        "https://github.com/Aratako/MioTTS-Inference"
+      ]
+    }
+  },
+  {
+    "id": "outetts",
+    "name": "OuteTTS 1.0",
+    "publisher": "OuteAI",
+    "tagline": "Copies a voice from 10 seconds, in 14 or more languages",
+    "about": "OuteTTS works like a text model that writes sound. It copies a voice from about ten seconds and runs on llama.cpp as well as on normal Python tools. The 0.6B version is free for paid work, the larger 1B version is not.",
+    "repo_url": "https://github.com/edwko/OuteTTS",
+    "hf_url": "https://huggingface.co/OuteAI/OuteTTS-1.0-0.6B",
+    "license": "Apache-2.0",
+    "params": "0.6B",
+    "vram_gb": null,
+    "languages": [
+      "en",
+      "zh",
+      "nl",
+      "fr",
+      "ka",
+      "de",
+      "hu",
+      "it",
+      "ja",
+      "ko",
+      "lv",
+      "pl",
+      "ru",
+      "es"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "pip install outetts",
+    "category": "voice-cloning",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2025-05-18",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/OuteAI/OuteTTS-1.0-0.6B"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/edwko/OuteTTS"
+      }
+    ],
+    "best_for": "Voice copying inside programs built on llama.cpp.",
+    "limitations": "One run makes about 42 seconds at most. The settings on the page matter: with others the sound can break.",
+    "hardware_notes": "The 0.6B files take 1.2 GB. The page states no memory need.",
+    "quickstart": "import outetts\n\ninterface = outetts.Interface(config=outetts.ModelConfig.auto_config(\n    model=outetts.Models.VERSION_1_0_SIZE_0_6B,\n    backend=outetts.Backend.HF,\n))\nspeaker = interface.load_default_speaker(\"EN-FEMALE-1-NEUTRAL\")\noutput = interface.generate(config=outetts.GenerationConfig(\n    text=\"Hello from OpenSpeech.\", speaker=speaker,\n))\noutput.save(\"hello.wav\")",
+    "download_bytes": 1223000000,
+    "versions": [
+      {
+        "name": "1.0 0.6B",
+        "hf_url": "https://huggingface.co/OuteAI/OuteTTS-1.0-0.6B",
+        "params": "0.6B",
+        "languages": 14,
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "1.0 1B",
+        "hf_url": "https://huggingface.co/OuteAI/Llama-OuteTTS-1.0-1B",
+        "params": "1.25B",
+        "languages": 23,
+        "license": "CC-BY-NC-SA-4.0",
+        "note": "More languages, but not for paid work."
+      }
+    ],
+    "fact_sources": {
+      "license": "https://huggingface.co/OuteAI/OuteTTS-1.0-0.6B",
+      "languages": "https://huggingface.co/OuteAI/OuteTTS-1.0-0.6B",
+      "params": "https://huggingface.co/OuteAI/OuteTTS-1.0-0.6B",
+      "hardware": "https://huggingface.co/OuteAI/OuteTTS-1.0-0.6B",
+      "install": "https://huggingface.co/OuteAI/OuteTTS-1.0-0.6B"
+    },
+    "indexable": true,
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "notes": "This answer is for the 0.6B version. The 1B version is noncommercial and also falls under the Llama 3.2 license.",
+      "sources": [
+        "https://huggingface.co/OuteAI/OuteTTS-1.0-0.6B",
+        "https://github.com/edwko/OuteTTS"
+      ]
+    }
+  },
+  {
+    "id": "speecht5",
+    "name": "SpeechT5",
+    "publisher": "Microsoft",
+    "tagline": "A small, well-documented English model from Microsoft",
+    "about": "SpeechT5 is an older model that comes with the Transformers library, so it needs no code of its own. Its page links to a guide for training it on a new language or voice.",
+    "repo_url": "https://github.com/microsoft/SpeechT5",
+    "hf_url": "https://huggingface.co/microsoft/speecht5_tts",
+    "license": "MIT",
+    "params": "Not stated",
+    "vram_gb": null,
+    "languages": [
+      "en"
+    ],
+    "voice_cloning": false,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "pip install --upgrade transformers sentencepiece datasets[audio]",
+    "category": "lightweight",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2023-02-02",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/microsoft/speecht5_tts"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/microsoft/SpeechT5"
+      },
+      {
+        "label": "License",
+        "url": "https://github.com/microsoft/SpeechT5/blob/main/LICENSE"
+      }
+    ],
+    "best_for": "Learning, and training a small model on your own language.",
+    "limitations": "English only as published, with 16 kHz sound, about telephone quality. Each voice is a list of numbers you load separately.",
+    "hardware_notes": "The model file takes 586 MB. The page states no memory need.",
+    "download_bytes": 586000000,
+    "fact_sources": {
+      "license": "https://github.com/microsoft/SpeechT5/blob/main/LICENSE",
+      "languages": "https://huggingface.co/microsoft/speecht5_tts",
+      "params": "https://huggingface.co/microsoft/speecht5_tts",
+      "hardware": "https://huggingface.co/microsoft/speecht5_tts",
+      "install": "https://huggingface.co/microsoft/speecht5_tts"
+    },
+    "indexable": true,
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "MIT",
+      "weights": "MIT",
+      "notes": "Code and model are both MIT.",
+      "sources": [
+        "https://github.com/microsoft/SpeechT5/blob/main/LICENSE",
+        "https://huggingface.co/microsoft/speecht5_tts",
+        "https://github.com/microsoft/SpeechT5"
+      ]
+    }
+  },
+  {
+    "id": "dramabox",
+    "name": "Dramabox",
+    "publisher": "Resemble AI",
+    "tagline": "Write a scene, get the acting: laughs, sighs and pauses",
+    "about": "With Dramabox the text itself is the direction. You write who speaks and how, put the spoken words in quotation marks, and it acts them, with laughs, sighs and breaths. A clip of ten seconds or more sets the voice.",
+    "repo_url": "https://github.com/resemble-ai/DramaBox",
+    "hf_url": "https://huggingface.co/ResembleAI/Dramabox",
+    "license": "LTX-2 Community License",
+    "params": "3.3B",
+    "vram_gb": 24,
+    "languages": [
+      "en"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "git clone https://github.com/resemble-ai/DramaBox.git\ncd DramaBox\npip install -r requirements.txt",
+    "category": "expressive",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2026-04-17",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/ResembleAI/Dramabox"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/resemble-ai/DramaBox"
+      },
+      {
+        "label": "License",
+        "url": "https://huggingface.co/ResembleAI/Dramabox/blob/main/LICENSE"
+      }
+    ],
+    "best_for": "Characters, audio drama and game dialogue in English.",
+    "limitations": "English only. It puts an inaudible watermark into the sound; there is a setting to switch it off.",
+    "hardware_notes": "Uses about 24 GB of GPU memory at its peak.",
+    "quickstart": "python src/inference.py \\\n    --prompt 'A woman speaks warmly, \"Hello, how are you today?\"' \\\n    --output hello.wav --cfg-scale 2.5 --stg-scale 1.5",
+    "download_bytes": 8550000000,
+    "fact_sources": {
+      "license": "https://huggingface.co/ResembleAI/Dramabox/blob/main/LICENSE",
+      "languages": "https://huggingface.co/ResembleAI/Dramabox",
+      "params": "https://huggingface.co/ResembleAI/Dramabox",
+      "hardware": "https://huggingface.co/ResembleAI/Dramabox",
+      "install": "https://github.com/resemble-ai/DramaBox"
+    },
+    "indexable": true,
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "LTX-2 Community License",
+      "weights": "LTX-2 Community License",
+      "notes": "Companies with 10 million US dollars or more in yearly revenue need a paid license from Lightricks.",
+      "sources": [
+        "https://huggingface.co/ResembleAI/Dramabox/blob/main/LICENSE",
+        "https://huggingface.co/ResembleAI/Dramabox",
+        "https://github.com/resemble-ai/DramaBox"
+      ]
+    }
+  },
+  {
+    "id": "veena",
+    "name": "Veena",
+    "publisher": "Maya Research",
+    "tagline": "Hindi and English, also mixed in one sentence",
+    "about": "Veena reads Hindi, English and sentences that mix the two, the way many people in India speak. It has four voices: Kavya, Agastya, Maitri and Vinaya.",
+    "repo_url": "https://huggingface.co/maya-research/Veena",
+    "hf_url": "https://huggingface.co/maya-research/Veena",
+    "license": "Apache-2.0",
+    "params": "3B",
+    "vram_gb": null,
+    "languages": [
+      "en",
+      "hi"
+    ],
+    "voice_cloning": false,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "pip install transformers torch torchaudio\npip install snac bitsandbytes",
+    "category": "expressive",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2025-06-24",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/maya-research/Veena"
+      },
+      {
+        "label": "Publisher",
+        "url": "https://www.mayaresearch.ai"
+      }
+    ],
+    "best_for": "Assistants, announcements and stories in Hindi and mixed Hindi-English.",
+    "limitations": "Four fixed voices and no voice copying. The page gives a longer Python example, not a ready command.",
+    "hardware_notes": "The example on the page loads a compressed 4-bit version on an NVIDIA graphics card. No memory need is stated.",
+    "fact_sources": {
+      "license": "https://huggingface.co/maya-research/Veena",
+      "languages": "https://huggingface.co/maya-research/Veena",
+      "params": "https://huggingface.co/maya-research/Veena",
+      "hardware": "https://huggingface.co/maya-research/Veena",
+      "install": "https://huggingface.co/maya-research/Veena"
+    },
+    "indexable": true,
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "notes": "The model page states Apache-2.0. The model repository has no separate license file.",
+      "sources": [
+        "https://huggingface.co/maya-research/Veena",
+        "https://www.mayaresearch.ai"
+      ]
+    }
+  },
+  {
+    "id": "mms-tts",
+    "name": "MMS-TTS",
+    "publisher": "Meta",
+    "tagline": "One small model for each of 1,107 languages",
+    "about": "Meta made a separate small model for each of 1,107 languages, from widely spoken ones to very small ones. We list 26 of them here; the full list is on the model page. Your language has a three-letter code, such as \"eng\" for English.",
+    "repo_url": "https://github.com/facebookresearch/fairseq",
+    "hf_url": "https://huggingface.co/facebook/mms-tts",
+    "license": "CC-BY-NC-4.0",
+    "params": "36M per language",
+    "vram_gb": null,
+    "languages": [
+      "en",
+      "ar",
+      "bn",
+      "bm",
+      "es",
+      "fr",
+      "he",
+      "hi",
+      "id",
+      "km",
+      "kn",
+      "ko",
+      "nl",
+      "pt",
+      "ru",
+      "sw",
+      "ta",
+      "te",
+      "th",
+      "tl",
+      "tr",
+      "ug",
+      "ur",
+      "uz",
+      "vi",
+      "yo"
+    ],
+    "voice_cloning": false,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "pip install --upgrade transformers accelerate scipy",
+    "category": "lightweight",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2023-06-04",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/facebook/mms-tts"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/facebookresearch/fairseq"
+      }
+    ],
+    "best_for": "Research and noncommercial projects in languages other models leave out.",
+    "limitations": "Not for paid work. One voice for each language, and no voice copying.",
+    "hardware_notes": "The English files take 145 MB. The page states no memory need.",
+    "quickstart": "from transformers import VitsModel, AutoTokenizer\nimport torch, scipy\n\nname = \"facebook/mms-tts-eng\"  # change \"eng\" for another language\nmodel, tokenizer = VitsModel.from_pretrained(name), AutoTokenizer.from_pretrained(name)\nwith torch.no_grad():\n    sound = model(**tokenizer(\"Hello from OpenSpeech.\", return_tensors=\"pt\")).waveform\nscipy.io.wavfile.write(\"hello.wav\", rate=model.config.sampling_rate, data=sound[0].numpy())",
+    "fact_sources": {
+      "license": "https://huggingface.co/facebook/mms-tts",
+      "languages": "https://huggingface.co/facebook/mms-tts",
+      "params": "https://huggingface.co/facebook/mms-tts",
+      "hardware": "https://huggingface.co/facebook/mms-tts-eng",
+      "install": "https://huggingface.co/facebook/mms-tts-eng"
+    },
+    "indexable": true,
+    "commercial_use": "noncommercial",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "MIT (fairseq)",
+      "weights": "CC-BY-NC-4.0",
+      "notes": "The weights are CC-BY-NC-4.0 for every language.",
+      "sources": [
+        "https://huggingface.co/facebook/mms-tts",
+        "https://github.com/facebookresearch/fairseq"
+      ]
+    }
+  },
+  {
+    "id": "kani-tts-2",
+    "name": "KaniTTS 2",
+    "publisher": "NineNineSix",
+    "tagline": "Quick English replies on a graphics card with 3 GB",
+    "about": "KaniTTS 2 is made for programs that talk back. It copies a voice from a recording, and its makers also published the tools they used to train it from scratch.",
+    "repo_url": "https://github.com/nineninesix-ai/kani-tts-2",
+    "hf_url": "https://huggingface.co/nineninesix/kani-tts-2-en",
+    "license": "LFM Open License v1.0",
+    "params": "400M",
+    "vram_gb": 3,
+    "languages": [
+      "en"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "pip install kani-tts-2\npip install -U \"transformers==4.56.0\"",
+    "category": "realtime",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2026-02-12",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/nineninesix/kani-tts-2-en"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/nineninesix-ai/kani-tts-2"
+      }
+    ],
+    "best_for": "Chat assistants in English, and training a model for a new language.",
+    "limitations": "Mainly English. The publisher says it gets worse with texts longer than about 40 seconds.",
+    "hardware_notes": "Uses 3 GB of GPU memory.",
+    "quickstart": "from kani_tts import KaniTTS\n\nmodel = KaniTTS(\"nineninesix/kani-tts-2-en\")\naudio, text = model(\"Hello from OpenSpeech.\")\nmodel.save_audio(audio, \"hello.wav\")",
+    "versions": [
+      {
+        "name": "English",
+        "hf_url": "https://huggingface.co/nineninesix/kani-tts-2-en",
+        "params": "400M",
+        "languages": 1,
+        "license": "LFM Open License v1.0"
+      },
+      {
+        "name": "Pretrained",
+        "hf_url": "https://huggingface.co/nineninesix/kani-tts-2-pt",
+        "params": "400M",
+        "languages": 3,
+        "license": "LFM Open License v1.0",
+        "note": "English, Spanish and Kyrgyz. The starting point for training."
+      }
+    ],
+    "fact_sources": {
+      "license": "https://huggingface.co/nineninesix/kani-tts-2-en",
+      "languages": "https://huggingface.co/nineninesix/kani-tts-2-en",
+      "params": "https://huggingface.co/nineninesix/kani-tts-2-en",
+      "hardware": "https://huggingface.co/nineninesix/kani-tts-2-en",
+      "install": "https://huggingface.co/nineninesix/kani-tts-2-en"
+    },
+    "indexable": true,
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "See the repository",
+      "weights": "LFM Open License v1.0",
+      "notes": "Built on a Liquid AI model. Paid work is allowed for companies below 10 million US dollars in yearly revenue.",
+      "sources": [
+        "https://huggingface.co/nineninesix/kani-tts-2-en",
+        "https://github.com/nineninesix-ai/kani-tts-2"
+      ]
+    }
+  },
+  {
+    "id": "miso-tts",
+    "name": "Miso TTS 8B",
+    "publisher": "Miso Labs",
+    "tagline": "A large English model that carries on a conversation",
+    "about": "Miso TTS follows the design of Sesame CSM, but is much bigger. It hears what was said before and continues in the same voice and tone.",
+    "repo_url": "https://github.com/MisoLabsAI/MisoTTS",
+    "hf_url": "https://huggingface.co/MisoLabs/MisoTTS",
+    "license": "Modified MIT",
+    "params": "8B",
+    "vram_gb": null,
+    "languages": [
+      "en"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "git clone https://github.com/MisoLabsAI/MisoTTS.git\ncd MisoTTS\nuv sync --python 3.10",
+    "category": "dialogue",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2026-05-21",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/MisoLabs/MisoTTS"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/MisoLabsAI/MisoTTS"
+      },
+      {
+        "label": "License",
+        "url": "https://huggingface.co/MisoLabs/MisoTTS/blob/main/LICENSE"
+      }
+    ],
+    "best_for": "Lifelike dialogue in English on strong computers.",
+    "limitations": "English only. It puts an inaudible watermark into the sound.",
+    "hardware_notes": "The publisher asks for a graphics card with a lot of memory, but names no number. The files take 33 GB.",
+    "quickstart": "uv run python run_misotts.py",
+    "download_bytes": 32753000000,
+    "fact_sources": {
+      "license": "https://huggingface.co/MisoLabs/MisoTTS/blob/main/LICENSE",
+      "languages": "https://github.com/MisoLabsAI/MisoTTS",
+      "params": "https://huggingface.co/MisoLabs/MisoTTS",
+      "hardware": "https://github.com/MisoLabsAI/MisoTTS",
+      "install": "https://github.com/MisoLabsAI/MisoTTS"
+    },
+    "indexable": true,
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "Modified MIT",
+      "weights": "Modified MIT",
+      "notes": "MIT with one extra rule: products with more than 50 million monthly users, or more than 10 million US dollars in monthly revenue, must show the name \"Miso Labs\".",
+      "sources": [
+        "https://huggingface.co/MisoLabs/MisoTTS/blob/main/LICENSE",
+        "https://huggingface.co/MisoLabs/MisoTTS",
+        "https://github.com/MisoLabsAI/MisoTTS"
+      ]
+    }
+  },
+  {
+    "id": "silma-tts",
+    "name": "SILMA TTS",
+    "publisher": "SILMA AI",
+    "tagline": "Arabic and English in one small model",
+    "about": "SILMA TTS reads Arabic, with or without vowel marks, and English. It copies a voice from less than eight seconds of sound. The team trained it from the start instead of building on someone else's weights.",
+    "repo_url": "https://github.com/SILMA-AI/silma-tts",
+    "hf_url": "https://huggingface.co/silma-ai/silma-tts",
+    "license": "Apache-2.0",
+    "params": "150M",
+    "vram_gb": null,
+    "languages": [
+      "en",
+      "ar"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "# First install ffmpeg: apt install ffmpeg, or on a Mac: brew install ffmpeg\npip install silma-tts",
+    "category": "voice-cloning",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2026-03-13",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/silma-ai/silma-tts"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/SILMA-AI/silma-tts"
+      }
+    ],
+    "best_for": "Arabic speech, and texts that mix Arabic and English.",
+    "limitations": "You need a recording for the voice. ffmpeg has to be installed first.",
+    "hardware_notes": "Described as light, but the page states no exact memory need.",
+    "quickstart": "from silma_tts.api import SilmaTTS\n\nsilma = SilmaTTS()\nsilma.infer(\n    ref_file=\"reference.wav\",\n    ref_text=None,  # it writes down the words itself\n    gen_text=\"Hello from OpenSpeech.\",\n    file_wave=\"hello.wav\",\n)",
+    "fact_sources": {
+      "license": "https://huggingface.co/silma-ai/silma-tts",
+      "languages": "https://huggingface.co/silma-ai/silma-tts",
+      "params": "https://huggingface.co/silma-ai/silma-tts",
+      "hardware": "https://huggingface.co/silma-ai/silma-tts",
+      "install": "https://huggingface.co/silma-ai/silma-tts"
+    },
+    "indexable": true,
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "notes": "The publisher states Apache-2.0 for the weights and asks you to copy only voices you have permission for.",
+      "sources": [
+        "https://huggingface.co/silma-ai/silma-tts",
+        "https://github.com/SILMA-AI/silma-tts"
+      ]
+    }
+  },
+  {
+    "id": "miratts",
+    "name": "MiraTTS",
+    "publisher": "Yatharth Sharma",
+    "tagline": "Fast voice copying with 48 kHz sound",
+    "about": "MiraTTS is one person's project, built for speed. It copies a voice, gives 48 kHz sound, and can work on many texts at once.",
+    "repo_url": "https://github.com/ysharma3501/MiraTTS",
+    "hf_url": "https://huggingface.co/YatharthS/MiraTTS",
+    "license": "CC-BY-NC-SA-4.0",
+    "params": "507M",
+    "vram_gb": 6,
+    "languages": [
+      "en",
+      "zh"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "pip install git+https://github.com/ysharma3501/MiraTTS.git",
+    "category": "voice-cloning",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2025-12-17",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/YatharthS/MiraTTS"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/ysharma3501/MiraTTS"
+      }
+    ],
+    "best_for": "Making many clips in one go for noncommercial projects.",
+    "limitations": "You always need a recording. English and Chinese only, and not for paid work.",
+    "hardware_notes": "Fits into 6 GB of GPU memory.",
+    "quickstart": "from mira.model import MiraTTS\nfrom IPython.display import Audio  # in a notebook\n\nmira = MiraTTS(\"YatharthS/MiraTTS\")\nvoice = mira.encode_audio(\"reference.wav\")\naudio = mira.generate(\"Hello from OpenSpeech.\", voice)\nAudio(audio, rate=48000)",
+    "fact_sources": {
+      "license": "https://huggingface.co/YatharthS/MiraTTS",
+      "languages": "https://huggingface.co/YatharthS/MiraTTS",
+      "params": "https://huggingface.co/YatharthS/MiraTTS",
+      "hardware": "https://huggingface.co/YatharthS/MiraTTS",
+      "install": "https://github.com/ysharma3501/MiraTTS"
+    },
+    "indexable": true,
+    "commercial_use": "noncommercial",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "Not stated",
+      "weights": "CC-BY-NC-SA-4.0",
+      "notes": "The model page states CC-BY-NC-SA-4.0.",
+      "sources": [
+        "https://huggingface.co/YatharthS/MiraTTS",
+        "https://github.com/ysharma3501/MiraTTS"
+      ]
+    }
+  },
+  {
+    "id": "zerotts",
+    "name": "ZeroTTS",
+    "publisher": "ZeroWeight AI",
+    "tagline": "Vietnamese speech in real time on a laptop",
+    "about": "ZeroTTS is made for Vietnamese and for computers without a graphics card. It speaks about twice as fast as real time on a processor and copies a voice from three seconds of sound.",
+    "repo_url": "https://github.com/zeroweight-ai/ZeroTTS",
+    "hf_url": "https://huggingface.co/zeroweight-ai/ZeroTTS",
+    "license": "MIT",
+    "params": "202M",
+    "vram_gb": 0,
+    "languages": [
+      "vi"
+    ],
+    "voice_cloning": true,
+    "streaming": true,
+    "realtime_factor": null,
+    "install": "pip install zerotts",
+    "category": "realtime",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2026-08-15",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/zeroweight-ai/ZeroTTS"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/zeroweight-ai/ZeroTTS"
+      }
+    ],
+    "best_for": "Vietnamese assistants and readers on ordinary computers.",
+    "limitations": "Vietnamese only.",
+    "hardware_notes": "Runs on an ordinary processor.",
+    "quickstart": "from zerotts import ZeroTTS\n\ntts = ZeroTTS.from_pretrained(\"zeroweight-ai/ZeroTTS\")\naudio = tts.synthesize(\"Xin chào các bạn.\", voice=\"maichi\")\ntts.save_audio(audio, \"hello.wav\")",
+    "download_bytes": 1050000000,
+    "fact_sources": {
+      "license": "https://huggingface.co/zeroweight-ai/ZeroTTS",
+      "languages": "https://huggingface.co/zeroweight-ai/ZeroTTS",
+      "params": "https://huggingface.co/zeroweight-ai/ZeroTTS",
+      "hardware": "https://huggingface.co/zeroweight-ai/ZeroTTS",
+      "install": "https://huggingface.co/zeroweight-ai/ZeroTTS"
+    },
+    "indexable": true,
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "MIT",
+      "weights": "MIT; the sound codec inside is Apache-2.0",
+      "notes": "Both licenses allow paid work. Keep both notices.",
+      "sources": [
+        "https://huggingface.co/zeroweight-ai/ZeroTTS",
+        "https://github.com/zeroweight-ai/ZeroTTS"
+      ]
+    }
+  },
+  {
+    "id": "freya-tts",
+    "name": "FreyaTTS Small",
+    "publisher": "Freya",
+    "tagline": "Turkish speech in 1.5 GB of memory",
+    "about": "FreyaTTS Small speaks Turkish with one voice and 48 kHz sound. The team also published the code they trained it with.",
+    "repo_url": "https://github.com/freyavoiceai/FreyaTTS",
+    "hf_url": "https://huggingface.co/freyavoice/freya-tts-small",
+    "license": "Apache-2.0",
+    "params": "183M",
+    "vram_gb": 1.5,
+    "languages": [
+      "tr"
+    ],
+    "voice_cloning": false,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "git clone https://github.com/freyavoiceai/FreyaTTS.git\ncd FreyaTTS\npip install -r requirements.txt",
+    "category": "lightweight",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2026-07-07",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/freyavoice/freya-tts-small"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/freyavoiceai/FreyaTTS"
+      }
+    ],
+    "best_for": "Turkish announcements, assistants and readers.",
+    "limitations": "Turkish only, one voice, no voice copying. The larger version is sold, not open.",
+    "hardware_notes": "Uses 1.5 GB of GPU memory, or runs on the processor of a Mac with an Apple M3 chip.",
+    "quickstart": "python infer.py --text \"Merhaba, size nasıl yardımcı olabilirim?\" --out hello.wav",
+    "download_bytes": 733000000,
+    "fact_sources": {
+      "license": "https://huggingface.co/freyavoice/freya-tts-small",
+      "languages": "https://huggingface.co/freyavoice/freya-tts-small",
+      "params": "https://huggingface.co/freyavoice/freya-tts-small",
+      "hardware": "https://huggingface.co/freyavoice/freya-tts-small",
+      "install": "https://github.com/freyavoiceai/FreyaTTS"
+    },
+    "indexable": true,
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "notes": "Weights, code and training steps are published under Apache-2.0.",
+      "sources": [
+        "https://huggingface.co/freyavoice/freya-tts-small",
+        "https://github.com/freyavoiceai/FreyaTTS"
+      ]
+    }
+  },
+  {
+    "id": "confucius4-tts",
+    "name": "Confucius4-TTS",
+    "publisher": "NetEase Youdao",
+    "tagline": "One voice in 14 languages, without a transcript",
+    "about": "Confucius4-TTS copies a voice and lets it speak 14 languages. You do not have to type what is said in the recording, and the feeling in the recording is carried over too.",
+    "repo_url": "https://github.com/netease-youdao/Confucius4-TTS",
+    "hf_url": "https://huggingface.co/netease-youdao/Confucius4-TTS",
+    "license": "Apache-2.0",
+    "params": "Not stated",
+    "vram_gb": null,
+    "languages": [
+      "en",
+      "zh",
+      "ja",
+      "ko",
+      "de",
+      "fr",
+      "id",
+      "vi",
+      "th",
+      "es",
+      "pt",
+      "it",
+      "ru",
+      "ms"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "git clone https://github.com/netease-youdao/Confucius4-TTS.git\ncd Confucius4-TTS\nconda create -n confuciustts python=3.10 -y\nconda activate confuciustts\npip install -r requirements.txt",
+    "category": "voice-cloning",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2026-06-02",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/netease-youdao/Confucius4-TTS"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/netease-youdao/Confucius4-TTS"
+      }
+    ],
+    "best_for": "Language lessons and dubbing with the same speaker.",
+    "limitations": "You always need a recording of a voice.",
+    "hardware_notes": "Uses an NVIDIA graphics card if there is one. The files take 3.1 GB; no memory need is stated.",
+    "quickstart": "python example.py \\\n    --prompt_wav reference.wav \\\n    --text \"Hello from OpenSpeech.\" \\\n    --lang en --out hello.wav \\\n    --config config/inference_config.yaml",
+    "download_bytes": 3065000000,
+    "fact_sources": {
+      "license": "https://huggingface.co/netease-youdao/Confucius4-TTS",
+      "languages": "https://huggingface.co/netease-youdao/Confucius4-TTS",
+      "params": "https://huggingface.co/netease-youdao/Confucius4-TTS",
+      "hardware": "https://huggingface.co/netease-youdao/Confucius4-TTS",
+      "install": "https://huggingface.co/netease-youdao/Confucius4-TTS"
+    },
+    "indexable": true,
+    "commercial_use": "permissive",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "notes": "The model page and the code both state Apache-2.0.",
+      "sources": [
+        "https://huggingface.co/netease-youdao/Confucius4-TTS",
+        "https://github.com/netease-youdao/Confucius4-TTS"
+      ]
+    }
+  },
+  {
+    "id": "mars5-tts",
+    "name": "MARS5",
+    "publisher": "CAMB.AI",
+    "tagline": "English for lively speech such as sports commentary",
+    "about": "MARS5 copies a voice from 2 to 12 seconds of sound; about six work best. Capital letters and punctuation in your text steer the rhythm.",
+    "repo_url": "https://github.com/Camb-ai/MARS5-TTS",
+    "hf_url": "https://huggingface.co/CAMB-AI/MARS5-TTS",
+    "license": "AGPL-3.0",
+    "params": "1.2B in two parts",
+    "vram_gb": null,
+    "languages": [
+      "en"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "pip install --upgrade torch torchaudio librosa vocos encodec safetensors regex",
+    "category": "voice-cloning",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2024-06-07",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/CAMB-AI/MARS5-TTS"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/Camb-ai/MARS5-TTS"
+      },
+      {
+        "label": "License",
+        "url": "https://huggingface.co/CAMB-AI/MARS5-TTS/blob/main/LICENSE"
+      }
+    ],
+    "best_for": "Lively English speech in open-source projects.",
+    "limitations": "English only. The company sells a newer version for more languages.",
+    "hardware_notes": "A graphics card has to hold about 1.2 billion parameters. The publisher names no memory number.",
+    "quickstart": "import torch\n\nmars5, config_class = torch.hub.load(\"Camb-ai/mars5-tts\", \"mars5_english\", trust_repo=True)\n# The README shows how to load your recording and make speech.",
+    "download_bytes": 2435000000,
+    "fact_sources": {
+      "license": "https://huggingface.co/CAMB-AI/MARS5-TTS/blob/main/LICENSE",
+      "languages": "https://github.com/Camb-ai/MARS5-TTS",
+      "params": "https://huggingface.co/CAMB-AI/MARS5-TTS",
+      "hardware": "https://github.com/Camb-ai/MARS5-TTS",
+      "install": "https://github.com/Camb-ai/MARS5-TTS"
+    },
+    "indexable": true,
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "AGPL-3.0",
+      "weights": "AGPL-3.0",
+      "notes": "AGPL-3.0 allows paid work, but you may have to publish the source code of a service built on it. The publisher also sells another license.",
+      "sources": [
+        "https://huggingface.co/CAMB-AI/MARS5-TTS/blob/main/LICENSE",
+        "https://huggingface.co/CAMB-AI/MARS5-TTS",
+        "https://github.com/Camb-ai/MARS5-TTS"
+      ]
+    }
+  },
+  {
+    "id": "scenema-audio",
+    "name": "Scenema Audio",
+    "publisher": "Scenema AI",
+    "tagline": "Acted speech in 13 languages, from a described voice",
+    "about": "You describe a speaker and a mood, and Scenema Audio performs the text. A recording of 10 to 20 seconds sets the voice. It starts as a small server with its own web page.",
+    "repo_url": "https://github.com/ScenemaAI/scenema-audio",
+    "hf_url": "https://huggingface.co/ScenemaAI/scenema-audio",
+    "license": "LTX-2 Community License",
+    "params": "Not stated",
+    "vram_gb": 16,
+    "languages": [
+      "en",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "pt",
+      "ja",
+      "zh",
+      "ko",
+      "ru",
+      "ar",
+      "hi",
+      "sw"
+    ],
+    "voice_cloning": true,
+    "streaming": false,
+    "realtime_factor": null,
+    "install": "git clone https://github.com/ScenemaAI/scenema-audio.git\ncd scenema-audio\nexport HF_TOKEN=your_huggingface_token\ndocker compose up",
+    "category": "expressive",
+    "default_voice": "",
+    "voices": [],
+    "added_at": "2026-12-24",
+    "reviewed_at": "2026-12-24",
+    "checked_on": "2026-12-24",
+    "release_date": "2026-04-26",
+    "sources": [
+      {
+        "label": "Model page",
+        "url": "https://huggingface.co/ScenemaAI/scenema-audio"
+      },
+      {
+        "label": "Official code",
+        "url": "https://github.com/ScenemaAI/scenema-audio"
+      },
+      {
+        "label": "License",
+        "url": "https://github.com/Lightricks/LTX-2/blob/main/LICENSE"
+      }
+    ],
+    "best_for": "Film scenes, characters and audio drama.",
+    "limitations": "The first start downloads about 38 GB. The publisher says a copied voice can weaken strong feelings.",
+    "hardware_notes": "Needs 16 GB of GPU memory with 32 GB of normal memory; 24 GB is the usual setup.",
+    "quickstart": "# After the start, open http://localhost:8000/ui (set ENABLE_GRADIO=1 before you start)",
+    "fact_sources": {
+      "license": "https://github.com/Lightricks/LTX-2/blob/main/LICENSE",
+      "languages": "https://huggingface.co/ScenemaAI/scenema-audio",
+      "params": "https://huggingface.co/ScenemaAI/scenema-audio",
+      "hardware": "https://huggingface.co/ScenemaAI/scenema-audio",
+      "install": "https://github.com/ScenemaAI/scenema-audio"
+    },
+    "indexable": true,
+    "commercial_use": "conditional",
+    "license_review": {
+      "checked_at": "2026-12-24",
+      "code": "MIT",
+      "weights": "LTX-2 Community License",
+      "notes": "Companies with 10 million US dollars or more in yearly revenue need a paid license from Lightricks. The code around it is MIT.",
+      "sources": [
+        "https://github.com/Lightricks/LTX-2/blob/main/LICENSE",
+        "https://huggingface.co/ScenemaAI/scenema-audio",
+        "https://github.com/ScenemaAI/scenema-audio"
+      ]
+    }
   }
 ]

@@ -7,6 +7,18 @@ const hf = (repo: string) => `https://huggingface.co/${repo}`;
 const CREDIT = "Free to use in paid work, with credit";
 // Only what the publisher's own page says. Anything that needs more than one plain sentence is "Check first".
 const DETAILS: Record<string, Partial<PaidWork>> = {
+  "voicecraft": { reason: "The Coqui license on the weights excludes commercial use." },
+  "zipvoice": { reason: "The code is open, but the model weights are for noncommercial use only (CC-BY-NC-4.0)." },
+  "echo-tts": { reason: "Both the model and the sound it makes are for noncommercial use only (CC-BY-NC-SA-4.0)." },
+  "miratts": { reason: "The model weights are for noncommercial use only (CC-BY-NC-SA-4.0)." },
+  "mms-tts": { reason: "The model weights are for noncommercial use only (CC-BY-NC-4.0), in every language." },
+  "miotts": { reason: "Free for companies below 10 million US dollars in yearly revenue. The smallest size has a different license." },
+  "kani-tts-2": { reason: "Free for companies below 10 million US dollars in yearly revenue (LFM Open License)." },
+  "dramabox": { reason: "Free for companies below 10 million US dollars in yearly revenue. Larger ones need a paid license." },
+  "scenema-audio": { reason: "Free for companies below 10 million US dollars in yearly revenue. Larger ones need a paid license." },
+  "miso-tts": { reason: "Free to use in paid work. Only very large products must show the name Miso Labs." },
+  "mars5-tts": { reason: "Paid work is allowed, but the AGPL can oblige you to publish the source code of your service." },
+  "indicf5": { reason: "The model page says MIT, but the code it needs has no license file." },
   "pocket-tts": { label: CREDIT, reason: "The CC-BY-4.0 license asks you to name Kyutai. Each voice has its own license." },
   "kyutai-tts": { reason: "The model is free to use with credit, but some of its voices are for noncommercial use only.", source: hf("kyutai/tts-voices") },
   "xtts-v2": { reason: "The Coqui license limits the model and its recordings to noncommercial use.", source: hf("coqui/XTTS-v2/blob/main/LICENSE.txt") },
