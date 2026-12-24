@@ -6,7 +6,7 @@ import type { ScriptId } from "@/lib/types";
 export const dynamic = "force-static";
 
 export function generateStaticParams() {
-  return models.map((m) => ({ id: m.id }));
+  return models.filter((m) => m.voices.length).map((m) => ({ id: m.id }));
 }
 
 export async function generateMetadata({
@@ -33,6 +33,7 @@ export default async function EmbedPage({
 
   const voice =
     model.voices.find((v) => v.id === model.default_voice) ?? model.voices[0];
+  if (!voice) notFound();
   const scriptIds: ScriptId[] = ["neutral", "emotional", "numbers"];
 
   return (

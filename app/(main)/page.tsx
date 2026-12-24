@@ -10,18 +10,17 @@ import { CLOUD_URL } from "@/lib/site";
 import RecommendationCard from "@/components/RecommendationCard";
 import CompareLeaders from "@/components/CompareLeaders";
 import Shelf from "@/components/Shelf";
-import { getDefaultVoice, models, scripts } from "@/lib/data";
+import { getDefaultVoice, listCheckedOn, models, newestModels, scripts } from "@/lib/data";
 import { paidWork } from "@/lib/paid-work";
 import { COLLECTIONS } from "@/lib/collections";
 import { getRecommendations } from "@/lib/recommendations";
 import { ArrowRight, SparkIcon } from "@/components/Icons";
 
 export default function Home() {
-  const totalVoices = models.reduce((n, m) => n + m.voices.length, 0);
   const recs = getRecommendations();
   const takes = spokenLines as unknown as Record<string, SpokenTake>;
   const heroModels: HeroModel[] = [...recs, ...models.filter((m) => !recs.includes(m))].flatMap((m) => {
-    const src = getDefaultVoice(m).samples.emotional;
+    const src = getDefaultVoice(m)?.samples.emotional;
     if (!takes[m.id] || !src) return [];
     const memory = m.vram_gb === 0 ? "runs on CPU" : m.vram_gb ? `${m.vram_gb} GB VRAM` : "";
     return [{ id: m.id, name: m.name, src, take: takes[m.id], tagline: m.tagline, facts: [m.license, m.params, memory].filter(Boolean).join(" · "), paid: paidWork(m) }];
@@ -59,7 +58,7 @@ export default function Home() {
               href="/arena"
               className="text-xs text-fg-muted hover:text-fg inline-flex items-center gap-1"
             >
-              Editorial picks · try the community arena
+              Compare two voices by ear
               <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
@@ -75,9 +74,9 @@ export default function Home() {
         </section>
 
         <section className="mx-auto max-w-7xl px-6 mb-14">
-          <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5"><h2 className="text-2xl font-semibold">New to the directory</h2><Link href="/new-models" className="text-sm text-highlight underline">See all recent additions →</Link></div>
-          <p className="text-sm text-fg-muted mb-5">New releases get their own pages and recordings. Start with these additions, then compare them with the established models.</p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">{["chatterbox-turbo", "pocket-tts", "moss-tts-v1-5"].map((id) => models.find((m) => m.id === id)).filter((m): m is NonNullable<typeof m> => !!m).map((model) => <ModelCard key={model.id} model={model} />)}</div>
+          <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5"><h2 className="text-2xl font-semibold">Newest models</h2><Link href="/new-models" className="text-sm text-highlight underline">See all by date →</Link></div>
+          <p className="text-sm text-fg-muted mb-5">Newest first, by release date. We checked all {models.length} models against their publishers’ pages on {listCheckedOn}.</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">{newestModels.slice(0, 6).map((model) => <ModelCard key={model.id} model={model} />)}</div>
         </section>
         <section className="border-y border-border bg-surface-2/40">
           <div className="mx-auto max-w-7xl px-6 py-10">
@@ -110,7 +109,7 @@ export default function Home() {
               Not sure what you need yet?
             </h2>
             <p className="text-fg-muted leading-relaxed">
-              Each shelf below is hand-curated. Scroll horizontally to see all
+              Scroll horizontally to see all
               picks. Add anything to the comparison bar to hear them side-by-side.
             </p>
           </div>
@@ -134,7 +133,7 @@ export default function Home() {
                   Want the full directory?
                 </h2>
                 <p className="text-fg-muted leading-relaxed max-w-xl">
-                  {`All ${models.length} models with full filters and sort. ${totalVoices} voices total. For when you're ready to do your own research.`}
+                  {`All ${models.length} models with full filters and sort. Checked against the publishers’ pages on ${listCheckedOn}.`}
                 </p>
               </div>
               <div className="flex flex-col items-start md:items-end gap-2 flex-shrink-0">

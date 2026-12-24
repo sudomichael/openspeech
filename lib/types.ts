@@ -18,7 +18,19 @@ export type Editorial = {
   good_for?: string;
 };
 
+/** One size or language version of a model family. The family has one page. */
+export type ModelVersion = { name: string; hf_url: string; params?: string; languages?: number; license: string; note?: string };
+
 export type Model = {
+  publisher?: string;
+  /** The day we last compared this entry with the publisher's own pages. */
+  checked_on: string;
+  versions?: ModelVersion[];
+  download_bytes?: number;
+  /** The page each fact was read on. */
+  fact_sources?: Partial<Record<"license" | "languages" | "params" | "hardware" | "install", string>>;
+  /** False keeps a page that says too little out of Google and the sitemap. */
+  indexable?: boolean;
   /** What a visitor should know about recordings we took down. */
   samples_note?: string;
   commercial_use?: "permissive" | "conditional" | "noncommercial" | "unreviewed" | "unresolved";

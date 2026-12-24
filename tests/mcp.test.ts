@@ -26,7 +26,7 @@ test("CPU only never returns a GPU model or an unknown one", () => {
 });
 test("an unknown language and an impossible mix say so", () => {
   assert.equal(findModels({ language: "Klingon" }, link).ok, false);
-  assert.equal(findModels({ language: "th", runs_on_cpu: true, max_vram_gb: 0, voice_cloning: true }, link).data.matches, 0);
+  assert.equal(findModels({ language: "luo", runs_on_cpu: true }, link).data.matches, 0);
 });
 test("another language never leads to the English-only studio", () => {
   const german = findModels({ language: "de" }, link);

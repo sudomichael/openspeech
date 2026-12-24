@@ -12,8 +12,8 @@ import GENERATION_MODELS from "@/data/hosted-models.json";
 import HostedCta from "@/components/HostedCta";
 import TrackedLink from "@/components/TrackedLink";
 import { ArrowRight, GithubIcon } from "@/components/Icons";
-import { getModel, getDefaultVoice, hasSamples, models, scripts } from "@/lib/data";
-import { CLOUD_URL, languageNames } from "@/lib/site";
+import { getModel, getDefaultVoice, hasSamples, isIndexable, models, scripts } from "@/lib/data";
+import { CLOUD_URL, languageName, languageNames } from "@/lib/site";
 import type { Model, ScriptId, Voice } from "@/lib/types";
 import { paidWork } from "@/lib/paid-work";
 import { recordingNote } from "@/lib/recording-notes";
@@ -31,8 +31,8 @@ export async function generateMetadata({
   const model = getModel(id);
   if (!model) return {};
   const sampleCount = model.voices.filter((v) => v.samples.neutral).length;
-  const title = `${model.name} — voice samples, specs & how to run it`;
-  const description = `${model.tagline}. ${
+  const title = sampleCount > 0 ? `${model.name} — voice samples, specs & how to run it` : `${model.name}: install, license and languages`;
+  const description = !sampleCount ? `${model.tagline}. ${paidWork(model).label}. How to install ${model.name}, what computer it needs and which languages it speaks, checked ${model.checked_on}.` : `${model.tagline}. ${
     sampleCount > 0
       ? `Listen to ${model.name} voice samples, `
       : `${model.name} specs, `
@@ -42,6 +42,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    ...(isIndexable(model) ? {} : { robots: { index: false, follow: true } }),
     alternates: { canonical: `/models/${model.id}` },
     openGraph: { title, description, url: `/models/${model.id}` },
     twitter: { card: "summary_large_image", title, description },
@@ -53,7 +54,7 @@ function buildFaq(model: Model) {
     {
       q: `Do I need a GPU to run ${model.name}?`,
       a:
-        model.vram_gb === 0
+        model.hardware_notes && model.fact_sources?.hardware ? model.hardware_notes : model.vram_gb === 0
           ? `${model.name} supports CPU inference. Speed depends on your processor, runtime, and text.`
           : model.vram_gb === null ? "We have not verified a hardware requirement for this release. Follow the official setup instructions."
           : `The directory lists roughly ${model.vram_gb} GB of VRAM as a historical estimate. Check the model documentation for your checkpoint and runtime.`,
@@ -62,7 +63,7 @@ function buildFaq(model: Model) {
       q: `Can ${model.name} clone voices?`,
       a: model.voice_cloning
         ? `Yes — ${model.name} supports voice cloning from reference audio.`
-        : `No — ${model.name} uses preset voices. Browse the voice-cloning category for models that clone from reference audio.`,
+        : `No. ${model.name} uses ready voices. Browse the voice-cloning category for models that clone from reference audio.`,
     },
     {
       q: `What license is ${model.name} released under?`,
@@ -74,7 +75,7 @@ function buildFaq(model: Model) {
     },
     {
       q: `Is there a hosted ${model.name} API?`,
-      a: GENERATION_MODELS.some(m => m.id === model.id) ? `Yes. OpenSpeech Cloud offers ${model.name} in its paid English preset-voice studio and API, using prepaid credits. See the Cloud documentation for current availability.` : `OpenSpeech Cloud is accepting production-access interest for ${model.name}, but this model is not currently hosted in Cloud. Use the official repository for current deployment options.`,
+      a: GENERATION_MODELS.some(m => m.id === model.id) ? `Yes. OpenSpeech Cloud offers ${model.name} in its paid English preset-voice studio and API, using prepaid credits. See the Cloud documentation for current availability.` : `${model.name} is not hosted on OpenSpeech. Run it yourself with the official setup, or look for a hosted offer on the publisher’s page.`,
     },
   ];
 }
@@ -184,7 +185,7 @@ export default async function ModelPage({
               </div>
               <div className="flex items-center gap-4">
                 <ShareButton url={modelPath} />
-                <EmbedButton modelId={model.id} />
+                {model.voices.length > 0 && <EmbedButton modelId={model.id} />}
               </div>
             </div>
             <div className="flex flex-wrap items-baseline gap-4 mb-4">
@@ -209,8 +210,8 @@ export default async function ModelPage({
           <section className="mb-10 grid gap-5 md:grid-cols-2 rounded-xl border border-border bg-surface p-5">
             <div>
               <h2 className="text-lg font-semibold mb-3">Hear {model.name}</h2>
-              {hasSamples(model) ? <div className="flex flex-wrap gap-2">{scriptIds.map((sid) => <SamplePlayer key={sid} src={defaultVoice.samples[sid]} label={scripts[sid].label} />)}</div> : <p className="text-sm text-fg-muted">Standardized samples are pending for this release. See the official sources below for the author’s demo.</p>}
-              <p className="text-xs text-fg-muted mt-3">{model.sample_version ?? `${model.name} · ${defaultVoice.name}`} · Same three scripts across the directory. {model.samples_note}</p>
+              {defaultVoice && hasSamples(model) ? <div className="flex flex-wrap gap-2">{scriptIds.map((sid) => <SamplePlayer key={sid} src={defaultVoice?.samples[sid] ?? null} label={scripts[sid].label} />)}</div> : <p className="text-sm text-fg-muted">We have not recorded this model yet. The publisher’s page may have examples.</p>}
+              {defaultVoice && <p className="text-xs text-fg-muted mt-3">{model.sample_version ?? `${model.name} · ${defaultVoice.name}`} · Same three scripts across the directory. {model.samples_note}</p>}
               <div className="flex flex-wrap gap-4 mt-4 text-sm">
                 {model.id === "kokoro-82m" && <Link href="/voices/kokoro" className="text-highlight underline">Hear all 8 voices with matching studio presets</Link>}
                 <a href="#install" className="text-highlight underline">Run it yourself</a>
@@ -224,7 +225,7 @@ export default async function ModelPage({
               {model.license_review && <p className="text-xs text-fg-muted">Code: {model.license_review.code}. Weights: {model.license_review.weights}. License sources checked {model.license_review.checked_at}. {model.license_review.sources.map((url, i) => <a key={url} href={url} className="underline mr-2">Source {i + 1}</a>)}</p>}
               <p><strong>Before you choose: </strong>{model.limitations ?? "Compare the samples with your own use case. Check the linked documentation for code, weight, and voice license terms."}</p>
               {model.hardware_notes && <p className="text-fg-muted">{model.hardware_notes}</p>}
-              <p className="text-xs text-fg-muted">{model.reviewed_at ? `Details reviewed ${model.reviewed_at}` : "Details awaiting a fresh review"}. Hardware figures are estimates unless a benchmark is linked.</p>
+              <p className="text-xs text-fg-muted">Checked on {model.checked_on} against the publisher’s pages. {model.fact_sources?.hardware ? "Hardware needs are the publisher’s own figures." : "Hardware figures are estimates unless a benchmark is linked."}</p>
             </div>
           </section>
           <div className="mb-10"><CompareWith current={model} similar={similar} /></div>
@@ -322,21 +323,16 @@ export default async function ModelPage({
                     ))}
                   </div>
                 </>
-              ) : (
-                <div className="border border-border bg-surface rounded-xl p-6 mb-12">
-                  <h2 className="text-xl font-semibold tracking-tight mb-3">
-                    No samples yet
-                  </h2>
-                  <p className="text-sm text-fg-muted leading-relaxed mb-5">
-                    Every model in this directory is read against the same
-                    three scripts so voices can be compared honestly. {model.name} has no recordings here yet.
-                  </p>
-                  <TrackedLink href={`${CLOUD_URL}/help`} event="suggest_edit" model={model.id} className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
-                    Tell us about a recording →
-                  </TrackedLink>
-                </div>
-              )}
+              ) : null}
 
+              {model.versions && <div className="mb-12">
+                <h2 className="text-xl font-semibold tracking-tight mb-4">Versions</h2>
+                <ul className="divide-y divide-border border-y border-border">{model.versions.map((version) => <li key={version.hf_url} className="py-3 text-sm">
+                  <a href={version.hf_url} className="font-medium underline">{version.name}</a>
+                  <p className="mt-1 text-fg-muted">{[version.params, version.languages && `${version.languages} ${version.languages === 1 ? "language" : "languages"}`, version.license].filter(Boolean).join(" · ")}</p>
+                  {version.note && <p className="mt-1 text-fg-muted">{version.note}</p>}
+                </li>)}</ul>
+              </div>}
               {/* Install */}
               <h2 id="install" className="text-xl font-semibold tracking-tight mb-4 scroll-mt-24">Run {model.name}</h2>
               <InstallSnippet code={model.install} model={model.id} />
@@ -363,15 +359,15 @@ export default async function ModelPage({
             {/* Sidebar */}
             <aside className="lg:sticky lg:top-20 self-start space-y-6">
               <div className="bg-surface border border-border rounded-xl p-5 space-y-4">
+                {model.publisher && <Spec label="Publisher" value={model.publisher} />}
+                {model.release_date && <Spec label="Released" value={model.release_date} />}
                 <Spec label="Parameters" value={model.params} mono />
+                {model.download_bytes && <Spec label="Download" value={model.download_bytes < 1e9 ? `${Math.round(model.download_bytes / 1e6)} MB` : `${(model.download_bytes / 1e9).toFixed(1)} GB`} />}
                 <Spec
                   label="VRAM"
-                  value={model.vram_gb === 0 ? "CPU supported" : model.vram_gb === null ? "Not verified" : `~${model.vram_gb} GB (estimate)`}
+                  value={model.vram_gb === 0 ? "CPU supported" : model.vram_gb === null ? (model.fact_sources?.hardware ? "Not stated" : "Not verified") : `~${model.vram_gb} GB (${model.fact_sources?.hardware ? "publisher" : "estimate"})`}
                 />
-                <Spec
-                  label="Realtime"
-                  value={model.realtime_factor === null ? "Not benchmarked here" : `${model.realtime_factor}× (historical estimate)`}
-                />
+                {model.realtime_factor !== null && <Spec label="Realtime" value={`${model.realtime_factor}× (historical estimate)`} />}
                 <Spec
                   label="Voice cloning"
                   value={model.voice_cloning ? "Yes" : "No"}
@@ -385,9 +381,9 @@ export default async function ModelPage({
                     {model.languages.map((l) => (
                       <span
                         key={l}
-                        className="text-[11px] bg-surface-2 border border-border rounded px-1.5 py-0.5 font-mono uppercase"
+                        className="text-[11px] bg-surface-2 border border-border rounded px-1.5 py-0.5"
                       >
-                        {l}
+                        {languageName(l)}
                       </span>
                     ))}
                   </div>

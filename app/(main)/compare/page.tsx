@@ -55,7 +55,7 @@ export default async function ComparePage({
 
           {usingDefault && (
             <p className="text-sm text-fg-muted mb-6">
-              Showing our top three picks — check the box on any directory
+              Showing three models to begin with. Check the box on any directory
               card to build your own. See the{" "}
               <Link href="/directory" className="text-accent underline hover:no-underline">
                 directory

@@ -1,5 +1,6 @@
 "use client";
 
+import { languageName } from "@/lib/site";
 import { useState } from "react";
 import type { Model } from "@/lib/types";
 import { paidWorkLabels } from "@/lib/paid-work";
@@ -27,7 +28,7 @@ export default function Filters({ state, setState, models }: Props) {
   const [expanded, setExpanded] = useState(false);
   const licenses = Array.from(new Set(models.map((m) => m.license))).sort();
   const categories = Array.from(new Set(models.map((m) => m.category))).sort();
-  const languages = Array.from(new Set(models.flatMap((m) => m.languages))).sort();
+  const languages = Array.from(new Set(models.flatMap((m) => m.languages))).sort((a, b) => languageName(a).localeCompare(languageName(b)));
 
   const update = <K extends keyof FilterState>(key: K, value: FilterState[K]) => {
     setState({ ...state, [key]: value });
@@ -51,7 +52,7 @@ export default function Filters({ state, setState, models }: Props) {
             className={selectCls}
           >
             <option value="name">Name</option>
-            <option value="newest">Recently added</option>
+            <option value="newest">Newest</option>
             <option value="params">Size (small → large)</option>
             <option value="speed">Speed (fastest first)</option>
           </select>
@@ -111,7 +112,7 @@ export default function Filters({ state, setState, models }: Props) {
             <option value="">Any</option>
             {languages.map((l) => (
               <option key={l} value={l}>
-                {l}
+                {languageName(l)}
               </option>
             ))}
           </select>

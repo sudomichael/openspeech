@@ -10,7 +10,7 @@ test("every model has a plain paid-work answer with a reason and a publisher sou
   for (const model of models) {
     const { label, reason, source } = paidWork(model);
     assert.match(label, /^(Free to use in paid work(, with credit)?|Check first|Not for paid work)$/, model.id);
-    assert.match(source, /^https:\/\/(huggingface\.co|github\.com)\/./, model.id);
+    assert.match(source, /^https:\/\/(huggingface\.co|github\.com|www\.nvidia\.com)\/./, model.id);
     assert(reason.length < 110, model.id);
     assert.equal(label.startsWith("Free"), commercialStatus(model) === "permissive", model.id);
     // "Read the license" alone tells nobody why: every other answer carries its own reason.

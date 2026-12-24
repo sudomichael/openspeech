@@ -2,7 +2,7 @@
 
 **Hear open text-to-speech models read the same script, and see which ones you may use in paid work.**
 
-50 open models in one directory: recordings (29 models so far), the hardware they need, how to install them, and a license check of the code and the voice weights, done separately.
+70 open models in one directory: recordings (29 models so far), the hardware they need, how to install them, and a license check of the code and the voice weights, done separately.
 
 [openspeech.dev](https://www.openspeech.dev) · [Compare voices](https://www.openspeech.dev/compare) · [Ask from your AI assistant](#ask-from-your-ai-assistant) · [Suggest a model](#suggest-a-model)
 
@@ -12,12 +12,12 @@
 
 ## Which voices may I use in paid work?
 
-Many "open" speech models have open code but voice weights that forbid commercial use. We read both licenses for all 50 models (last check: 20 September 2026) and link the source of every answer in [`data/models.json`](data/models.json).
+Many "open" speech models have open code but voice weights that forbid commercial use. We read both licenses for all 70 models (last check: 24 December 2026) and link the source of every answer in [`data/models.json`](data/models.json).
 
-30 models have licenses that allow it:
+41 models have licenses that allow it:
 
 <details open>
-<summary><strong>The 30 models</strong></summary>
+<summary><strong>The 41 models</strong></summary>
 
 | Model | License | Languages | Voice cloning | Runs on |
 |---|---|---:|---|---|
@@ -51,11 +51,22 @@ Many "open" speech models have open code but voice weights that forbid commercia
 | [Dia2 2B](https://www.openspeech.dev/models/dia2-2b) | Apache-2.0 | 1 | yes | see page |
 | [AuK](https://www.openspeech.dev/models/auk) | MIT | 2 | yes | see page |
 | [AuK-Flash](https://www.openspeech.dev/models/auk-flash) | MIT | 2 | yes | see page |
+| [ZONOS3](https://www.openspeech.dev/models/zonos3) | Apache-2.0 | 43 | yes | CPU |
+| [VieNeu-TTS v3 Turbo](https://www.openspeech.dev/models/vieneu-tts-v3) | Apache-2.0 | 2 | yes | CPU |
+| [Phonon](https://www.openspeech.dev/models/phonon) | Apache-2.0 | 1 | no | CPU |
+| [Caramel-2](https://www.openspeech.dev/models/caramel-2) | Apache-2.0 | 1 | no | see page |
+| [Maya 2 Native](https://www.openspeech.dev/models/maya2-native) | Apache-2.0 | 12 | yes | 9.2 GB GPU |
+| [Ming 3.0 TTS](https://www.openspeech.dev/models/ming-3-tts) | MIT | 7 | yes | see page |
+| [Audio8 Realistic Air](https://www.openspeech.dev/models/audio8-realistic-air) | Apache-2.0 | 23 | yes | see page |
+| [Libra TTS](https://www.openspeech.dev/models/libra-tts) | Apache-2.0 | 16 | no | CPU |
+| [LuxTTS](https://www.openspeech.dev/models/luxtts) | Apache-2.0 | 1 | yes | CPU |
+| [EMA Lightning](https://www.openspeech.dev/models/ema-lightning) | Apache-2.0 | 1 | no | CPU |
+| [tiny-voca](https://www.openspeech.dev/models/tiny-voca) | Apache-2.0 | 1 | no | CPU |
 
 </details>
 
-- **With conditions (11):** Kyutai TTS (some of its voices are noncommercial), Piper, IndexTTS 2, VibeVoice, Orpheus TTS, StyleTTS 2, Higgs Audio v2, Sesame CSM-1B, NeuTTS Air, Muyan-TTS, TADA 3B Multilingual
-- **Not for commercial use without a separate license (8):** XTTS v2, Fish Speech 1.5, F5-TTS, Spark-TTS, Voxtral TTS, Llasa, Fish Audio S2 Pro, OmniVoice
+- **With conditions (19):** Piper, IndexTTS 2, VibeVoice, Orpheus TTS, StyleTTS 2, Higgs Audio v2, Sesame CSM-1B, NeuTTS Air, Kyutai TTS (some of its voices are noncommercial), Muyan-TTS, TADA 3B Multilingual, Fish Audio Drama 3, Kitten TTS 2, Supertonic 3, Higgs TTS 3, IndexTTS 2.5, VibeVoice Realtime, Magpie TTS Multilingual, sanoTTS
+- **Not for commercial use without a separate license (9):** XTTS v2, Fish Speech 1.5, F5-TTS, Spark-TTS, Voxtral TTS, Llasa, Fish Audio S2 Pro, OmniVoice, Breeze TTS 2
 - **Unclear (1):** Step-Audio-EditX
 
 This is our reading, not legal advice. Licenses change: check the linked source before you ship. Copy a real person's voice only with their permission.
@@ -105,7 +116,7 @@ Built with Next.js, Tailwind CSS and plain JSON files.
 - add it yourself: one entry in `data/models.json` and three recordings. [CONTRIBUTING.md](CONTRIBUTING.md) shows how.
 - Heard a broken recording or found a wrong license? [Tell us](https://app.openspeech.dev/help).
 
-29 of the 50 models have recordings so far. The other 21 are the most useful place to help.
+29 of the 70 models have recordings so far. The other 41 are the most useful place to help.
 
 ## No server, no setup
 

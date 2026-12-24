@@ -27,6 +27,16 @@ const DETAILS: Record<string, Partial<PaidWork>> = {
   "styletts2": { reason: "You must say the speech is synthetic, or have the speaker's permission.", source: "https://github.com/yl4579/StyleTTS2/blob/main/README.md" },
   "higgs-audio-v2": { reason: "The Boson license sets conditions, and more than 100,000 users a year need a separate license.", source: hf("bosonai/higgs-tts-2-3b-base/blob/main/LICENSE") },
   "neutts-air": { reason: "The Air weights are Apache-2.0, but the current code has its own license.", source: "https://github.com/neuphonic/neutts/blob/main/README.md" },
+  "drama-3": { reason: "Free under USD 500,000 yearly revenue, with credit. A hosted service needs its own license.", source: "https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE" },
+  "kitten-tts-2": { reason: "Large model: register, free up to USD 1 million a year. Mini, Nano and Pico: Apache-2.0.", source: "https://huggingface.co/KittenML/kitten-tts-2/blob/main/LICENSE.md" },
+  "supertonic-3": { reason: "Paid use is allowed, but you must say a machine made the speech and respect a list of bans.", source: "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE" },
+  "higgs-tts-3": { reason: "Creators may sell their own videos and podcasts, with credit. Other paid use needs a license.", source: "https://huggingface.co/bosonai/higgs-tts-3-4b/blob/main/LICENSE" },
+  "indextts-2-5": { reason: "The Bilibili license sets conditions, and very large companies need a separate license.", source: "https://huggingface.co/IndexTeam/IndexTTS-2.5/blob/main/LICENSE" },
+  "vibevoice-realtime": { reason: "The license is MIT, but Microsoft says the model is for research.", source: "https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B" },
+  "breeze-tts-2": { reason: "The model and the speech you make with it are for noncommercial use only.", source: "https://huggingface.co/BreezeBlue/Breeze-TTS-2" },
+  "magpie-tts": { reason: "NVIDIA's own license allows paid use if you keep its notice and its safety limits.", source: "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/" },
+  "sanotts": { reason: "GPL-3.0 sets terms when you pass it on, and the publisher asks businesses to get in touch.", source: "https://huggingface.co/ampixa/sanoTTS" },
+  "maya2-native": { label: CREDIT, reason: "Apache-2.0. The included Mimi codec is CC-BY-4.0, so name Kyutai." },
   "step-audio-editx": { reason: "The code is Apache-2.0, but we found no license for the model weights." },
 };
 

@@ -28,7 +28,7 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     id: "fastest",
-    label: "Best for real-time",
+    label: "Real-time",
     description: "Stream tokens fast enough for voice agents.",
     filter: (models) =>
       [...models]
@@ -38,14 +38,14 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     id: "cpu",
-    label: "Best for CPU",
+    label: "Runs without a GPU",
     description: "No GPU? No problem. These run on a laptop.",
     filter: (models) =>
       models.filter((m) => m.vram_gb === 0 && sampled(m)).slice(0, 8),
   },
   {
     id: "multilingual",
-    label: "Best for multilingual",
+    label: "Many languages",
     description: "Five or more languages in one model.",
     filter: (models) =>
       [...models]
@@ -55,7 +55,7 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     id: "tiny",
-    label: "Best for edge deployment",
+    label: "Very small",
     description: "Under 200M parameters — embed anywhere.",
     filter: (models) =>
       [...models]
@@ -65,7 +65,7 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     id: "expressive",
-    label: "Best for emotion + flavor",
+    label: "Emotion and dialogue",
     description: "Long-form, dialogue, and expressive models.",
     filter: (models) =>
       models

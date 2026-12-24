@@ -10,7 +10,7 @@ import { useCompare } from "./CompareProvider";
 
 function parseParams(s: string): number {
   const m = s.match(/([\d.]+)\s*([MBK]?)/i);
-  if (!m) return 0;
+  if (!m) return Infinity;
   const n = parseFloat(m[1]);
   const mult = m[2].toUpperCase() === "B" ? 1e9 : m[2].toUpperCase() === "K" ? 1e3 : 1e6;
   return n * mult;
@@ -51,8 +51,8 @@ export default function ModelGrid({ models }: { models: Model[] }) {
         if (aHas !== bHas) return aHas ? -1 : 1;
         return a.name.localeCompare(b.name);
       }
-      if (state.sort === "newest") return (b.added_at ?? "").localeCompare(a.added_at ?? "") || a.name.localeCompare(b.name);
-      if (state.sort === "params") return parseParams(a.params) - parseParams(b.params);
+      if (state.sort === "newest") return (b.release_date ?? "").localeCompare(a.release_date ?? "") || a.name.localeCompare(b.name);
+      if (state.sort === "params") return (parseParams(a.params) - parseParams(b.params) || 0);
       if (state.sort === "speed") return (a.realtime_factor ?? Infinity) - (b.realtime_factor ?? Infinity);
       return 0;
     });

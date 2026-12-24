@@ -65,7 +65,7 @@ export default function ModelCard({
         </button>
       )}
 
-      {model.added_at && <p className="px-5 pt-3 text-[11px] text-highlight">Added {model.added_at} · {hasSamples(model) ? "Listen below" : "Samples pending"}</p>}
+      {model.release_date && <p className="px-5 pt-3 text-[11px] text-highlight">Released {model.release_date}</p>}
       {/* Hero: audio is the product */}
       <div className="bg-surface-2/60 px-5 pt-5 pb-4 border-b border-border">
         <div className={`flex items-center justify-between gap-2 mb-1.5 ${selectable ? "pr-9" : ""}`}>
@@ -92,21 +92,21 @@ export default function ModelCard({
               ))}
             </select>
           ) : (
-            <span className="text-[11px] text-fg-subtle">{voice.name}</span>
+            <span className="text-[11px] text-fg-subtle">{voice?.name ?? model.publisher}</span>
           )}
         </div>
         <p className="mb-1 text-[12px]"><a href={paid.source} title={paid.reason} className="font-medium underline decoration-border underline-offset-2 hover:decoration-fg">{paid.label}</a></p>
         <p className="text-[12px] text-fg-muted leading-snug line-clamp-1 mb-3">
           {model.tagline}
         </p>
-        {hasSamples(model) ? (
+        {voice && hasSamples(model) ? (
           <div className="flex flex-wrap gap-1.5">
             <SamplePlayer src={voice.samples.neutral} label="Neutral" />
             <SamplePlayer src={voice.samples.emotional} label="Emotional" />
             <SamplePlayer src={voice.samples.numbers} label="Numbers" />
           </div>
         ) : (
-          <p className="text-fg-subtle text-xs">No samples yet</p>
+          <p className="text-fg-subtle text-xs">We have no recording yet</p>
         )}
       </div>
 

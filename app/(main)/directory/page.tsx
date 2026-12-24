@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ModelGrid from "@/components/ModelGrid";
-import { models } from "@/lib/data";
+import { listCheckedOn, models } from "@/lib/data";
 
 export const metadata = {
   alternates: { canonical: "/directory" },
@@ -23,7 +23,7 @@ export default function DirectoryPage() {
             Browse {models.length} models. Filter by license, VRAM, language, capability. Tap the
             checkbox on any card to add it to the comparison bar.
           </p>
-          <p className="text-sm text-fg-muted mb-6">All {models.length} entries have a source-based license review. Some restrict commercial use or have unresolved weight terms. Each model page separates code, weights and additional conditions.</p>
+          <p className="text-sm text-fg-muted mb-6">We checked all {models.length} models against their publishers’ pages on {listCheckedOn}. Some restrict commercial use or have unresolved weight terms. Each model page separates code, weights and additional conditions.</p>
           <ModelGrid models={models} />
         </div>
       </main>

@@ -28,11 +28,10 @@ export default function CompareLeaders({ models }: Props) {
             Side-by-side
           </div>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-2">
-            Hear the leaders back-to-back
+            Hear three models back-to-back
           </h2>
           <p className="text-fg-muted leading-relaxed max-w-xl">
-            Same three scripts, three top models, one screen. The fastest way
-            to decide what you actually want.
+            Same three scripts, three models, one screen.
           </p>
           <div className="flex flex-wrap gap-2 mt-4">
             {models.map((m) => (

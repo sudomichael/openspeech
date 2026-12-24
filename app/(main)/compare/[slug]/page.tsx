@@ -56,7 +56,7 @@ export default async function Page({
     },
     {
       label: "This recording",
-      values: models.map((m) => m.sample_version ?? getDefaultVoice(m).name),
+      values: models.map((m) => m.sample_version ?? getDefaultVoice(m)!.name),
     },
   ];
   return (
@@ -118,8 +118,8 @@ export default async function Page({
               items={models.map((m) => ({
                 id: m.id,
                 name: m.name,
-                voice: getDefaultVoice(m).name,
-                src: getDefaultVoice(m).samples[sid],
+                voice: getDefaultVoice(m)!.name,
+                src: getDefaultVoice(m)!.samples[sid],
               }))}
             />
           </section>

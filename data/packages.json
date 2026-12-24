@@ -59,7 +59,7 @@
    "organization": null
   },
   "kittenml": {
-   "named_by": "https://github.com/KittenML/KittenTTS",
+   "named_by": "https://huggingface.co/KittenML/kitten-tts-2",
    "owners": [
     "stellonlabs"
    ],
@@ -146,6 +146,107 @@
     "rogerwyf"
    ],
    "organization": "vllm"
+  },
+  "supertonic": {
+   "named_by": "https://huggingface.co/Supertone/supertonic-3",
+   "owners": [
+    "ato_sup"
+   ],
+   "organization": "Supertone"
+  },
+  "ptts": {
+   "named_by": "https://huggingface.co/gradium/phonon-31m-en",
+   "owners": [
+    "laurent.m"
+   ],
+   "organization": null
+  },
+  "vieneu": {
+   "named_by": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+   "owners": [
+    "pnnbao"
+   ],
+   "organization": null
+  },
+  "ema-lightning": {
+   "named_by": "https://huggingface.co/canberkkkkkk/ema-lightning",
+   "owners": [
+    "canberk7"
+   ],
+   "organization": null
+  },
+  "sanotts": {
+   "named_by": "https://huggingface.co/ampixa/sanoTTS",
+   "owners": [
+    "voidash"
+   ],
+   "organization": null
+  },
+  "zyphra-textnorm": {
+   "named_by": "https://huggingface.co/Zyphra/ZONOS3-Mini",
+   "owners": [
+    "Ryu1845"
+   ],
+   "organization": null
+  },
+  "kaldialign": {
+   "named_by": "https://huggingface.co/nvidia/magpie_tts_multilingual_357m",
+   "owners": [
+    "pzelasko"
+   ],
+   "organization": null
+  },
+  "torch": {
+   "named_by": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
+   "owners": [
+    "atalman",
+    "malfet",
+    "seemethere",
+    "soumith"
+   ],
+   "organization": "meta-platforms"
+  },
+  "torchaudio": {
+   "named_by": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
+   "owners": [
+    "atalman",
+    "cpuhrsch",
+    "ezyang",
+    "malfet",
+    "seemethere",
+    "soumith"
+   ],
+   "organization": null
+  },
+  "transformers": {
+   "named_by": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
+   "owners": [
+    "ArthurZucker",
+    "Cyril123456789",
+    "Thomwolf",
+    "lysandre",
+    "vasqu",
+    "xcid"
+   ],
+   "organization": null
+  },
+  "safetensors": {
+   "named_by": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
+   "owners": [
+    "McPotato",
+    "danieldk"
+   ],
+   "organization": null
+  },
+  "uv": {
+   "named_by": "https://huggingface.co/IndexTeam/IndexTTS-2.5",
+   "owners": [
+    "astral-bot",
+    "crmarsh",
+    "sarasklenka",
+    "zanie"
+   ],
+   "organization": null
   }
  }
 }
