@@ -1,0 +1,24 @@
+{
+ "about": "Every package name we tell people to install, with the official page that names it. A name that is not here fails the tests: someone else may own it.",
+ "packages": {
+  "kokoro": "https://github.com/hexgrad/kokoro",
+  "soundfile": "https://github.com/bastibe/python-soundfile",
+  "chatterbox-tts": "https://github.com/resemble-ai/chatterbox",
+  "TTS": "https://github.com/coqui-ai/TTS",
+  "piper-tts": "https://github.com/OHF-Voice/piper1-gpl",
+  "f5-tts": "https://github.com/SWivid/F5-TTS",
+  "qwen-tts": "https://github.com/QwenLM/Qwen3-TTS",
+  "orpheus-speech": "https://github.com/canopyai/Orpheus-TTS",
+  "kittenml": "https://github.com/KittenML/KittenTTS",
+  "whisperspeech": "https://github.com/WhisperSpeech/WhisperSpeech",
+  "moshi": "https://github.com/kyutai-labs/delayed-streams-modeling",
+  "pocket-tts": "https://github.com/kyutai-labs/pocket-tts",
+  "omnivoice": "https://github.com/k2-fsa/OmniVoice",
+  "hume-tada": "https://github.com/HumeAI/tada",
+  "voxcpm": "https://github.com/OpenBMB/VoxCPM",
+  "soprano-tts": "https://github.com/ekwek1/soprano",
+  "huggingface_hub": "https://github.com/huggingface/huggingface_hub",
+  "vllm": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603",
+  "vllm-omni": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603"
+ }
+}

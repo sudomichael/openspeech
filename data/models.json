@@ -346,7 +346,7 @@
     "voice_cloning": true,
     "streaming": true,
     "realtime_factor": 0.14,
-    "install": "pip install fish-speech",
+    "install": "git clone https://github.com/fishaudio/fish-speech.git\ncd fish-speech\n# Then follow https://speech.fish.audio/install/",
     "category": "flagship",
     "voices": [
       {
@@ -706,7 +706,7 @@
     "voice_cloning": false,
     "streaming": true,
     "realtime_factor": 0.1,
-    "install": "pip install parler-tts",
+    "install": "pip install git+https://github.com/huggingface/parler-tts.git",
     "category": "controllable",
     "voices": [
       {
@@ -811,7 +811,7 @@
     "voice_cloning": true,
     "streaming": true,
     "realtime_factor": 0.4,
-    "install": "pip install nari-tts",
+    "install": "pip install git+https://github.com/nari-labs/dia.git",
     "category": "dialogue",
     "voices": [
       {
@@ -894,7 +894,7 @@
     "voice_cloning": true,
     "streaming": true,
     "realtime_factor": 0.15,
-    "install": "pip install cosyvoice",
+    "install": "git clone --recursive https://github.com/FunAudioLLM/CosyVoice.git\ncd CosyVoice\n# Then follow the official installation and model-download guide.",
     "category": "realtime",
     "voices": [
       {
@@ -957,7 +957,7 @@
     "voice_cloning": true,
     "streaming": true,
     "realtime_factor": 0.2,
-    "install": "pip install indextts",
+    "install": "git clone https://github.com/index-tts/index-tts.git\ncd index-tts\nuv sync --all-extras",
     "category": "expressive",
     "voices": [
       {
@@ -1034,7 +1034,7 @@
     "voice_cloning": true,
     "streaming": true,
     "realtime_factor": 0.3,
-    "install": "pip install vibevoice",
+    "install": "# Microsoft removed the code of this model from its repository on 2025-09-05. The weights are still online:\npip install -U huggingface_hub\nhf download microsoft/VibeVoice-1.5B",
     "category": "long-form",
     "voices": [
       {
@@ -1079,7 +1079,8 @@
         "label": "License review source",
         "url": "https://huggingface.co/microsoft/VibeVoice-1.5B"
       }
-    ]
+    ],
+    "limitations": "Microsoft removed the code that runs this model from its repository, so there is no official way to run it today. VibeVoice-Realtime-0.5B still has official code."
   },
   {
     "id": "qwen3-tts",
@@ -1104,7 +1105,7 @@
     "voice_cloning": true,
     "streaming": true,
     "realtime_factor": 0.1,
-    "install": "pip install qwen3-tts",
+    "install": "pip install -U qwen-tts",
     "category": "flagship",
     "voices": [
       {
@@ -1124,6 +1125,10 @@
     "reviewed_at": "2026-09-14",
     "sources": [
       {
+        "label": "Official model card",
+        "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+      },
+      {
         "label": "Official documentation",
         "url": "https://github.com/QwenLM/Qwen3-TTS"
       }
@@ -1141,7 +1146,10 @@
         "https://github.com/QwenLM/Qwen3-TTS",
         "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
       ]
-    }
+    },
+    "hf_url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "quickstart": "import soundfile as sf\nimport torch\nfrom qwen_tts import Qwen3TTSModel\n\nmodel = Qwen3TTSModel.from_pretrained(\"Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice\", device_map=\"cuda:0\", dtype=torch.bfloat16)\nwavs, rate = model.generate_custom_voice(text=\"Hello from OpenSpeech.\", language=\"English\", speaker=\"Ryan\")\nsf.write(\"output.wav\", wavs[0], rate)",
+    "release_date": "2026-01-22"
   },
   {
     "id": "orpheus-tts",
@@ -1269,7 +1277,7 @@
     "voice_cloning": false,
     "streaming": true,
     "realtime_factor": 0.02,
-    "install": "pip install kittentts",
+    "install": "pip install kittenml",
     "category": "lightweight",
     "voices": [
       {
@@ -1314,7 +1322,8 @@
         "label": "License review source",
         "url": "https://huggingface.co/KittenML/kitten-tts-nano-0.1"
       }
-    ]
+    ],
+    "quickstart": null
   },
   {
     "id": "openvoice-v2",
@@ -1335,7 +1344,7 @@
     "voice_cloning": true,
     "streaming": false,
     "realtime_factor": 0.2,
-    "install": "pip install openvoice",
+    "install": "git clone https://github.com/myshell-ai/OpenVoice.git\ncd OpenVoice\npip install -e .",
     "category": "voice-cloning",
     "voices": [
       {
@@ -1396,7 +1405,7 @@
     "voice_cloning": true,
     "streaming": false,
     "realtime_factor": 0.1,
-    "install": "pip install styletts2",
+    "install": "git clone https://github.com/yl4579/StyleTTS2.git\ncd StyleTTS2\npip install -r requirements.txt",
     "category": "expressive",
     "voices": [
       {
@@ -1462,7 +1471,7 @@
     "voice_cloning": false,
     "streaming": true,
     "realtime_factor": 0.05,
-    "install": "pip install melotts",
+    "install": "git clone https://github.com/myshell-ai/MeloTTS.git\ncd MeloTTS\npip install -e .\npython -m unidic download",
     "category": "lightweight",
     "voices": [
       {
@@ -1524,7 +1533,7 @@
     "voice_cloning": true,
     "streaming": true,
     "realtime_factor": 0.18,
-    "install": "pip install spark-tts",
+    "install": "git clone https://github.com/SparkAudio/Spark-TTS.git\ncd Spark-TTS\npip install -r requirements.txt",
     "category": "voice-cloning",
     "voices": [
       {
@@ -1586,7 +1595,7 @@
     "voice_cloning": true,
     "streaming": true,
     "realtime_factor": 0.15,
-    "install": "pip install megatts3",
+    "install": "git clone https://github.com/bytedance/MegaTTS3.git\ncd MegaTTS3\n# Then follow the official README.",
     "category": "expressive",
     "voices": [
       {
@@ -1637,7 +1646,7 @@
     "id": "whisperspeech",
     "name": "WhisperSpeech",
     "tagline": "Whisper, but inverted — TTS by 'unwrapping' OpenAI's ASR",
-    "repo_url": "https://github.com/collabora/WhisperSpeech",
+    "repo_url": "https://github.com/WhisperSpeech/WhisperSpeech",
     "license": "MIT",
     "params": "300M",
     "vram_gb": 6,
@@ -1665,7 +1674,7 @@
     ],
     "default_voice": "default",
     "about": "WhisperSpeech, from Collabora, flips OpenAI's Whisper architecture around to generate speech instead of transcribing it. It's trained entirely on properly licensed open data — a deliberately transparent, commercially safe stack — with voice cloning from reference audio.",
-    "hf_url": "https://huggingface.co/collabora/whisperspeech",
+    "hf_url": "https://huggingface.co/WhisperSpeech/WhisperSpeech",
     "commercial_use": "permissive",
     "license_review": {
       "checked_at": "2026-09-20",
@@ -1675,7 +1684,7 @@
       "sources": [
         "https://github.com/WhisperSpeech/WhisperSpeech/blob/main/LICENSE",
         "https://github.com/WhisperSpeech/WhisperSpeech/blob/main/README.md",
-        "https://huggingface.co/collabora/whisperspeech"
+        "https://huggingface.co/WhisperSpeech/WhisperSpeech"
       ],
       "checkpoint": "collabora/whisperspeech",
       "weight_revision": "0f05dcab0838f1afc061063d432c2664901a5eef"
@@ -1691,7 +1700,7 @@
       },
       {
         "label": "License review source",
-        "url": "https://huggingface.co/collabora/whisperspeech"
+        "url": "https://huggingface.co/WhisperSpeech/WhisperSpeech"
       }
     ]
   },
@@ -1716,7 +1725,7 @@
     "voice_cloning": true,
     "streaming": true,
     "realtime_factor": 0.2,
-    "install": "pip install higgs-audio",
+    "install": "git clone https://github.com/boson-ai/higgs-audio.git\ncd higgs-audio\n# Then follow README_V2.md.",
     "category": "flagship",
     "voices": [
       {
@@ -2340,7 +2349,7 @@
     "voice_cloning": true,
     "streaming": true,
     "realtime_factor": 0.05,
-    "install": "pip install mistral-inference",
+    "install": "uv pip install -U vllm\nuv pip install -U vllm-omni\n# Then follow the official model card.",
     "category": "flagship",
     "default_voice": "reference",
     "voices": [
