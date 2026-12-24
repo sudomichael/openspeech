@@ -25,6 +25,12 @@ export type Model = {
   publisher?: string;
   /** The day we last compared this entry with the publisher's own pages. */
   checked_on: string;
+  /** Set at run time: the publisher's terms changed after we read them, or the page is gone. */
+  terms_changed?: boolean;
+  /** Our own trial of the install command and the first example. No entry means nobody here ran it. */
+  /** Why we have not run it, in the reader's words; missing = no reason given. */
+  not_run_reason?: string;
+  ran_by_us?: { on: string; machine: string; minutes_to_first_sound: number; version?: string; note?: string };
   versions?: ModelVersion[];
   download_bytes?: number;
   /** The page each fact was read on. */

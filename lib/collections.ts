@@ -21,7 +21,7 @@ const sampled = (m: Model) =>
 export const COLLECTIONS: Collection[] = [
   {
     id: "cloning",
-    label: "Best for voice cloning",
+    label: "Voice cloning",
     description: "Clone a voice from a short reference clip.",
     filter: (models) =>
       models.filter((m) => m.voice_cloning && sampled(m)).slice(0, 8),

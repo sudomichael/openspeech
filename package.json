@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "check:catalog": "node scripts/check-catalog.mjs",
-    "catalog:watch": "node scripts/catalog-watch.mjs",
+    "catalog:check": "node scripts/catalog/run.mjs",
     "test": "node --import tsx --test tests/*.test.ts",
     "test:browser": "playwright test"
   },

@@ -21,7 +21,7 @@
     "voice_cloning": false,
     "streaming": true,
     "realtime_factor": null,
-    "install": "pip install kokoro",
+    "install": "pip install kokoro soundfile \"torch<2.16\"",
     "category": "lightweight",
     "voices": [
       {
@@ -138,7 +138,7 @@
         "url": "https://replicate.com/jaaari/kokoro-82m"
       }
     ],
-    "quickstart": "# Install system dependency espeak-ng if required by your OS.\n# pip install kokoro soundfile\nfrom kokoro import KPipeline\nimport soundfile as sf\npipeline = KPipeline(lang_code=\"a\")\nfor i, (_, _, audio) in enumerate(pipeline(\"Hello from OpenSpeech.\", voice=\"af_bella\")):\n    sf.write(f\"speech-{i}.wav\", audio, 24000)",
+    "quickstart": "# Install system dependency espeak-ng if required by your OS.\nfrom kokoro import KPipeline\nimport soundfile as sf\npipeline = KPipeline(lang_code=\"a\")\nfor i, (_, _, audio) in enumerate(pipeline(\"Hello from OpenSpeech.\", voice=\"af_bella\")):\n    sf.write(f\"speech-{i}.wav\", audio, 24000)",
     "commercial_use": "permissive",
     "license_review": {
       "checked_at": "2026-09-20",
@@ -151,7 +151,14 @@
       ]
     },
     "publisher": "hexgrad",
-    "checked_on": "2026-12-24"
+    "checked_on": "2026-12-24",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 3,
+      "version": "Kokoro 0.9.4",
+      "note": "Python 3.12. The plain install stopped with an error on PyTorch 2.16, so the command below asks for an older PyTorch."
+    }
   },
   {
     "id": "chatterbox",
@@ -232,7 +239,9 @@
       "weight_revision": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18"
     },
     "publisher": "Resemble AI",
-    "checked_on": "2026-12-24"
+    "checked_on": "2026-12-24",
+    "quickstart": "import torchaudio as ta\nfrom chatterbox.tts import ChatterboxTTS\n\nmodel = ChatterboxTTS.from_pretrained(device=\"cuda\")  # or \"cpu\" / \"mps\"\nwav = model.generate(\"Hello from OpenSpeech.\")\nta.save(\"output.wav\", wav, model.sr)",
+    "not_run_reason": "Its download, about 3.2 GB, was too large for our first round of trials."
   },
   {
     "id": "xtts-v2",
@@ -329,7 +338,8 @@
       "weight_revision": "6c2b0d75eae4b7047358e3b6bd9325f857d43f77"
     },
     "publisher": "Coqui",
-    "checked_on": "2026-12-24"
+    "checked_on": "2026-12-24",
+    "not_run_reason": "Its package first asks you to accept Coqui’s license."
   },
   {
     "id": "fish-speech",
@@ -505,7 +515,14 @@
       "weight_revision": "c10ece1aade47bb51c153c893d14e5bf8e5b7117"
     },
     "publisher": "Rhasspy",
-    "checked_on": "2026-12-24"
+    "checked_on": "2026-12-24",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 1,
+      "version": "Piper 1.9.2",
+      "note": "Python 3.12."
+    }
   },
   {
     "id": "bark",
@@ -705,7 +722,15 @@
       }
     ],
     "publisher": "SWivid",
-    "checked_on": "2026-12-24"
+    "checked_on": "2026-12-24",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 8,
+      "version": "F5-TTS 1.2.1",
+      "note": "Python 3.11. Most of that time was the download."
+    },
+    "quickstart": "# Speaks your text with the reference voice that comes with the package.\nf5-tts_infer-cli --gen_text \"Hello from OpenSpeech.\"\n\n# With your own reference recording (use only a voice you have permission to use):\nf5-tts_infer-cli --model F5TTS_v1_Base --ref_audio \"reference.wav\" --ref_text \"What the recording says.\" --gen_text \"Hello from OpenSpeech.\""
   },
   {
     "id": "parler-tts",
@@ -892,7 +917,8 @@
       }
     ],
     "publisher": "Nari Labs",
-    "checked_on": "2026-12-24"
+    "checked_on": "2026-12-24",
+    "not_run_reason": "The publisher has tested it on graphics cards only."
   },
   {
     "id": "cosyvoice2",
@@ -1177,11 +1203,18 @@
       ]
     },
     "hf_url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
-    "quickstart": "import soundfile as sf\nimport torch\nfrom qwen_tts import Qwen3TTSModel\n\nmodel = Qwen3TTSModel.from_pretrained(\"Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice\", device_map=\"cuda:0\", dtype=torch.bfloat16)\nwavs, rate = model.generate_custom_voice(text=\"Hello from OpenSpeech.\", language=\"English\", speaker=\"Ryan\")\nsf.write(\"output.wav\", wavs[0], rate)",
+    "quickstart": "import soundfile as sf\nimport torch\nfrom qwen_tts import Qwen3TTSModel\n\n# Without a graphics card, as we ran it. With an NVIDIA card use device_map=\"cuda:0\" and\n# dtype=torch.bfloat16; the larger model is Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice.\nmodel = Qwen3TTSModel.from_pretrained(\"Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice\", device_map=\"cpu\", dtype=torch.float32)\nwavs, rate = model.generate_custom_voice(text=\"Hello from OpenSpeech.\", language=\"English\", speaker=\"Ryan\")\nsf.write(\"output.wav\", wavs[0], rate)",
     "release_date": "2026-01-22",
     "install_note": "From May 31 to December 24, 2026 this page named the package qwen3-tts. It is not from the Qwen team, and we have not checked what it does. If you installed it, remove it: pip uninstall qwen3-tts",
     "publisher": "Qwen",
-    "checked_on": "2026-12-24"
+    "checked_on": "2026-12-24",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 9,
+      "version": "the 0.6B CustomVoice version with qwen-tts 0.1.1",
+      "note": "Python 3.12, on the processor instead of a graphics card. Most of that time was the download. Some shared packages were already on the Mac. We did not run the 1.7B version."
+    }
   },
   {
     "id": "orpheus-tts",
@@ -1295,7 +1328,9 @@
       "weight_revision": "4206a56e5a68cf6cf96900a8a78acd3370c02eb6"
     },
     "publisher": "Canopy Labs",
-    "checked_on": "2026-12-24"
+    "checked_on": "2026-12-24",
+    "quickstart": "# This way is made for a graphics card. For a way without one see the publisher's no_gpu page.\n# The weights ask you to sign in at Hugging Face and share your contact details.\nimport wave\nfrom orpheus_tts import OrpheusModel\n\nmodel = OrpheusModel(model_name=\"canopylabs/orpheus-tts-0.1-finetune-prod\", max_model_len=2048)\nwith wave.open(\"output.wav\", \"wb\") as wf:\n    wf.setnchannels(1)\n    wf.setsampwidth(2)\n    wf.setframerate(24000)\n    for chunk in model.generate_speech(prompt=\"Hello from OpenSpeech.\", voice=\"tara\"):\n        wf.writeframes(chunk)",
+    "not_run_reason": "Its setup is made for a graphics card, and the weights need a Hugging Face account."
   },
   {
     "id": "kittentts",
@@ -1357,7 +1392,7 @@
         "url": "https://huggingface.co/KittenML/kitten-tts-nano-0.1"
       }
     ],
-    "quickstart": null,
+    "quickstart": "from kittenml import KittenTTS\nimport soundfile as sf\n\n# The publisher's current example uses the newer Mini 0.8 files.\nmodel = KittenTTS(\"KittenML/kitten-tts-mini-0.8\")\naudio = model.generate(\"Hello from OpenSpeech.\", voice=\"Jasper\")\nsf.write(\"output.wav\", audio, 24000)",
     "install_note": "From May 31 to December 24, 2026 this page named the package kittentts. It is not from KittenML, and we have not checked what it does. If you installed it, remove it: pip uninstall kittentts",
     "publisher": "KittenML",
     "checked_on": "2026-12-24",
@@ -4114,7 +4149,7 @@
     "best_for": "Many ready voices on an ordinary computer. Take Mini if you need the freer license.",
     "limitations": "The step that reads numbers and dates only knows English. For other languages, switch it off with normalize=False.",
     "hardware_notes": "Runs on an ordinary processor. The publisher’s fastest route without a GPU is its own kitten-tts-2-cpp program. Mini needs no PyTorch and is 83 MB, or 48 MB in its smallest form.",
-    "quickstart": "from kittenml import KittenTTS\nimport soundfile as sf\n\nm = KittenTTS(\"KittenML/kitten-tts-2\")\naudio = m.generate(\"Hello from Kitten TTS 2.\", voice=\"WeatherPresenterCheerful\")\nsf.write(\"output.wav\", audio, m.sample_rate)",
+    "quickstart": "from kittenml import KittenTTS\nimport soundfile as sf\n\n# The small version, which we ran. For the larger one use \"KittenML/kitten-tts-2\".\nm = KittenTTS(\"KittenML/kitten-tts-2-mini\")\naudio = m.generate(\"Hello from Kitten TTS 2.\", voice=\"Eleanor\")\nsf.write(\"output.wav\", audio, m.sample_rate)",
     "download_bytes": 993000000,
     "versions": [
       {
@@ -4165,6 +4200,13 @@
         "https://huggingface.co/KittenML/kitten-tts-2",
         "https://github.com/KittenML/KittenTTS"
       ]
+    },
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 2,
+      "version": "the Mini version with kittenml 0.9.9",
+      "note": "Python 3.12. Some shared packages were already on the Mac. We did not run the larger version."
     }
   },
   {

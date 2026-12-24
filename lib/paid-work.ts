@@ -44,12 +44,14 @@ export const paidWorkLabels = { permissive: "Free to use in paid work", conditio
 export type PaidWorkGroup = keyof typeof paidWorkLabels;
 
 export function paidWorkGroup(model: Model): PaidWorkGroup {
+  if (model.terms_changed) return "conditional";
   const status = commercialStatus(model);
   return status === "permissive" || status === "noncommercial" ? status : "conditional";
 }
 
 /** The plain answer to "may I use this in paid work?", with the page that says so. */
 export function paidWork(model: Model): PaidWork {
+  if (model.terms_changed) return { label: paidWorkLabels.conditional, reason: "The publisher's page changed after we read its terms. We are reading it again.", source: model.hf_url ?? model.repo_url };
   const group = paidWorkGroup(model), sources = model.license_review?.sources ?? [];
   return {
     label: paidWorkLabels[group],

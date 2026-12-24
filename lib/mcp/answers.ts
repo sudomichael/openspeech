@@ -1,5 +1,5 @@
 import manifest from "@/data/hosted-manifest.json";
-import { models, getDefaultVoice, hasSamples } from "@/lib/data";
+import { models, getDefaultVoice, hasSamples, ranByUs } from "@/lib/data";
 import { comparisonFor } from "@/lib/comparisons";
 import { RECOMMENDED_IDS } from "@/lib/recommendations";
 import { CLOUD_URL, SITE_URL, languageNames } from "@/lib/site";
@@ -71,6 +71,7 @@ export function findModel(name: string): Model | undefined {
 }
 
 const licenseLine = (m: Model) => {
+  if (m.terms_changed) return `${m.license}: check first. The publisher's page changed after we read its terms (seen ${m.checked_on})`;
   const verdict = {
     permissive: "commercial use allowed by the license",
     conditional: "commercial use only under conditions",
@@ -78,8 +79,7 @@ const licenseLine = (m: Model) => {
     unreviewed: "commercial use not reviewed",
     unresolved: "commercial use unclear",
   }[m.commercial_use ?? "unreviewed"];
-  const checked = m.license_review?.checked_at;
-  return `${m.license}: ${verdict}${checked ? ` (checked ${checked})` : ""}`;
+  return `${m.license}: ${verdict} (checked ${m.checked_on})`;
 };
 const hardwareLine = (m: Model) =>
   m.vram_gb === 0
@@ -94,7 +94,7 @@ function facts(m: Model, link: Link) {
     name: m.name,
     summary: m.tagline,
     license: licenseLine(m),
-    commercial_use: m.commercial_use ?? "unreviewed",
+    commercial_use: m.terms_changed ? "conditional" : m.commercial_use ?? "unreviewed",
     hardware: hardwareLine(m),
     voice_cloning: m.voice_cloning,
     streaming: m.streaming,
@@ -253,6 +253,7 @@ export function modelDetails(name: string, link: Link): Answer {
       m.limitations ? `Limits: ${m.limitations}` : "",
       newer ? `Newer version in the directory: ${newer.name}.` : "",
       `Install: ${m.install}`,
+      ranByUs(m),
       m.install_note ? `Correction: ${m.install_note}` : "",
       m.quickstart ? `Example:\n${m.quickstart}` : "",
       `Code: ${m.repo_url}`,

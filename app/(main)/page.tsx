@@ -6,6 +6,7 @@ import ModelHero, { type HeroModel } from "@/components/ModelHero";
 import TrackedLink from "@/components/TrackedLink";
 import spokenLines from "@/data/spoken-line.json";
 import type { SpokenTake } from "@/lib/spoken-line";
+import { refreshModels } from "@/lib/catalog-state";
 import { CLOUD_URL } from "@/lib/site";
 import RecommendationCard from "@/components/RecommendationCard";
 import CompareLeaders from "@/components/CompareLeaders";
@@ -16,7 +17,10 @@ import { COLLECTIONS } from "@/lib/collections";
 import { getRecommendations } from "@/lib/recommendations";
 import { ArrowRight, SparkIcon } from "@/components/Icons";
 
-export default function Home() {
+export const revalidate = 3600;
+
+export default async function Home() {
+  await refreshModels();
   const recs = getRecommendations();
   const takes = spokenLines as unknown as Record<string, SpokenTake>;
   const heroModels: HeroModel[] = [...recs, ...models.filter((m) => !recs.includes(m))].flatMap((m) => {
@@ -75,7 +79,7 @@ export default function Home() {
 
         <section className="mx-auto max-w-7xl px-6 mb-14">
           <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5"><h2 className="text-2xl font-semibold">Newest models</h2><Link href="/new-models" className="text-sm text-highlight underline">See all by date →</Link></div>
-          <p className="text-sm text-fg-muted mb-5">Newest first, by release date. We checked all {models.length} models against their publishers’ pages on {listCheckedOn}.</p>
+          <p className="text-sm text-fg-muted mb-5">Newest first, by release date. We checked all {models.length} models against their publishers’ pages on {listCheckedOn()}.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">{newestModels.slice(0, 6).map((model) => <ModelCard key={model.id} model={model} />)}</div>
         </section>
         <section className="border-y border-border bg-surface-2/40">
@@ -133,7 +137,7 @@ export default function Home() {
                   Want the full directory?
                 </h2>
                 <p className="text-fg-muted leading-relaxed max-w-xl">
-                  {`All ${models.length} models with full filters and sort. Checked against the publishers’ pages on ${listCheckedOn}.`}
+                  {`All ${models.length} models with full filters and sort. Checked against the publishers’ pages on ${listCheckedOn()}.`}
                 </p>
               </div>
               <div className="flex flex-col items-start md:items-end gap-2 flex-shrink-0">

@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ModelGrid from "@/components/ModelGrid";
+import { refreshModels } from "@/lib/catalog-state";
 import { listCheckedOn, models } from "@/lib/data";
 
 export const metadata = {
@@ -10,7 +11,10 @@ export const metadata = {
     "Open speech models in OpenSpeech. Filter by license, VRAM, language, and capability.",
 };
 
-export default function DirectoryPage() {
+export const revalidate = 3600;
+
+export default async function DirectoryPage() {
+  await refreshModels();
   return (
     <>
       <Navbar />
@@ -23,7 +27,7 @@ export default function DirectoryPage() {
             Browse {models.length} models. Filter by license, VRAM, language, capability. Tap the
             checkbox on any card to add it to the comparison bar.
           </p>
-          <p className="text-sm text-fg-muted mb-6">We checked all {models.length} models against their publishers’ pages on {listCheckedOn}. Some restrict commercial use or have unresolved weight terms. Each model page separates code, weights and additional conditions.</p>
+          <p className="text-sm text-fg-muted mb-6">We checked all {models.length} models against their publishers’ pages on {listCheckedOn()}. Some restrict commercial use or have unresolved weight terms. Each model page separates code, weights and additional conditions.</p>
           <ModelGrid models={models} />
         </div>
       </main>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { refreshModels } from "@/lib/catalog-state";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -12,11 +13,13 @@ import GENERATION_MODELS from "@/data/hosted-models.json";
 import HostedCta from "@/components/HostedCta";
 import TrackedLink from "@/components/TrackedLink";
 import { ArrowRight, GithubIcon } from "@/components/Icons";
-import { getModel, getDefaultVoice, hasSamples, isIndexable, models, scripts } from "@/lib/data";
+import { getModel, getDefaultVoice, hasSamples, isIndexable, models, ranByUs, scripts } from "@/lib/data";
 import { CLOUD_URL, languageName, languageNames } from "@/lib/site";
 import type { Model, ScriptId, Voice } from "@/lib/types";
 import { paidWork } from "@/lib/paid-work";
 import { recordingNote } from "@/lib/recording-notes";
+
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return models.map((m) => ({ id: m.id }));
@@ -28,6 +31,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
+  await refreshModels();
   const model = getModel(id);
   if (!model) return {};
   const sampleCount = model.voices.filter((v) => v.samples.neutral).length;
@@ -116,6 +120,7 @@ export default async function ModelPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  await refreshModels();
   const model = getModel(id);
   if (!model) notFound();
 
@@ -219,7 +224,7 @@ export default async function ModelPage({
               </div>
             </div>
             <div className="text-sm space-y-3">
-              <p><strong>Best for: </strong>{model.best_for ?? model.editorial?.good_for ?? model.tagline}</p>
+              <p><strong>Made for: </strong>{model.best_for ?? model.editorial?.good_for ?? model.tagline}</p>
               <p><strong>{paid.label}. </strong>{paid.reason} <a href={paid.source} className="underline">Read it at the source</a></p>
               <p className="text-fg-muted">{model.license_review?.notes ?? "Code, weights and reference voices need a fresh license review before commercial deployment."}</p>
               {model.license_review && <p className="text-xs text-fg-muted">Code: {model.license_review.code}. Weights: {model.license_review.weights}. License sources checked {model.license_review.checked_at}. {model.license_review.sources.map((url, i) => <a key={url} href={url} className="underline mr-2">Source {i + 1}</a>)}</p>}
@@ -335,9 +340,10 @@ export default async function ModelPage({
               </div>}
               {/* Install */}
               <h2 id="install" className="text-xl font-semibold tracking-tight mb-4 scroll-mt-24">Run {model.name}</h2>
+              <p className={`mb-4 max-w-3xl text-sm leading-relaxed ${model.ran_by_us ? "font-medium" : "text-fg-muted"}`}>{ranByUs(model)}</p>
               <InstallSnippet code={model.install} model={model.id} />
               {model.install_note && <p role="note" className="mb-6 max-w-3xl border-l-4 border-highlight pl-4 text-sm leading-relaxed"><strong>Correction.</strong> {model.install_note}</p>}
-              {model.quickstart && <><h3 className="text-base font-semibold mb-3">First audio example</h3><p className="text-sm text-fg-muted mb-3">Based on the author’s API. Install the documented dependencies and choose a compatible Python environment first.</p><InstallSnippet code={model.quickstart} model={model.id} /></>}
+              {model.quickstart && <><h3 className="text-base font-semibold mb-3">First audio example</h3><p className="text-sm text-fg-muted mb-3">Based on the publisher’s own example. Run the install command above first.</p><InstallSnippet code={model.quickstart} model={model.id} /></>}
               <div className="mb-10 text-sm"><h3 className="font-semibold mb-2">Sources &amp; setup details</h3><ul className="space-y-2">{(model.sources ?? [{ label: "Official repository", url: model.repo_url }]).map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="text-highlight underline">{source.label} ↗</a></li>)}</ul></div>
 
               {/* FAQ */}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { refreshModels } from "@/lib/catalog-state";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -9,6 +10,8 @@ import { comparisons } from "@/lib/comparisons";
 import { getModel, getDefaultVoice, scripts } from "@/lib/data";
 import { paidWork } from "@/lib/paid-work";
 import { languageNames } from "@/lib/site";
+export const revalidate = 3600;
+
 export function generateStaticParams() {
   return comparisons.map((c) => ({ slug: c.slug }));
 }
@@ -37,6 +40,7 @@ export default async function Page({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  await refreshModels();
   const c = comparisons.find((c) => c.slug === slug);
   if (!c) notFound();
   const models = c.ids.map((id) => getModel(id)!);

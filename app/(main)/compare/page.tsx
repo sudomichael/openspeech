@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { refreshModels } from "@/lib/catalog-state";
 import { comparisons } from "@/lib/comparisons";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -17,6 +18,7 @@ export default async function ComparePage({
   searchParams: Promise<{ ids?: string }>;
 }) {
   const { ids } = await searchParams;
+  await refreshModels();
   const idList = Array.from(new Set((ids ?? "").split(",").filter(Boolean))).slice(0, 5);
   const picked = idList
     .map((id) => models.find((m) => m.id === id))

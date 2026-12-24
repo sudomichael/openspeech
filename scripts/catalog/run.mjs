@@ -2,7 +2,9 @@
  * The daily model check. Reads public pages only and needs no key for them.
  *   node scripts/catalog/run.mjs              compares and prints; changes nothing
  *   node scripts/catalog/run.mjs --baseline   writes data/catalog-terms.json: the terms as they stand now. Only after a person read them.
+ *   node scripts/catalog/run.mjs --local      takes the list from data/ here instead of the live site (before a release)
  *   node scripts/catalog/run.mjs --store      also hands the result to the site (KV_REST_API_URL, KV_REST_API_TOKEN)
+ * The list itself comes from https://www.openspeech.dev/catalog.json at run time: the job image holds only scripts/catalog.
  * CATALOG_DIGEST_WEBHOOK_URL gets at most one message a day.
  */
 import { readFile, writeFile } from "node:fs/promises";
@@ -31,8 +33,14 @@ async function redis(...cmd) {
 }
 async function lines(items, n, run) { const q = [...items]; await Promise.all(Array.from({ length: n }, async () => { while (q.length) await run(q.shift()); })); }
 
-const repoOf = (url) => url.replace("https://huggingface.co/", "").replace(/\/$/, "");
-const listed = await data("models.json"), terms = await data("catalog-terms.json", "{}"), skipped = await data("catalog-skipped.json", "{}");
+const repoOf = (url) => url.replace("https://huggingface.co/", "").replace(/\/$/, ""), LOCAL = has("--local") || has("--baseline");
+async function lists() {
+  if (!LOCAL) return await get(process.env.CATALOG_LIST_URL ?? "https://www.openspeech.dev/catalog.json", "json");
+  return { models: (await data("models.json")).map((m) => ({ ...m, versions: (m.versions ?? []).map((v) => v.hf_url) })), packages: (await data("packages.json")).packages, terms: await data("catalog-terms.json", "{}"), skipped: await data("catalog-skipped.json", "{}") };
+}
+const list = await lists();
+if (!list?.models?.length || !list.terms || !list.packages) { console.error("The list could not be read. Nothing was written."); process.exit(1); }
+const { models: listed, packages, terms, skipped } = list;
 const before = (has("--store") && JSON.parse(await redis("GET", KEY) ?? "null")) || { waiting: {} };
 
 // 1. The pages we list: are they still there, and do they still say what we read?
@@ -58,7 +66,7 @@ for (const [sort, max] of [["createdAt", 30], ["likes", 1], ["downloads", 1], ["
   try { for (let i = 0; url && i < max; i++) { const p = await get(url, "full"); for (const m of p.json) pages.set(m.id, m); if (sort === "createdAt" && p.json.at(-1)?.createdAt < since) break; url = p.next; } }
   catch (e) { failures.push(e.message); }
 }
-const known = listed.flatMap((m) => [m.hf_url, ...(m.versions ?? []).map((v) => v.hf_url)]).filter(Boolean).map(repoOf), ours = new Set(known.map((id) => id.toLowerCase())), families = new Set(known.map(familyOf));
+const known = listed.flatMap((m) => [m.hf_url, ...(m.versions ?? [])]).filter(Boolean).map(repoOf), ours = new Set(known.map((id) => id.toLowerCase())), families = new Set(known.map(familyOf));
 const speechIds = new Set([...pages.keys()].map((id) => id.toLowerCase())), publishers = new Set(known.map((id) => id.split("/")[0].toLowerCase()));
 const found = new Map();
 for (const m of [...pages.values()].sort((a, b) => b.likes - a.likes)) {
@@ -72,13 +80,13 @@ const name = (id) => listed.find((m) => m.id === id).name, items = [
   ...[...found.values()].map((m) => ({ key: `new:${m.id}`, kind: m.createdAt > since ? "new" : "older", text: `${m.id} (${m.likes} likes)`, url: `https://huggingface.co/${m.id}`, published_on: m.createdAt.slice(0, 10), facts: facts(m, "") })),
   ...Object.entries(states).filter(([, s]) => s === "changed").map(([id]) => ({ key: `terms:${id}:${prints[id]}`, kind: "terms", text: name(id) })),
   ...Object.entries(states).filter(([, s]) => s === "gone").map(([id]) => ({ key: `gone:${id}`, kind: "gone", text: name(id) })),
-  ...(await checkPackages(get, failures)).map((text) => ({ key: `package:${text}`, kind: "package", text })),
+  ...(await checkPackages(packages, get, failures)).map((text) => ({ key: `package:${text}`, kind: "package", text })),
 ];
 const reached = Object.values(states).filter((s) => s !== "unknown").length;
 // A bad day on the network must not replace a good list or claim a check that did not happen.
 if (reached < listed.length * 0.8 || pages.size < 1000) { console.error(JSON.stringify({ stopped: "too few pages could be read", reached, looked_at: pages.size, failures: failures.slice(0, 8) })); process.exit(1); }
 const now = waiting(items, before.waiting, today), text = digest(now, before.waiting, today);
-const models = Object.fromEntries(Object.entries(states).map(([id, state]) => [id, { state, checked_on: state === "unknown" ? before.models?.[id]?.checked_on ?? null : today }]));
+const models = Object.fromEntries(Object.entries(states).map(([id, state]) => [id, state === "unknown" ? before.models?.[id] ?? { print: null, checked_on: null } : { print: prints[id] ?? null, checked_on: today, ...(state === "gone" ? { gone: true } : {}) }]));
 if (has("--store")) await redis("SET", KEY, JSON.stringify({ checked_at: new Date().toISOString(), models, waiting: now }));
 if (has("--store") && text && process.env.CATALOG_DIGEST_WEBHOOK_URL) await fetch(process.env.CATALOG_DIGEST_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) }).catch((e) => failures.push(`digest: ${e.message}`));
 console.log(JSON.stringify({ listed: listed.length, reached, changed: Object.values(states).filter((s) => s === "changed").length, looked_at: pages.size, new: found.size, waiting: items.length, failures }));

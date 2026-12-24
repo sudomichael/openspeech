@@ -1,5 +1,6 @@
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
+import { refreshModels } from "@/lib/catalog-state";
 import { models } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 import { compareModels, findModels, linker, modelDetails, type Answer, type Link } from "./answers";
@@ -92,6 +93,7 @@ export async function handleMcp(request: Request): Promise<Response> {
     return problem(429, -32000, "Too many requests. Wait a minute and try again.", { "Retry-After": "60" });
 
   if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) return problem(413, -32600, "Request too large.");
+  await refreshModels();
   const raw = await request.text();
   if (Buffer.byteLength(raw) > MAX_BODY) return problem(413, -32600, "Request too large.");
   let rpc: Rpc = {};

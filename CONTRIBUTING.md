@@ -130,6 +130,8 @@ PRs missing any of the above will be asked for more info before review.
 
 ## Keeping the catalog current
 
-Run `npm run catalog:watch` to create a primary-source discovery report. The weekly workflow opens a review PR every Monday. Follow `docs/catalog-review.md`, verify exact checkpoints and code/weight licenses, then add `added_at`, `reviewed_at`, `sources`, `best_for`, and `limitations`. Use null for unverified VRAM or speed. A new version gets a new ID; never reuse an older version’s audio. Add a `newer_model_id` link to its predecessor where appropriate.
+A daily check compares every listed page with the terms we read, looks for new models, and checks who owns the packages we name. Run it yourself with `npm run catalog:check` (add `-- --local` to use your own copy of the list). It only reports; a person reads each license.
 
-Run `npm run check:catalog`, `npm test`, `npm run lint`, and `npm run build` before publishing. New models can be listed with samples marked pending until standardized recordings are available.
+One page per model family: sizes and languages go in `versions`. Add `publisher`, `checked_on` (the day you compared the entry with the publisher's pages), `release_date`, `sources`, `best_for`, `limitations` and `hardware_notes`. Use null for hardware numbers the publisher does not state. Only name an install package that the publisher's own page names, and add it to `data/packages.json`. `ran_by_us` is only for a trial somebody really made. A new major version gets a new ID; never reuse an older version's audio. Link its predecessor with `newer_model_id`.
+
+Run `npm run check:catalog`, `npm test`, `npm run lint`, and `npm run build` before publishing. A model without recordings has `"voices": []` and `"default_voice": ""`.

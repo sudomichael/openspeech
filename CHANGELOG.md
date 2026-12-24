@@ -5,6 +5,11 @@
 - **Twenty new model families:** Fish Audio Drama 3, ZONOS3, Kitten TTS 2, Supertonic 3, Higgs TTS 3, IndexTTS 2.5, VibeVoice Realtime, VieNeu-TTS v3 Turbo, Breeze TTS 2, Phonon, Caramel-2, Maya 2 Native, Ming 3.0 TTS, Magpie TTS Multilingual, Audio8 Realistic Air, Libra TTS, sanoTTS, LuxTTS, EMA Lightning, tiny-voca.
 - Every entry now has `checked_on`, the day we last compared it with the publisher's pages, and `publisher`. New entries also name the page each fact was read on.
 - `scripts/catalog/run.mjs` compares the listed licenses with the ones we read, looks for new models, and checks that the install packages still have the same owners.
+- **Models we ran ourselves:** Piper, Kokoro, Kitten TTS 2 Mini, F5-TTS and Qwen3-TTS 0.6B, each from its install command to the first sound on a Mac. The result is in `ran_by_us`. The other models say "Not run by us".
+- Kokoro's plain install fails with PyTorch 2.16. Our command now asks for an older PyTorch.
+- New first examples for Chatterbox, F5-TTS, KittenTTS and Orpheus.
+- `/catalog.json` serves the list. The old weekly GitHub job and its files are gone; the daily check replaces them.
+- `server.json` describes our MCP server for the official registry.
 - **Corrected install commands.** Until today some commands named packages that are not from the publisher of the model. If you installed one of these from our page, remove it with `pip uninstall <name>`. We have not checked what they do.
 
   | Model | Package we named, from May 31 to December 24, 2026 | Correct source |

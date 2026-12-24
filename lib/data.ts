@@ -17,7 +17,7 @@ export function getDefaultVoice(model: Model): Voice | undefined {
 }
 
 /** The whole list was checked on this day or later. */
-export const listCheckedOn = models.reduce((oldest, m) => (m.checked_on < oldest ? m.checked_on : oldest), models[0].checked_on);
+export const listCheckedOn = () => models.reduce((oldest, m) => (m.checked_on < oldest ? m.checked_on : oldest), models[0].checked_on);
 
 export const isIndexable = (m: Model) => m.indexable !== false;
 
@@ -26,4 +26,13 @@ export const newestModels = [...models].filter((m) => m.release_date).sort((a, b
 
 export function hasSamples(m: Model): boolean {
   return m.voices.some((v) => v.samples.neutral);
+}
+
+const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+/** Whether we tried the install command and the first example ourselves, in one plain line. */
+export function ranByUs(m: Model): string {
+  const r = m.ran_by_us;
+  if (!r) return m.not_run_reason ? `Not run by us. ${m.not_run_reason}` : "Not run by us.";
+  const minutes = r.minutes_to_first_sound;
+  return `We ran ${r.version ?? "this"} on ${longDate(r.on)}, ${r.machine}. First sound after about ${minutes === 1 ? "1 minute" : `${minutes} minutes`}, install and downloads included.${r.note ? ` ${r.note}` : ""}`;
 }
