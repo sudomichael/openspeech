@@ -247,6 +247,122 @@
     "zanie"
    ],
    "organization": null
+  },
+  "chotu-tts": {
+   "named_by": "https://huggingface.co/KingNish/Chotu-TTS-v0.3",
+   "owners": [
+    "KingNish"
+   ],
+   "organization": null
+  },
+  "voxtream": {
+   "named_by": "https://huggingface.co/herimor/voxtream3",
+   "owners": [
+    "herimor"
+   ],
+   "organization": null
+  },
+  "antalia-mini": {
+   "named_by": "https://huggingface.co/cloud0day3/antalia-mini",
+   "owners": [
+    "sezginsaygili"
+   ],
+   "organization": null
+  },
+  "pokka-tts": {
+   "named_by": "https://huggingface.co/bgub/pokka",
+   "owners": [
+    "nebrelbug"
+   ],
+   "organization": null
+  },
+  "wilga": {
+   "named_by": "https://huggingface.co/lion-ai/wilga",
+   "owners": [
+    "TheLion.AI"
+   ],
+   "organization": null
+  },
+  "numpy": {
+   "named_by": "https://huggingface.co/LoyalAI/Underdog-Woof",
+   "owners": [
+    "charlesr.harris",
+    "mattip",
+    "rgommers"
+   ],
+   "organization": "numpy"
+  },
+  "onnxruntime": {
+   "named_by": "https://huggingface.co/oddadmix/tiny-voca-arabic-v2.1",
+   "owners": [
+    "microsoft"
+   ],
+   "organization": null
+  },
+  "tqdm": {
+   "named_by": "https://huggingface.co/oddadmix/tiny-voca-arabic-v2.1",
+   "owners": [
+    "casper.dcl",
+    "tqdm"
+   ],
+   "organization": null
+  },
+  "huggingface-hub": {
+   "named_by": "https://huggingface.co/owensong/Inflect-Mini-v3",
+   "owners": [
+    "Wauplin",
+    "celinah",
+    "chaumond",
+    "lysandre",
+    "xcid"
+   ],
+   "organization": null
+  },
+  "sentencepiece": {
+   "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
+   "owners": [
+    "taku910"
+   ],
+   "organization": null
+  },
+  "misaki": {
+   "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
+   "owners": [
+    "hexgrad"
+   ],
+   "organization": null
+  },
+  "espeakng-loader": {
+   "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
+   "owners": [
+    "thewh1teagle"
+   ],
+   "organization": null
+  },
+  "phonemizer-fork": {
+   "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
+   "owners": [
+    "thewh1teagle"
+   ],
+   "organization": null
+  },
+  "spacy": {
+   "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
+   "owners": [
+    "explosion",
+    "honnibal",
+    "inesmontani"
+   ],
+   "organization": null
+  },
+  "num2words": {
+   "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
+   "owners": [
+    "erozqba",
+    "mrodriguezg",
+    "sfl"
+   ],
+   "organization": null
   }
  }
 }

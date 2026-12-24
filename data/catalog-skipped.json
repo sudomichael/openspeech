@@ -1,1 +1,10 @@
-{}
+{
+ "neuphonic/neutts-mini-1": "2026-12-24: the page can only be read with an account, so we could not read its terms.",
+ "mehdi-hf/cilla-lite": "2026-12-24: the page can only be read with an account.",
+ "mehdi-hf/persian-g2p-0.6b": "2026-12-24: turns text into sounds, makes no speech.",
+ "mehdi-hf/cilla-mini": "2026-12-24: the page can only be read with an account.",
+ "OpenFormosa/BlueMagpie-TTS-v2": "2026-12-24: the page can only be read with an account.",
+ "Andreevai/f5-tts-russian-emotional": "2026-12-24: labelled MIT, but built on F5-TTS, whose published weights are noncommercial. Unclear.",
+ "SupraLabs/SupraTTS-0.1-Beta": "2026-12-24: a beta with one voice trained on LJSpeech, no simple way to run it.",
+ "AuroraAI-Research/AuroraTTS-100K": "2026-12-24: a research experiment on size; the license of some files is open, says the author."
+}
