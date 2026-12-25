@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import OwnLine from "@/components/OwnLine";
 import SamplePlayer from "@/components/SamplePlayer";
 import TrackedLink from "@/components/TrackedLink";
 import samples from "@/data/kokoro-samples.json";
@@ -17,9 +18,10 @@ export default function KokoroVoices() {
   return <><Navbar /><main className="flex-1 w-full"><div className="mx-auto max-w-7xl px-6 py-12">
     <Link href="/models/kokoro-82m" className="text-sm text-fg-muted underline">Kokoro model, setup and specifications</Link>
     <h1 className="mt-5 text-4xl sm:text-5xl font-semibold tracking-tight">Find your Kokoro voice</h1>
-    <p className="mt-5 max-w-3xl text-lg leading-relaxed text-fg-muted">Eight English voices, the same three scripts. Listen for pacing, pronunciation and the tone your recording needs, then carry that exact voice into the paid studio.</p>
-    <p className="mt-3 text-sm text-fg-muted">Listening is free. Custom recordings use prepaid credits from $5, at $0.02 per 1,000 characters with a $0.01 minimum per recording. English presets at normal speed; no voice cloning.</p>
-    <nav aria-label="Kokoro voice shortcuts" className="my-7 flex flex-wrap gap-2">{samples.voices.map(v => <a key={v.id} href={`#${v.id}`} className="rounded-full border border-border px-4 py-2 text-sm hover:bg-surface">{v.name}</a>)}</nav>
+    <p className="mt-5 max-w-3xl text-lg leading-relaxed text-fg-muted">Eight English voices, the same three scripts, and one sentence of your own. Listen for pacing, pronunciation and tone, then carry that exact voice into the paid studio.</p>
+    <p className="mt-3 text-sm text-fg-muted">Listening is free, and so is a sentence of your own on a computer. Longer recordings use prepaid credits from $5, at $0.02 per 1,000 characters with a $0.01 minimum per recording. English presets at normal speed; no voice cloning.</p>
+    <div className="mt-7"><OwnLine /></div>
+    <nav aria-label="Kokoro voice shortcuts" className="my-7 flex flex-wrap items-center gap-2"><span className="mr-2 text-sm text-fg-muted">Jump to a voice’s recordings</span>{samples.voices.map(v => <a key={v.id} href={`#${v.id}`} className="rounded-full border border-border px-4 py-2 text-sm hover:bg-surface">{v.name}</a>)}</nav>
     <div className="grid gap-5 sm:grid-cols-2">{samples.voices.map(v => <section key={v.id} id={v.id} aria-labelledby={`name-${v.id}`} className="scroll-mt-24 rounded-xl border border-border bg-surface p-5 sm:p-6">
       <div className="flex justify-between gap-3"><div><h2 id={`name-${v.id}`} className="text-xl font-semibold">{v.name}</h2><p className="mt-1 text-sm text-fg-muted">{v.accent === "british" ? "British" : "American"} English · {v.gender === "f" ? "Female" : "Male"} preset</p></div><code className="text-xs text-fg-subtle pt-2">{v.id}</code></div>
       <div className="mt-5 space-y-4">{(["neutral", "emotional", "numbers"] as const).map(id => <div key={id}>

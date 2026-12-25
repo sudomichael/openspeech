@@ -21,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/compare`, lastModified: conversionContentUpdate, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/arena`, lastModified: previousContentUpdate, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/calculator`, lastModified: conversionContentUpdate, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE_URL}/voices/kokoro`, lastModified: conversionContentUpdate, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/voices/kokoro`, lastModified: new Date("2026-12-24"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/about`, lastModified: previousContentUpdate, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/elevenlabs-alternatives`, lastModified: conversionContentUpdate, changeFrequency: "monthly", priority: 0.9 },
   ];
@@ -33,5 +33,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...modelRoutes, ...comparisons.map(c => ({url: `${SITE_URL}/compare/${c.slug}`, lastModified: conversionContentUpdate}))];
+  return [...staticRoutes, ...modelRoutes, ...comparisons.map(c => ({url: `${SITE_URL}/compare/${c.slug}`, lastModified: new Date("2026-12-24")}))];
 }

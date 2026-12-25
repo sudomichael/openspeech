@@ -1,4 +1,5 @@
 import Link from "next/link";
+import OwnLine from "./OwnLine";
 import TrackedLink from "./TrackedLink";
 import hostedModels from "@/data/hosted-models.json";
 import manifest from "@/data/hosted-manifest.json";
@@ -15,6 +16,8 @@ export default function CustomComparison({ initialModels = [], kokoroVoice }: { 
   const unavailable = selected.filter((id) => !hostedModels.some((model) => model.id === id));
 
   return (
+    <>
+    {selected.includes("kokoro-82m") && <OwnLine voice={kokoroVoice} />}
     <section id="your-text" className="rounded-xl border border-highlight/30 bg-highlight-soft p-5 sm:p-7 my-8 scroll-mt-32">
       <h2 className="text-xl font-semibold">Try your text with a hosted preset</h2>
       <p className="text-sm text-fg-muted mt-3 leading-relaxed">
@@ -30,7 +33,7 @@ export default function CustomComparison({ initialModels = [], kokoroVoice }: { 
           return <div key={model.id} className="min-w-0 rounded-lg border border-border bg-surface p-4">
             <h3 className="font-medium text-sm">{model.name}</h3>
             <p className="mt-2 text-xs text-fg-muted leading-relaxed">{narration
-              ? "Eight English voices. Edit and quote each paragraph, then export one MP3 or WAV."
+              ? "Eight English voices. Your first sentence is free on a computer. Edit and quote each paragraph, then export one MP3 or WAV."
               : `${preset?.voice ?? "English"} preset${preset ? ` · Up to ${preset.maxCharacters.toLocaleString()} characters per recording` : ""}. Review this model’s quote before generating.`}</p>
             <TrackedLink model={model.id} voice={chosenVoice?.id} href={`${CLOUD_URL}${narration ? "/studio/voiceover" : "/studio"}?model=${encodeURIComponent(model.id)}${voiceQuery}`} className="inline-flex mt-4 rounded-full bg-fg text-canvas px-4 py-2.5 text-sm font-medium">
               {chosenVoice ? `Create with ${chosenVoice.name} (paid) →` : narration ? "Create a paid Kokoro voiceover →" : `Record with ${model.name} (paid) →`}
@@ -44,5 +47,6 @@ export default function CustomComparison({ initialModels = [], kokoroVoice }: { 
       })}
       <TrackedLink href={`${CLOUD_URL}/pricing`} className="inline-block mt-5 text-sm underline">Review all model prices and credit packs →</TrackedLink>
     </section>
+    </>
   );
 }

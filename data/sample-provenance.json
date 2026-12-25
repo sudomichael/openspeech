@@ -1,14 +1,15 @@
 [
   {
     "model": "piper",
-    "recorded_at": "2026-09-14",
-    "checkpoint": "Piper 1.8.0 · en_US-ljspeech-medium · local CPU",
+    "voice": "ljspeech",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "Piper 1.9.2 · en_US-ljspeech-medium · local CPU",
     "source": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD",
-    "reference": "LJ Speech",
+    "reference": "LJ Speech, public domain recordings",
     "samples": {
-      "neutral": "f1d5678359fd5b883c516a0a9c0ac189b18b405a7dec3632304caec11c1a393c",
-      "emotional": "f2e0e7e5c3bf94a72a3bdc3a9e37bd4b390c628c61ac4c432cc69955760fb322",
-      "numbers": "4be27d74ba239de8ec00a13447a238e50646786891e190205dc6610a5075b2eb"
+      "neutral": "127c9c197ddc4b19ced45dc25261dde26e655ee519cbd4e680c7e6d0d26242a2",
+      "emotional": "5810ed406dacba494c3a358f6990d99f1150671b7228bf3c8fe5a9f69f9a0e15",
+      "numbers": "5f0f4c4102ce1c2855c7f05736085074b459600e837090606fb25bfee8250fab"
     }
   },
   {
@@ -57,6 +58,318 @@
       "neutral": "27d58368e8b576e97c37d047efcd75289b399fcbd79096c5547d2fd18ece23ba",
       "emotional": "c2049770c33054fcfe79bba306fbdcee4d5949d2c2a8669803444b71933ad8ee",
       "numbers": "1bbcfebd8e27fddd9e64ce75f725b1bbbc1c1b55e50b82a9b7a149c2cd2f7cb1"
+    }
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "f1",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "Supertonic 3 · supertonic 1.3.1",
+    "source": "https://pypi.org/project/supertonic/",
+    "reference": "The publisher's own voice F1",
+    "samples": {
+      "neutral": "be6f04e3f0200b57bedd8298c5de34fafd9bf15ebb64be087f024c0fa1e092d8",
+      "emotional": "57ee4a41ad03a1877aa49ef6ee228a1b4a427c50183c1a6dea8f3804867888fc",
+      "numbers": "1f6305fd53f2bac20c4893674f9a0845a2debeedb96bcf2aa1c3cdf51a1a8674"
+    }
+  },
+  {
+    "model": "supertonic-3",
+    "voice": "m1",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "Supertonic 3 · supertonic 1.3.1",
+    "source": "https://pypi.org/project/supertonic/",
+    "reference": "The publisher's own voice M1",
+    "samples": {
+      "neutral": "891b86d165d945d0ebc2b2e5439315e1c8acf9c1fbf058c0794e39218a37faa4",
+      "emotional": "744b31dfe2ac36f999c733ee4ca9a72010bb71b3991e8bcf0373ef7a1474bd74",
+      "numbers": "20d3a5c0d917bfacc7d24ca3768806a9c27f9eb197b4cd6d323b074fc9d64836"
+    }
+  },
+  {
+    "model": "phonon",
+    "voice": "easton",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "gradium/phonon-31m-en · q8 · ptts 0.10.1",
+    "source": "https://huggingface.co/gradium/phonon-31m-en",
+    "reference": "The publisher's own voice Easton",
+    "samples": {
+      "neutral": "b032737a436416cf9450acbdf6188607be5aa7326589a263021f791a9024e1c0",
+      "emotional": "692117fd8cc50a13d5127fd4f6673f850efe8839dfbc95d1c4d9e7b9938f2308",
+      "numbers": "5506048cc46f6c9974926065badfd4467145d30d7d7a2b5de72166f33cc5a039"
+    }
+  },
+  {
+    "model": "sanotts",
+    "voice": "heart-nano",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "heart-nano · sanotts 0.7.1",
+    "source": "https://pypi.org/project/sanotts/",
+    "reference": "The publisher's own voice Heart nano",
+    "samples": {
+      "neutral": "67021c8d08b3e4dd5f878f9d060d29bff8cd1075fec6f41d3ab8bde7ff88d402",
+      "emotional": "de717bfe3f3e4f8380b7ad63e39a1535c894c643dae2eb0eaae46e7ffa1e20ea",
+      "numbers": "f5c0a85e0c302387fefb3f91f2abe98bf9feffb0ae26114ea7871121c11fdd9a"
+    }
+  },
+  {
+    "model": "chotu-tts",
+    "voice": "af_heart",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "chotu-tts 0.3.1 · ONNX",
+    "source": "https://pypi.org/project/chotu-tts/",
+    "reference": "The publisher's own voice af_heart",
+    "samples": {
+      "neutral": "364a1f93cab2e4daef224e044a2a6861da4471fe2e20b9f03351ee6a8c0b4f06",
+      "emotional": "3bcfbbb8ea4197e742fd77f11360db3df4b3f2884c0c08bde8c3a3bbfb17ed86",
+      "numbers": "1a70091a299be30b450e914b09fffa707315e86effc64a412b8cf89a3ca35777"
+    }
+  },
+  {
+    "model": "chotu-tts",
+    "voice": "am_fenrir",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "chotu-tts 0.3.1 · ONNX",
+    "source": "https://pypi.org/project/chotu-tts/",
+    "reference": "The publisher's own voice am_fenrir",
+    "samples": {
+      "neutral": "63d214220cb95a31c68581ba5014a9fd1c160c5307bd9d6d80297346f589fe1a",
+      "emotional": "53ddd4fa59b2f037e7d3de4f3be2f67d13d05de224db3feb1be34131db02de9a",
+      "numbers": "95a834b5b4876f5aec8c36ceca8d6e26f0c4a279c19c63b2c7fb218a3a20d7e9"
+    }
+  },
+  {
+    "model": "libra-tts",
+    "voice": "nina",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "Ekam/Libra-TTS · ONNX",
+    "source": "https://huggingface.co/Ekam/Libra-TTS",
+    "reference": "The publisher's own voice Nina",
+    "samples": {
+      "neutral": "fcd3ea93c226c780d20741bb62327cafafb91a0c33a31aa57acfd90a5a986ff0",
+      "emotional": "a593fddd5459064b2470203d375cc1b1f0a709ac84ea75024055c16ee6c1ca3b",
+      "numbers": "ef8657421d33a98d1e1a733b392a440aa86e2f1c3fe9cd9892e2604a04c2826d"
+    }
+  },
+  {
+    "model": "tiny-voca",
+    "voice": "f2",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "n4ze3m/tiny-voca",
+    "source": "https://huggingface.co/n4ze3m/tiny-voca",
+    "reference": "The publisher's own voice F2",
+    "samples": {
+      "neutral": "7c7c5b8360f0bb5518624bebb1e8fc0c3f486a5cb26472882f378025aa08f747",
+      "emotional": "9eea5642c919e5b8500fd8cfa34113ccc3cef2a6ef0aaa8ebbc73baba2a83640",
+      "numbers": "0b485d743952226f2206cb942cb2655c1d06c6960d3291fb36dd6d107ee3916a"
+    }
+  },
+  {
+    "model": "tiny-voca",
+    "voice": "m2",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "n4ze3m/tiny-voca",
+    "source": "https://huggingface.co/n4ze3m/tiny-voca",
+    "reference": "The publisher's own voice M2",
+    "samples": {
+      "neutral": "f73edecd938f44dd435f5f89d6276fe64789de71086ad676f618f579f54fb331",
+      "emotional": "e8fbc117d563d704695bed6acf054922f5980eed0acae393dbffe18e3a6d600c",
+      "numbers": "6930b40e9c17cf5c852fe7a8ee014ebf85b481fcdb20c962499ea07068ae1592"
+    }
+  },
+  {
+    "model": "pivo",
+    "voice": "pi",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "empero-ai/PiVo-1.4M",
+    "source": "https://huggingface.co/empero-ai/PiVo-1.4M",
+    "reference": "The publisher's own voice Pi",
+    "samples": {
+      "neutral": "2b390f2f640b29fcfbadd615f85349267d96f88e5221b3be3f1504be0df68aa3",
+      "emotional": "c63ba048c429328c43dc05042f203af153058d89ebac6cea2f5f745caabc0df2",
+      "numbers": "38b97a3106fda08cd4b461f0af0fda446ea015d8ec727d8d2e520c9eec319189"
+    }
+  },
+  {
+    "model": "pivo",
+    "voice": "vo",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "empero-ai/PiVo-1.4M",
+    "source": "https://huggingface.co/empero-ai/PiVo-1.4M",
+    "reference": "The publisher's own voice Vo",
+    "samples": {
+      "neutral": "52b8ab03f35bec0f2cf10035296cbf39200f3906bb0713c310a234c393dae552",
+      "emotional": "65b7d2e98a796f5c2390ab9e86f7873fa60c9d70802140e2efa2cb6844f85543",
+      "numbers": "82f26d64b0de6f6ceacf12250bd6357f8673a7d947b457c389ea941a2b828ce1"
+    }
+  },
+  {
+    "model": "pokka",
+    "voice": "en-gb-m",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "pokka-tts 1.0.5",
+    "source": "https://pypi.org/project/pokka-tts/",
+    "reference": "The publisher's own voice en-gb-m",
+    "samples": {
+      "neutral": "7776a3935f25dc8ffc1601debb62de073525f591b414d430933d97ce6fbe2c08",
+      "emotional": "3b5912e7ed47ca1c623d4825ef7408bb38ee4bc2889fd441a6c4b36ac8a06a7a",
+      "numbers": "dd8b571ff2f41d747cc55b883d70c34c47e6660078ffd1b62ef6d414cb2a6989"
+    }
+  },
+  {
+    "model": "pokka",
+    "voice": "en-gb-f",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "pokka-tts 1.0.5",
+    "source": "https://pypi.org/project/pokka-tts/",
+    "reference": "The publisher's own voice en-gb-f",
+    "samples": {
+      "neutral": "4200f795c459e8f42874cc8692e9f759ebe7a21d359cc032e4f218cc30c26767",
+      "emotional": "76e557f09bccea9ce5cb5d23a6ad0a21962c1b765376811c5f78bb4acda522c7",
+      "numbers": "e1921a3588c5d61b8ea96c0d9d0e255de829863e04e9bb5be5f17f2e61ffd25e"
+    }
+  },
+  {
+    "model": "vieneu-tts-v3",
+    "voice": "default",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "pnnbao-ump/VieNeu-TTS-v3-Turbo · default voice",
+    "source": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+    "reference": "The publisher's own voice Minh Quân",
+    "samples": {
+      "neutral": "c5f76c58621f70445d4f277f39eef53970466c3cd521485a99a798c78da2474b",
+      "emotional": "63ae1cbdf7f425bed33ad57b85ad1dc3e907753317ea1fd759fac2b5b10eb1d4",
+      "numbers": "1452a971fa07a7a81e4c714ec14b47e229c9b635334491160e2f7a626db52af2"
+    }
+  },
+  {
+    "model": "kittentts",
+    "voice": "bella",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "KittenML/kitten-tts-mini-0.8 · kittenml 0.9.9",
+    "source": "https://huggingface.co/KittenML/kitten-tts-mini-0.8",
+    "reference": "The publisher's own voice Bella",
+    "samples": {
+      "neutral": "9abb7693eeb2c94876b55ad5055977f4e7b35da4116c37d666adad98120410b7",
+      "emotional": "71eb2aae385e01d1b5ec083c31828265c7c181f55f243dcec4b909dcb0de3468",
+      "numbers": "946ad61e9e9a8a970cd7899cb69512b5903f87c8db4f8bb139a9cc6fb9a347aa"
+    }
+  },
+  {
+    "model": "kittentts",
+    "voice": "jasper",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "KittenML/kitten-tts-mini-0.8 · kittenml 0.9.9",
+    "source": "https://huggingface.co/KittenML/kitten-tts-mini-0.8",
+    "reference": "The publisher's own voice Jasper",
+    "samples": {
+      "neutral": "9355999b95a8b298c7d34a8ec244933e17f647652294aefe09029152b952fc75",
+      "emotional": "bddd28bfcc03dc08c44c3dc65a09bc63550aafced84a19e12a8a59de406fb082",
+      "numbers": "e59464414500fec8a2639ceb56e260c7b8dd23fbb1b0d2260f74ff32a8d4fd1e"
+    }
+  },
+  {
+    "model": "kitten-tts-2",
+    "voice": "eleanor",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "KittenML/kitten-tts-2-mini · kittenml 0.9.9",
+    "source": "https://huggingface.co/KittenML/kitten-tts-2-mini",
+    "reference": "The publisher's own voice Eleanor",
+    "samples": {
+      "neutral": "849297754916ea5c4cfaaa1e8650222ed1ee79ccf8eefcd16442b0c55658e5e6",
+      "emotional": "e94afae5b91f57fae20ca1770da3ff0f724ecce5b2fc3d57cf4b852088aad5d3",
+      "numbers": "12134b72fd4e895fb686aba3b1cafc326b76dd00a81eb5e60d6e81a8a8a22043"
+    }
+  },
+  {
+    "model": "kitten-tts-2",
+    "voice": "vincent",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "KittenML/kitten-tts-2-mini · kittenml 0.9.9",
+    "source": "https://huggingface.co/KittenML/kitten-tts-2-mini",
+    "reference": "The publisher's own voice Vincent",
+    "samples": {
+      "neutral": "9fd0292384e438094b09213e01caa117eb9e79847bf9cd42b0dc7d467e5cd584",
+      "emotional": "5c13d4b75d3db8804f8d323fc1b64ef2569d30c8a014ed18f962d22724f7c1e1",
+      "numbers": "81b439b2a59a1f68bb8e37cf334df77c04dee48327e7b00071265e2ab8e65eb6"
+    }
+  },
+  {
+    "model": "mithi",
+    "voice": "anirban",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "Oomni/mithi-v2-flash",
+    "source": "https://huggingface.co/Oomni/mithi-v2-flash",
+    "reference": "The publisher's own voice Anirban",
+    "samples": {
+      "neutral": "b22ecae5bdd8bc2a412cc7bf0840983fc9e068d1d7cf7db734bea2cc4aa1dc62",
+      "emotional": "74922d6a30b455e5b99aecaf90c20634bbf69e6d2a83af7cbac02112d272498d",
+      "numbers": "9b7247842075b3d7299a6801112666170b50a0a45e5eb6b63b21dbd16f0b0e48"
+    }
+  },
+  {
+    "model": "velvetvoice",
+    "voice": "azelma",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "YatharthS/VelvetVoice, small bundle",
+    "source": "https://huggingface.co/YatharthS/VelvetVoice",
+    "reference": "The publisher's own voice Azelma",
+    "samples": {
+      "neutral": "8c3dede0a6b50427a02e8c3a4f1d7d090bdcc17cb855f0274f3dbee4ac09d62a",
+      "emotional": "25b2a37a80946555283d31c955d3aab766d4ea3e7636a4279df992591b9c03d5",
+      "numbers": "79b10abd0e277cb8bb812b895c6e0632b038d2450f9e3761218db827b931af6e"
+    }
+  },
+  {
+    "model": "inflect-mini-v3",
+    "voice": "cassidy",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "owensong/Inflect-Mini-v3",
+    "source": "https://huggingface.co/owensong/Inflect-Mini-v3",
+    "reference": "The publisher's own voice Cassidy",
+    "samples": {
+      "neutral": "8c773bd06ab5e5f894596c130057d01695da60b013ee90f8347fb7022ce6d07b",
+      "emotional": "d2d9f991f621b15fbbfc889ecf1413d52091022898887ddcd7f902c274852914",
+      "numbers": "0ea31ec5d548a1c44bd10af82ddb2982ce0ff958fbe436c9c177cf484794391d"
+    }
+  },
+  {
+    "model": "speecht5",
+    "voice": "default",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "microsoft/speecht5_tts · microsoft/speecht5_hifigan",
+    "source": "https://huggingface.co/microsoft/speecht5_tts",
+    "reference": "Voice 7306 of Matthijs/cmu-arctic-xvectors, the one in the publisher's example",
+    "samples": {
+      "neutral": "dd4fcd8875d4bb0b0be0df697ed2a719a3124ca4726ec2e014c940f023f261c3",
+      "emotional": "64d98e11d86551e8fc42ea55fb339c557af0e2cfdc72b6ab03449d9ef3d5e69e",
+      "numbers": "eb64743b1cefb5464a97f18dd6038b1546760b6017925045a2cb357494a2f5e7"
+    }
+  },
+  {
+    "model": "nara-mini",
+    "voice": "shoon",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "YeeNyunn/nara-mini-v1",
+    "source": "https://huggingface.co/YeeNyunn/nara-mini-v1",
+    "reference": "The publisher's own voice Shoon",
+    "samples": {
+      "neutral": "20138614d4ca5af0fb53d3bb8973df4b1609b04fa545a63abb54f53f0d8e94d8",
+      "emotional": "b3cc8cd585c18f0cb93b847dc7bdc6b6cdaf664ce9798fc07d17c59e8d65c1d0",
+      "numbers": "4cefaa6296c22a3903f14e80b0d147686504de7d917885f72c679854e3666859"
+    }
+  },
+  {
+    "model": "outetts",
+    "voice": "en-female-1",
+    "recorded_at": "2026-12-24",
+    "checkpoint": "OuteAI/OuteTTS-1.0-0.6B",
+    "source": "https://huggingface.co/OuteAI/OuteTTS-1.0-0.6B",
+    "reference": "The publisher's own speaker EN-FEMALE-1-NEUTRAL, delivered with the package",
+    "samples": {
+      "neutral": "bfdd32550de414ecbe53027eb210d31a65f0244ac30b7852900e5e7348a106a0",
+      "emotional": "84c1603b22bed71065be1484ca524cd8dbe27356c8d9cafd8603b68d1468d841",
+      "numbers": "06bf4dd33814ce90ab19bb6f0aa1641ef4ec58766dfec50ffcdea72c819c95ce"
     }
   }
 ]

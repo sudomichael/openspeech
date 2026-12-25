@@ -1,0 +1,938 @@
+{
+  "kokoro-82m": {
+    "title": "Kokoro-82M TTS: type a sentence and hear it free, or install it",
+    "description": "Type a sentence and hear Kokoro-82M say it, free and without an account. Then all 54 voices by language, install commands we ran ourselves, and known faults with the way around them.",
+    "answer": "Kokoro is a small speech model that turns text into speech on an ordinary computer, without a graphics card. It comes with 54 ready voices in nine groups, from American English to Mandarin. It cannot copy a voice. You may use it for paid work.",
+    "setup": [
+      {
+        "system": "Mac",
+        "ran": true,
+        "code": "python3.12 -m venv venv\nsource venv/bin/activate\npip install kokoro soundfile \"torch<2.16\""
+      },
+      {
+        "system": "Windows",
+        "ran": false,
+        "note": "Install espeak-ng first: take the newest .msi file from github.com/espeak-ng/espeak-ng/releases.",
+        "code": "py -3.12 -m venv venv\nvenv\\Scripts\\activate\npip install kokoro soundfile \"torch<2.16\""
+      },
+      {
+        "system": "Linux",
+        "ran": false,
+        "code": "sudo apt-get install espeak-ng\npython3.12 -m venv venv\nsource venv/bin/activate\npip install kokoro soundfile \"torch<2.16\""
+      }
+    ],
+    "problems": [
+      {
+        "what": "AttributeError: module 'torch.jit' has no attribute …, right after a fresh install",
+        "fix": "The plain install takes PyTorch 2.16, and Kokoro 0.9.4 does not work with it. Ask for an older one, as in the lines above: \"torch<2.16\".",
+        "seen_by_us": true
+      },
+      {
+        "what": "Japanese stops with a RuntimeError",
+        "fix": "It needs one more download, a Japanese word list: python -m unidic download.",
+        "seen_by_us": true
+      },
+      {
+        "what": "pip finds no matching version",
+        "fix": "Kokoro 0.9.4 installs on Python 3.10, 3.11 and 3.12 only. Make the environment with one of these; 3.13 and newer are refused.",
+        "source": "https://github.com/hexgrad/kokoro/issues/408"
+      },
+      {
+        "what": "Very short texts sound weak, very long ones sound rushed",
+        "fix": "The publisher names 100 to 200 tokens, a few sentences, as the best length. Join single words to a sentence and split long texts at line breaks.",
+        "source": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md"
+      },
+      {
+        "what": "A voice has the wrong accent",
+        "fix": "The language code must fit the voice: \"a\" for names that start with a (af_heart), \"b\" for names that start with b (bf_emma), and so on. Japanese also needs pip install \"misaki[ja]\", Mandarin pip install \"misaki[zh]\".",
+        "source": "https://github.com/hexgrad/kokoro"
+      }
+    ],
+    "voices_note": "Every ready voice, read by our own Mac: the first of our three sentences, in the language of the voice. The first letter of a name is the language, the second says female (f) or male (m).",
+    "voices": [
+      {
+        "name": "American English, code a",
+        "about": "20 voices.",
+        "hear": [
+          {
+            "name": "af_heart",
+            "src": "/samples/kokoro-82m/voices/af_heart.wav"
+          },
+          {
+            "name": "af_alloy",
+            "src": "/samples/kokoro-82m/voices/af_alloy.wav"
+          },
+          {
+            "name": "af_aoede",
+            "src": "/samples/kokoro-82m/voices/af_aoede.wav"
+          },
+          {
+            "name": "af_bella",
+            "src": "/samples/kokoro-82m/voices/af_bella.wav"
+          },
+          {
+            "name": "af_jessica",
+            "src": "/samples/kokoro-82m/voices/af_jessica.wav"
+          },
+          {
+            "name": "af_kore",
+            "src": "/samples/kokoro-82m/voices/af_kore.wav"
+          },
+          {
+            "name": "af_nicole",
+            "src": "/samples/kokoro-82m/voices/af_nicole.wav"
+          },
+          {
+            "name": "af_nova",
+            "src": "/samples/kokoro-82m/voices/af_nova.wav"
+          },
+          {
+            "name": "af_river",
+            "src": "/samples/kokoro-82m/voices/af_river.wav"
+          },
+          {
+            "name": "af_sarah",
+            "src": "/samples/kokoro-82m/voices/af_sarah.wav"
+          },
+          {
+            "name": "af_sky",
+            "src": "/samples/kokoro-82m/voices/af_sky.wav"
+          },
+          {
+            "name": "am_adam",
+            "src": "/samples/kokoro-82m/voices/am_adam.wav"
+          },
+          {
+            "name": "am_echo",
+            "src": "/samples/kokoro-82m/voices/am_echo.wav"
+          },
+          {
+            "name": "am_eric",
+            "src": "/samples/kokoro-82m/voices/am_eric.wav"
+          },
+          {
+            "name": "am_fenrir",
+            "src": "/samples/kokoro-82m/voices/am_fenrir.wav"
+          },
+          {
+            "name": "am_liam",
+            "src": "/samples/kokoro-82m/voices/am_liam.wav"
+          },
+          {
+            "name": "am_michael",
+            "src": "/samples/kokoro-82m/voices/am_michael.wav"
+          },
+          {
+            "name": "am_onyx",
+            "src": "/samples/kokoro-82m/voices/am_onyx.wav"
+          },
+          {
+            "name": "am_puck",
+            "src": "/samples/kokoro-82m/voices/am_puck.wav"
+          },
+          {
+            "name": "am_santa",
+            "src": "/samples/kokoro-82m/voices/am_santa.wav"
+          }
+        ]
+      },
+      {
+        "name": "British English, code b",
+        "about": "8 voices.",
+        "hear": [
+          {
+            "name": "bf_alice",
+            "src": "/samples/kokoro-82m/voices/bf_alice.wav"
+          },
+          {
+            "name": "bf_emma",
+            "src": "/samples/kokoro-82m/voices/bf_emma.wav"
+          },
+          {
+            "name": "bf_isabella",
+            "src": "/samples/kokoro-82m/voices/bf_isabella.wav"
+          },
+          {
+            "name": "bf_lily",
+            "src": "/samples/kokoro-82m/voices/bf_lily.wav"
+          },
+          {
+            "name": "bm_daniel",
+            "src": "/samples/kokoro-82m/voices/bm_daniel.wav"
+          },
+          {
+            "name": "bm_fable",
+            "src": "/samples/kokoro-82m/voices/bm_fable.wav"
+          },
+          {
+            "name": "bm_george",
+            "src": "/samples/kokoro-82m/voices/bm_george.wav"
+          },
+          {
+            "name": "bm_lewis",
+            "src": "/samples/kokoro-82m/voices/bm_lewis.wav"
+          }
+        ]
+      },
+      {
+        "name": "Japanese, code j",
+        "about": "5 voices. Needs pip install \"misaki[ja]\" and then python -m unidic download. All but jf_alpha were made from the Koniwa recordings, which ask to be named (CC BY).",
+        "hear": [
+          {
+            "name": "jf_alpha",
+            "src": "/samples/kokoro-82m/voices/jf_alpha.wav"
+          },
+          {
+            "name": "jf_gongitsune",
+            "src": "/samples/kokoro-82m/voices/jf_gongitsune.wav"
+          },
+          {
+            "name": "jf_nezumi",
+            "src": "/samples/kokoro-82m/voices/jf_nezumi.wav"
+          },
+          {
+            "name": "jf_tebukuro",
+            "src": "/samples/kokoro-82m/voices/jf_tebukuro.wav"
+          },
+          {
+            "name": "jm_kumo",
+            "src": "/samples/kokoro-82m/voices/jm_kumo.wav"
+          }
+        ]
+      },
+      {
+        "name": "Mandarin Chinese, code z",
+        "about": "8 voices. Needs pip install \"misaki[zh]\".",
+        "hear": [
+          {
+            "name": "zf_xiaobei",
+            "src": "/samples/kokoro-82m/voices/zf_xiaobei.wav"
+          },
+          {
+            "name": "zf_xiaoni",
+            "src": "/samples/kokoro-82m/voices/zf_xiaoni.wav"
+          },
+          {
+            "name": "zf_xiaoxiao",
+            "src": "/samples/kokoro-82m/voices/zf_xiaoxiao.wav"
+          },
+          {
+            "name": "zf_xiaoyi",
+            "src": "/samples/kokoro-82m/voices/zf_xiaoyi.wav"
+          },
+          {
+            "name": "zm_yunjian",
+            "src": "/samples/kokoro-82m/voices/zm_yunjian.wav"
+          },
+          {
+            "name": "zm_yunxi",
+            "src": "/samples/kokoro-82m/voices/zm_yunxi.wav"
+          },
+          {
+            "name": "zm_yunxia",
+            "src": "/samples/kokoro-82m/voices/zm_yunxia.wav"
+          },
+          {
+            "name": "zm_yunyang",
+            "src": "/samples/kokoro-82m/voices/zm_yunyang.wav"
+          }
+        ]
+      },
+      {
+        "name": "Spanish, code e",
+        "about": "3 voices.",
+        "hear": [
+          {
+            "name": "ef_dora",
+            "src": "/samples/kokoro-82m/voices/ef_dora.wav"
+          },
+          {
+            "name": "em_alex",
+            "src": "/samples/kokoro-82m/voices/em_alex.wav"
+          },
+          {
+            "name": "em_santa",
+            "src": "/samples/kokoro-82m/voices/em_santa.wav"
+          }
+        ]
+      },
+      {
+        "name": "French, code f",
+        "about": "1 voice.",
+        "hear": [
+          {
+            "name": "ff_siwis",
+            "src": "/samples/kokoro-82m/voices/ff_siwis.wav"
+          }
+        ]
+      },
+      {
+        "name": "Hindi, code h",
+        "about": "4 voices.",
+        "hear": [
+          {
+            "name": "hf_alpha",
+            "src": "/samples/kokoro-82m/voices/hf_alpha.wav"
+          },
+          {
+            "name": "hf_beta",
+            "src": "/samples/kokoro-82m/voices/hf_beta.wav"
+          },
+          {
+            "name": "hm_omega",
+            "src": "/samples/kokoro-82m/voices/hm_omega.wav"
+          },
+          {
+            "name": "hm_psi",
+            "src": "/samples/kokoro-82m/voices/hm_psi.wav"
+          }
+        ]
+      },
+      {
+        "name": "Italian, code i",
+        "about": "2 voices.",
+        "hear": [
+          {
+            "name": "if_sara",
+            "src": "/samples/kokoro-82m/voices/if_sara.wav"
+          },
+          {
+            "name": "im_nicola",
+            "src": "/samples/kokoro-82m/voices/im_nicola.wav"
+          }
+        ]
+      },
+      {
+        "name": "Brazilian Portuguese, code p",
+        "about": "3 voices.",
+        "hear": [
+          {
+            "name": "pf_dora",
+            "src": "/samples/kokoro-82m/voices/pf_dora.wav"
+          },
+          {
+            "name": "pm_alex",
+            "src": "/samples/kokoro-82m/voices/pm_alex.wav"
+          },
+          {
+            "name": "pm_santa",
+            "src": "/samples/kokoro-82m/voices/pm_santa.wav"
+          }
+        ]
+      }
+    ],
+    "limits": [
+      "It cannot copy your voice or anybody else's. You choose from the ready voices.",
+      "There is no German voice.",
+      "The publisher warns that languages other than English have little training material behind them.",
+      "There is no setting for feelings. Punctuation and speed are the only controls."
+    ],
+    "updated": "2026-12-24"
+  },
+  "piper": {
+    "title": "Piper TTS: install, voices and commands for Mac, Windows and Linux",
+    "description": "Install Piper with commands we ran ourselves, pick from 190 voices in 59 languages and see which licence applies. With sample recordings and the faults we met.",
+    "answer": "Piper reads text aloud on your own computer, without internet and without a graphics card, even on a Raspberry Pi. Every voice is a separate small file; the official list has 190 voices in 59 languages. The old project rhasspy/piper is closed, and the work goes on as OHF-Voice/piper1-gpl.",
+    "setup": [
+      {
+        "system": "Mac",
+        "ran": true,
+        "code": "python3.12 -m venv venv\nsource venv/bin/activate\npip install piper-tts"
+      },
+      {
+        "system": "Windows",
+        "ran": false,
+        "code": "py -3.12 -m venv venv\nvenv\\Scripts\\activate\npip install piper-tts"
+      },
+      {
+        "system": "Linux",
+        "ran": false,
+        "note": "The same lines work for a Raspberry Pi with a 64-bit system; the publisher offers a ready package for it.",
+        "code": "python3 -m venv venv\nsource venv/bin/activate\npip install piper-tts"
+      }
+    ],
+    "problems": [
+      {
+        "what": "Every sentence takes a moment to start",
+        "fix": "The command loads the voice again each time. For many sentences start the small server that comes with Piper once and send it your text: pip install \"piper-tts[http]\", then python -m piper.http_server -m en_US-ljspeech-medium.",
+        "source": "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/API_HTTP.md"
+      },
+      {
+        "what": "Single words such as “Hello” are hard to understand",
+        "fix": "That depends on the voice: one that was trained on long sentences only struggles with short ones. Try another voice, or write a full sentence.",
+        "source": "https://github.com/OHF-Voice/piper1-gpl/issues/79"
+      }
+    ],
+    "voices_note": "Every voice was made from other recordings and has its own terms. We sorted the English ones by what their pages say, and recorded only voices whose terms are clear. Sizes are low, medium and high. For the full list type python -m piper.download_voices.",
+    "voices": [
+      {
+        "name": "American English, paid work allowed",
+        "about": "Public domain, CC0 or Apache 2.0, say the pages of these voices.",
+        "hear": [
+          {
+            "name": "Bryce",
+            "src": "/samples/piper/voices/bryce.wav"
+          },
+          {
+            "name": "Joe",
+            "src": "/samples/piper/voices/joe.wav"
+          },
+          {
+            "name": "John",
+            "src": "/samples/piper/voices/john.wav"
+          },
+          {
+            "name": "Kathleen",
+            "src": "/samples/piper/voices/kathleen.wav"
+          },
+          {
+            "name": "Kristin",
+            "src": "/samples/piper/voices/kristin.wav"
+          },
+          {
+            "name": "Ljspeech",
+            "src": "/samples/piper/voices/ljspeech.wav"
+          },
+          {
+            "name": "Mike",
+            "src": "/samples/piper/voices/mike.wav"
+          },
+          {
+            "name": "Norman",
+            "src": "/samples/piper/voices/norman.wav"
+          },
+          {
+            "name": "Sam",
+            "src": "/samples/piper/voices/sam.wav"
+          }
+        ]
+      },
+      {
+        "name": "British English, paid work allowed if you name the source",
+        "about": "Creative Commons BY or BY-SA. The same goes for aru, southern_english_female and vctk, which hold several speakers, and for the American voices hifi_tts_92 and libritts_r. Jenny (jenny_dioco) asks for her name in programs that speak with her voice.",
+        "hear": [
+          {
+            "name": "Alba",
+            "src": "/samples/piper/voices/alba.wav"
+          },
+          {
+            "name": "Cori",
+            "src": "/samples/piper/voices/cori.wav"
+          },
+          {
+            "name": "Northern English Male",
+            "src": "/samples/piper/voices/northern_english_male.wav"
+          }
+        ]
+      },
+      {
+        "name": "Not for paid work",
+        "about": "ryan, hfc_female, hfc_male, l2arctic, semaine and alan. Lessac, the voice in Piper's own example, was made from recordings under a research license."
+      },
+      {
+        "name": "Terms not clear to us",
+        "about": "amy, danny and kusal point to another project for their terms. In arctic only seven of the eighteen speakers have a license."
+      },
+      {
+        "name": "58 other languages",
+        "about": "Afrikaans, Albanian, Arabic, Armenian, Basque, Bengali, Bulgarian, Catalan, Chinese, Czech, Danish, Dutch, Estonian, Farsi, Finnish, French, Georgian, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Kannada, Kazakh, Korean, Kurmanji Kurdish, Latvian, Lithuanian, Luxembourgish, Malayalam, Marathi, Nepali, Norwegian, Polish, Portuguese, Romanian, Russian, Serbian, Sinhala, Slovak, Slovenian, Spanish, Swahili, Swedish, Tamil, Tatar, Telugu, Thai, Turkish, Ukrainian, Urdu, Vietnamese and Welsh. The publisher has samples of all of them."
+      }
+    ],
+    "limits": [
+      "It cannot copy a voice from a short recording. A new voice has to be trained.",
+      "The program is under the GPL-3.0. Building it into software that you sell brings duties. The sound files follow the terms of the voice.",
+      "Feelings cannot be set."
+    ],
+    "updated": "2026-12-24"
+  },
+  "qwen3-tts": {
+    "title": "Qwen3-TTS: install on Mac, Windows or Linux, voices and samples",
+    "description": "Run Qwen3-TTS with the right package (qwen-tts, not qwen3-tts). Commands we ran on a Mac without a graphics card, the nine ready voices, memory use and known faults.",
+    "answer": "Qwen3-TTS is the open speech model of Alibaba's Qwen team. It speaks ten languages, has nine ready voices, can copy a voice from a recording and can invent one from a description. Each of these needs its own download. You may use it for paid work.",
+    "setup": [
+      {
+        "system": "Mac",
+        "ran": true,
+        "note": "It worked without a graphics card, only slowly.",
+        "code": "python3.12 -m venv venv\nsource venv/bin/activate\npip install qwen-tts"
+      },
+      {
+        "system": "Windows",
+        "ran": false,
+        "note": "For an NVIDIA card install PyTorch with the line from pytorch.org first.",
+        "code": "py -3.12 -m venv venv\nvenv\\Scripts\\activate\npip install qwen-tts"
+      },
+      {
+        "system": "Linux",
+        "ran": false,
+        "note": "The second pip line is optional and needs an NVIDIA card that supports it.",
+        "code": "python3.12 -m venv venv\nsource venv/bin/activate\npip install qwen-tts\npip install -U flash-attn --no-build-isolation"
+      }
+    ],
+    "problems": [
+      {
+        "what": "It is far slower than promised, even on a fast graphics card",
+        "fix": "The promised 97 milliseconds are the wait for the first bit of sound under the publisher's own conditions. Many people measured much slower results with the plain package. Installing flash-attn helps; the discussion lists faster versions by other people.",
+        "source": "https://github.com/QwenLM/Qwen3-TTS/issues/89"
+      },
+      {
+        "what": "pip install qwen3-tts gives you something else",
+        "fix": "The package of the Qwen team is called qwen-tts. The one named qwen3-tts is not theirs.",
+        "source": "https://pypi.org/project/qwen-tts/"
+      },
+      {
+        "what": "The voice changes in the middle when you copy one",
+        "fix": "Others report this for the cloning version as well. Make shorter pieces and keep the same prompt for all of them.",
+        "source": "https://github.com/QwenLM/Qwen3-TTS/issues/80"
+      }
+    ],
+    "voices_note": "These nine belong to the CustomVoice versions. Every voice can speak all ten languages; the publisher recommends its own language for each.",
+    "voices": [
+      {
+        "name": "Ryan",
+        "about": "Male, English"
+      },
+      {
+        "name": "Aiden",
+        "about": "Male, American English"
+      },
+      {
+        "name": "Vivian",
+        "about": "Young female, Chinese"
+      },
+      {
+        "name": "Serena",
+        "about": "Young female, Chinese"
+      },
+      {
+        "name": "Uncle_Fu",
+        "about": "Older male, Chinese"
+      },
+      {
+        "name": "Dylan",
+        "about": "Young male, Beijing dialect"
+      },
+      {
+        "name": "Eric",
+        "about": "Male, Sichuan dialect"
+      },
+      {
+        "name": "Ono_Anna",
+        "about": "Young female, Japanese"
+      },
+      {
+        "name": "Sohee",
+        "about": "Female, Korean"
+      }
+    ],
+    "limits": [
+      "Ready voices, copying a voice and inventing a voice are three separate downloads.",
+      "Without a graphics card it needs longer to speak than the sound lasts.",
+      "Ten languages: Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish and Italian. Others are not supported."
+    ],
+    "updated": "2026-12-24"
+  },
+  "chatterbox": {
+    "title": "Chatterbox TTS: install, samples and which version to take",
+    "description": "Chatterbox, Turbo, Nano and Multilingual explained. Working commands for Mac, Windows and Linux, sample recordings, and the fix for the NoneType error.",
+    "answer": "Chatterbox is a free speech model by Resemble AI that copies a voice from a short recording and lets you set how strongly it acts. There are four versions in one package: the original (English), Turbo (English, smaller), Nano (English, made for computers without a graphics card) and Multilingual (23 languages). You may use it for paid work.",
+    "setup": [
+      {
+        "system": "Mac",
+        "ran": false,
+        "code": "python3.11 -m venv venv\nsource venv/bin/activate\npip install chatterbox-tts \"setuptools<81\""
+      },
+      {
+        "system": "Windows",
+        "ran": false,
+        "note": "For an NVIDIA card install PyTorch with the line from pytorch.org first.",
+        "code": "py -3.11 -m venv venv\nvenv\\Scripts\\activate\npip install chatterbox-tts \"setuptools<81\""
+      },
+      {
+        "system": "Linux",
+        "ran": false,
+        "note": "The publisher builds and tests it on this system with Python 3.11.",
+        "code": "python3.11 -m venv venv\nsource venv/bin/activate\npip install chatterbox-tts \"setuptools<81\""
+      }
+    ],
+    "problems": [
+      {
+        "what": "TypeError: 'NoneType' object is not callable",
+        "fix": "The part that adds the watermark misses an older helper package. Adding \"setuptools<81\" to the install line, as above, is the clean fix. Do not switch the watermark off: it marks the sound as made by a computer.",
+        "source": "https://github.com/resemble-ai/chatterbox/issues/198"
+      },
+      {
+        "what": "Nonsense on very short texts like “Yes” or “Hi!”",
+        "fix": "Give it whole sentences. Users report the same for single letters and numbers.",
+        "source": "https://github.com/resemble-ai/chatterbox/issues/97"
+      },
+      {
+        "what": "A text in another language has an English accent",
+        "fix": "Take the multilingual version, use a recording in the language you want and set cfg_weight to 0.",
+        "source": "https://github.com/resemble-ai/chatterbox"
+      }
+    ],
+    "limits": [
+      "This version speaks English only. For other languages there is Chatterbox Multilingual V3.",
+      "Every sound file carries a watermark that you cannot hear.",
+      "There is one voice inside. For any other you need a recording, and the permission of the person."
+    ],
+    "updated": "2026-12-24"
+  },
+  "chatterbox-turbo": {
+    "title": "Chatterbox Turbo: install, samples, tags like [laugh]",
+    "description": "How to run Chatterbox Turbo on Mac, Windows and Linux, with sample recordings, the sounds it knows such as [laugh], and what it cannot do.",
+    "answer": "Chatterbox Turbo is the smaller, quicker English version of Chatterbox. It copies a voice from a recording of about ten seconds and understands tags such as [laugh], [chuckle] and [cough] in the text. For a computer without a graphics card there is an even smaller sister, Chatterbox Nano.",
+    "setup": [
+      {
+        "system": "Mac",
+        "ran": false,
+        "code": "python3.11 -m venv venv\nsource venv/bin/activate\npip install chatterbox-tts \"setuptools<81\""
+      },
+      {
+        "system": "Windows",
+        "ran": false,
+        "note": "For an NVIDIA card install PyTorch with the line from pytorch.org first.",
+        "code": "py -3.11 -m venv venv\nvenv\\Scripts\\activate\npip install chatterbox-tts \"setuptools<81\""
+      },
+      {
+        "system": "Linux",
+        "ran": false,
+        "code": "python3.11 -m venv venv\nsource venv/bin/activate\npip install chatterbox-tts \"setuptools<81\""
+      }
+    ],
+    "problems": [
+      {
+        "what": "TypeError: 'NoneType' object is not callable",
+        "fix": "Add \"setuptools<81\" to the install line, as above. The part that adds the watermark needs it.",
+        "source": "https://github.com/resemble-ai/chatterbox/issues/198"
+      }
+    ],
+    "limits": [
+      "English only.",
+      "The setting for how strongly it acts belongs to the original version, not to Turbo.",
+      "Every sound file carries a watermark that you cannot hear."
+    ],
+    "updated": "2026-12-24"
+  },
+  "f5-tts": {
+    "title": "F5-TTS: install, copy a voice, and why paid work is not allowed",
+    "description": "Run F5-TTS on Mac, Windows or Linux with commands we tried, hear samples, and read what the non-commercial licence of the voices means for you.",
+    "answer": "F5-TTS copies a voice from one short recording and lets it say your text, in English or Chinese. The program is free for everything, but the ready model is for non-commercial use only. For paid work you would need another model or one you trained yourself.",
+    "setup": [
+      {
+        "system": "Mac",
+        "ran": true,
+        "code": "brew install ffmpeg\npython3.11 -m venv venv\nsource venv/bin/activate\npip install f5-tts"
+      },
+      {
+        "system": "Windows",
+        "ran": false,
+        "note": "It also needs FFmpeg. This PyTorch line is the publisher's for NVIDIA cards.",
+        "code": "py -3.11 -m venv venv\nvenv\\Scripts\\activate\npip install torch==2.8.0+cu128 torchaudio==2.8.0+cu128 --extra-index-url https://download.pytorch.org/whl/cu128\npip install f5-tts"
+      },
+      {
+        "system": "Linux",
+        "ran": false,
+        "note": "For AMD and Intel cards the publisher lists other PyTorch lines.",
+        "code": "sudo apt-get install ffmpeg\npython3.11 -m venv venv\nsource venv/bin/activate\npip install torch==2.8.0+cu128 torchaudio==2.8.0+cu128 --extra-index-url https://download.pytorch.org/whl/cu128\npip install f5-tts"
+      }
+    ],
+    "problems": [
+      {
+        "what": "Words from your recording turn up in the result",
+        "fix": "The model guesses the length from the recording. Write down exactly what the recording says with --ref_text, and end the recording with a short silence.",
+        "source": "https://github.com/SWivid/F5-TTS/issues/85"
+      },
+      {
+        "what": "You prefer buttons to commands",
+        "fix": "Type f5-tts_infer-gradio. It opens a page in your browser, on your own computer.",
+        "source": "https://github.com/SWivid/F5-TTS"
+      }
+    ],
+    "limits": [
+      "The ready model may not be used for paid work.",
+      "English and Chinese. For other languages there are versions made by other people, each with its own terms.",
+      "It always needs a recording to copy. Use only a voice you have permission for."
+    ],
+    "updated": "2026-12-24"
+  },
+  "orpheus-tts": {
+    "title": "Orpheus TTS: voices, laughs and sighs, and how to run it",
+    "description": "Hear four Orpheus voices, see the eight names and the tags for laughing and sighing, and run it with or without a graphics card. With known faults and their fixes.",
+    "answer": "Orpheus is an English speech model by Canopy Labs with eight ready voices. You can write <laugh>, <sigh> or <gasp> into the text and it does it. The usual way needs an NVIDIA card and a Hugging Face account; there is a smaller way that runs without a card.",
+    "setup": [
+      {
+        "system": "Mac",
+        "ran": false,
+        "note": "This way needs no graphics card and no account.",
+        "code": "python3.12 -m venv venv\nsource venv/bin/activate\npip install orpheus-cpp scipy\npip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/metal"
+      },
+      {
+        "system": "Windows",
+        "ran": false,
+        "note": "This way needs no graphics card and no account.",
+        "code": "py -3.12 -m venv venv\nvenv\\Scripts\\activate\npip install orpheus-cpp scipy\npip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu"
+      },
+      {
+        "system": "Linux",
+        "ran": false,
+        "note": "The full version, for an NVIDIA card. The weights ask you to sign in at Hugging Face and share your contact details.",
+        "code": "python3 -m venv venv\nsource venv/bin/activate\npip install orpheus-speech"
+      }
+    ],
+    "problems": [
+      {
+        "what": "It skips words",
+        "fix": "Users see this with the fast engine (vLLM) and less with the slower Transformers way. Make shorter pieces and check important texts.",
+        "source": "https://github.com/canopyai/Orpheus-TTS/issues/251"
+      },
+      {
+        "what": "The full version does not start after installing",
+        "fix": "The publisher suggests an older engine: pip install vllm==0.7.3 after the first install.",
+        "source": "https://github.com/canopyai/Orpheus-TTS"
+      }
+    ],
+    "voices_note": "These are the publisher's own voices for English. The tags are <laugh>, <chuckle>, <sigh>, <cough>, <sniffle>, <groan>, <yawn> and <gasp>.",
+    "voices": [
+      {
+        "name": "Women",
+        "about": "tara, leah, jess, mia, zoe"
+      },
+      {
+        "name": "Men",
+        "about": "leo, dan, zac"
+      }
+    ],
+    "limits": [
+      "Its terms mix Apache 2.0 with those of Meta's Llama, on which it is built. Read the paid-work note above.",
+      "Other languages are separate downloads that the publisher calls research versions.",
+      "The full version is heavy: it is built for a graphics card."
+    ],
+    "updated": "2026-12-24"
+  },
+  "dia": {
+    "title": "Dia TTS: two-speaker dialogue, how to write it and how to run it",
+    "description": "Dia 1.6B turns a script with two speakers into a conversation with laughs. How to write the script, install it on Mac, Windows and Linux, and what it cannot do.",
+    "answer": "Dia turns a short script with two speakers into one sound file, with laughs, coughs and sighs. You mark the speakers with [S1] and [S2]. It speaks English only and works best for 5 to 20 seconds at a time. Its maker has since released Dia2.",
+    "setup": [
+      {
+        "system": "Mac",
+        "ran": false,
+        "note": "The publisher has tested it on NVIDIA cards only. Others got it to run on Macs with a newer PyTorch.",
+        "code": "python3.12 -m venv venv\nsource venv/bin/activate\npip install git+https://github.com/nari-labs/dia.git"
+      },
+      {
+        "system": "Windows",
+        "ran": false,
+        "code": "py -3.12 -m venv venv\nvenv\\Scripts\\activate\npip install git+https://github.com/nari-labs/dia.git"
+      },
+      {
+        "system": "Linux",
+        "ran": false,
+        "code": "python3 -m venv venv\nsource venv/bin/activate\npip install git+https://github.com/nari-labs/dia.git"
+      }
+    ],
+    "problems": [
+      {
+        "what": "The speech is far too quick",
+        "fix": "The text is too long. Over about 20 seconds of speech Dia squeezes it. Split the script and make several files.",
+        "source": "https://github.com/nari-labs/dia/issues/35"
+      },
+      {
+        "what": "The voices are different every time",
+        "fix": "Dia has no fixed voices. Use the first good result as the recording to copy for the next pieces, with its text in front.",
+        "source": "https://github.com/nari-labs/dia/issues/35"
+      },
+      {
+        "what": "It stops with an error on a Mac",
+        "fix": "Users solved it with a newer PyTorch: pip install --upgrade torch torchaudio.",
+        "source": "https://github.com/nari-labs/dia/issues/129"
+      }
+    ],
+    "limits": [
+      "English only.",
+      "Under 5 seconds it sounds unnatural, over 20 seconds too fast, says the publisher.",
+      "The publisher names about 4.4 GB of graphics memory at half precision and 7.9 GB at full precision.",
+      "Always start with [S1] and take turns; two [S1] in a row confuse it."
+    ],
+    "updated": "2026-12-24"
+  },
+  "xtts-v2": {
+    "title": "XTTS v2 (Coqui): the package that still works, languages and licence",
+    "description": "Coqui closed, but XTTS v2 still runs. The maintained package is coqui-tts. Commands for Mac, Windows and Linux, the 17 languages, and why it is not for paid work.",
+    "answer": "XTTS v2 copies a voice from a few seconds of recording and lets it speak 17 languages. The company behind it, Coqui, has closed. The old package TTS is no longer looked after; the Idiap research institute keeps a working version called coqui-tts. The model itself is for non-commercial use only.",
+    "setup": [
+      {
+        "system": "Mac",
+        "ran": false,
+        "code": "python3.12 -m venv venv\nsource venv/bin/activate\npip install torch torchaudio torchcodec\npip install coqui-tts"
+      },
+      {
+        "system": "Windows",
+        "ran": false,
+        "note": "For an NVIDIA card take the PyTorch line from pytorch.org.",
+        "code": "py -3.12 -m venv venv\nvenv\\Scripts\\activate\npip install torch torchaudio torchcodec\npip install coqui-tts"
+      },
+      {
+        "system": "Linux",
+        "ran": false,
+        "note": "The maintainers test it on Ubuntu 24.04.",
+        "code": "python3.12 -m venv venv\nsource venv/bin/activate\npip install torch torchaudio torchcodec\npip install coqui-tts"
+      }
+    ],
+    "problems": [
+      {
+        "what": "pip install TTS fails or gives errors on a new Python",
+        "fix": "That is the old package. Install coqui-tts instead; the code stays the same. It needs Python 3.11 or newer.",
+        "source": "https://github.com/idiap/coqui-ai-TTS"
+      },
+      {
+        "what": "It stops and asks a question at the first start",
+        "fix": "It asks you to accept Coqui's licence, which allows non-commercial use only. This is why we have not run it ourselves.",
+        "source": "https://huggingface.co/coqui/XTTS-v2"
+      },
+      {
+        "what": "Errors that name “transformers”",
+        "fix": "A newer version of that helper package broke it several times. Update coqui-tts; it asks for versions that fit.",
+        "source": "https://github.com/idiap/coqui-ai-TTS/issues/496"
+      }
+    ],
+    "voices_note": "XTTS v2 speaks in the voice of your recording. These are the languages it can speak in it.",
+    "voices": [
+      {
+        "name": "17 languages",
+        "about": "English, Spanish, French, German, Italian, Portuguese, Polish, Turkish, Russian, Dutch, Czech, Arabic, Chinese, Japanese, Hungarian, Korean, Hindi"
+      }
+    ],
+    "limits": [
+      "Not for paid work. Coqui once sold licences; the company is gone.",
+      "Nobody develops the model any further, only the program around it."
+    ],
+    "updated": "2026-12-24"
+  },
+  "fish-speech": {
+    "title": "Fish Speech: which version is which, licence and setup",
+    "description": "Fish Speech 1.5, S2 Pro and Drama 3 explained: what each may be used for, where the official setup is, and sample recordings of version 1.5.",
+    "answer": "Fish Speech copies a voice from a short recording. The name covers several releases with different terms: 1.5, which you hear on this page, then S2 Pro and Drama 3. Fish Audio's open models are free for research and private use; for paid work you need a licence from the company.",
+    "setup": [
+      {
+        "system": "Linux",
+        "ran": false,
+        "note": "Fish Audio's own instructions install the newest release, not 1.5. They are made for a graphics card.",
+        "code": "git clone https://github.com/fishaudio/fish-speech.git\ncd fish-speech\n# Then follow https://speech.fish.audio/install/"
+      }
+    ],
+    "problems": [
+      {
+        "what": "pip install fish-speech gives you something else",
+        "fix": "That package is not from Fish Audio. Take the program from their GitHub page.",
+        "source": "https://github.com/fishaudio/fish-speech"
+      },
+      {
+        "what": "You want to use it in a product",
+        "fix": "The free weights do not allow that. Ask Fish Audio for a licence, or pick a model from our list for paid work.",
+        "source": "https://github.com/fishaudio/fish-speech/blob/main/LICENSE"
+      }
+    ],
+    "limits": [
+      "The open weights are not for paid work.",
+      "Our recordings are of version 1.5. We have none of S2 Pro or Drama 3.",
+      "It is not made for computers without a graphics card."
+    ],
+    "updated": "2026-12-24"
+  },
+  "kittentts": {
+    "title": "Kitten TTS: the 25 MB model, its voices and how to install it",
+    "description": "Kitten TTS runs on any computer without a graphics card. The right package is kittenml. Commands we ran, the eight voices, sizes and the difference to Kitten TTS 2.",
+    "answer": "Kitten TTS is a family of very small English speech models: 25 to 80 MB, eight ready voices, no graphics card. The newer Kitten TTS 2 is a separate release with more languages and voice copying, under different terms. Both come in one package, kittenml.",
+    "setup": [
+      {
+        "system": "Mac",
+        "ran": true,
+        "code": "python3.12 -m venv venv\nsource venv/bin/activate\npip install kittenml"
+      },
+      {
+        "system": "Windows",
+        "ran": false,
+        "note": "If it misses a Visual C++ file, install Microsoft's free Visual C++ runtime.",
+        "code": "py -3.12 -m venv venv\nvenv\\Scripts\\activate\npip install kittenml"
+      },
+      {
+        "system": "Linux",
+        "ran": false,
+        "code": "python3.12 -m venv venv\nsource venv/bin/activate\npip install kittenml"
+      }
+    ],
+    "problems": [
+      {
+        "what": "pip install kittentts gives you something else",
+        "fix": "The publisher's package is called kittenml. The one named kittentts is not theirs.",
+        "source": "https://pypi.org/project/kittenml/"
+      },
+      {
+        "what": "The last word is missing",
+        "fix": "Early versions cut the end. Close the text with a full stop, and use a current version.",
+        "source": "https://github.com/KittenML/KittenTTS/issues/66"
+      },
+      {
+        "what": "The install is much bigger than 25 MB",
+        "fix": "The package also brings PyTorch for Kitten TTS 2. The publisher describes how to leave it out.",
+        "source": "https://github.com/KittenML/KittenTTS/blob/main/docs/onnx-models.md"
+      }
+    ],
+    "voices": [
+      {
+        "name": "Women",
+        "about": "English.",
+        "hear": [
+          {
+            "name": "Bella",
+            "src": "/samples/kittentts/voices/bella.wav"
+          },
+          {
+            "name": "Luna",
+            "src": "/samples/kittentts/voices/luna.wav"
+          },
+          {
+            "name": "Rosie",
+            "src": "/samples/kittentts/voices/rosie.wav"
+          },
+          {
+            "name": "Kiki",
+            "src": "/samples/kittentts/voices/kiki.wav"
+          }
+        ]
+      },
+      {
+        "name": "Men",
+        "about": "English.",
+        "hear": [
+          {
+            "name": "Jasper",
+            "src": "/samples/kittentts/voices/jasper.wav"
+          },
+          {
+            "name": "Bruno",
+            "src": "/samples/kittentts/voices/bruno.wav"
+          },
+          {
+            "name": "Hugo",
+            "src": "/samples/kittentts/voices/hugo.wav"
+          },
+          {
+            "name": "Leo",
+            "src": "/samples/kittentts/voices/leo.wav"
+          }
+        ]
+      }
+    ],
+    "limits": [
+      "English only. Kitten TTS 2 speaks more languages.",
+      "It cannot copy a voice; Kitten TTS 2 can.",
+      "Feelings cannot be set. You can change the speed."
+    ],
+    "updated": "2026-12-24",
+    "voices_note": "All eight voices of Kitten TTS Mini 0.8, read by our own Mac."
+  }
+}

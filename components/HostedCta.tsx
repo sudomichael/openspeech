@@ -38,8 +38,7 @@ export default function HostedCta({
         {narration ? "Create a paid voiceover →" : `Use ${modelName ?? "this model"} in the paid studio →`}
       </TrackedLink>
       <p className="text-xs text-fg-muted mt-3">
-        Prepaid credits from $5 · No free generation allowance · Model-specific
-        limits.
+        {narration ? "Your first sentence is free on a computer · Prepaid credits from $5" : "Prepaid credits from $5 · No free generation allowance · Model-specific limits."}
       </p>
       <details className="border-t border-highlight/20 mt-5 pt-4">
         <summary className="cursor-pointer text-sm font-medium">

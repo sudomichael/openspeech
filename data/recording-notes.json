@@ -66,5 +66,37 @@
   "/samples/moss-tts-nano/default/emotional.wav": {
     "label": "extra words",
     "heard": "I can't believe you actually did it. This is incredible. These incredible"
+  },
+  "/samples/sanotts/heart-nano/numbers.wav": {
+    "label": "misread",
+    "heard": "On March 14, 2025, the team raised $4.02 million at a 38% margin."
+  },
+  "/samples/chotu-tts/af_heart/numbers.wav": {
+    "label": "misread",
+    "heard": "On March 14, 2025, the team raised $4.02 million at a 38% margin."
+  },
+  "/samples/chotu-tts/am_fenrir/numbers.wav": {
+    "label": "misread",
+    "heard": "On March 14, 2025, the team raised $4.02 million at a 38% margin."
+  },
+  "/samples/pivo/pi/numbers.wav": {
+    "label": "misread",
+    "heard": "On March 14, 2025, the team raised four dollars and 20 cents million at a 38% margin."
+  },
+  "/samples/pivo/vo/numbers.wav": {
+    "label": "misread",
+    "heard": "On March 14, 2025, the team raised four dollars and 20 cents million at a 38% margin."
+  },
+  "/samples/velvetvoice/azelma/numbers.wav": {
+    "label": "misread",
+    "heard": "On March 14, 2025, the team raised $42 million at a 38% margin"
+  },
+  "/samples/speecht5/default/numbers.wav": {
+    "label": "misread",
+    "heard": "Unmarch the team raised million at a margin"
+  },
+  "/samples/nara-mini/shoon/numbers.wav": {
+    "label": "misread",
+    "heard": "(speaking in foreign language)"
   }
 }

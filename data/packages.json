@@ -1,484 +1,532 @@
 {
- "about": "Every package name we tell people to install: the official page that names it, and its owners on PyPI on 2026-12-24. A name that is not here fails the tests. scripts/catalog/packages.mjs compares the owners.",
- "packages": {
-  "kokoro": {
-   "named_by": "https://github.com/hexgrad/kokoro",
-   "owners": [
-    "hexgrad"
-   ],
-   "organization": null
-  },
-  "soundfile": {
-   "named_by": "https://github.com/bastibe/python-soundfile",
-   "owners": [
-    "bastibe"
-   ],
-   "organization": null
-  },
-  "chatterbox-tts": {
-   "named_by": "https://github.com/resemble-ai/chatterbox",
-   "owners": [],
-   "organization": "resemble-ai"
-  },
-  "TTS": {
-   "named_by": "https://github.com/coqui-ai/TTS",
-   "owners": [
-    "coqui",
-    "erogol"
-   ],
-   "organization": null
-  },
-  "piper-tts": {
-   "named_by": "https://github.com/OHF-Voice/piper1-gpl",
-   "owners": [
-    "balloob",
-    "synesthesiam"
-   ],
-   "organization": null
-  },
-  "f5-tts": {
-   "named_by": "https://github.com/SWivid/F5-TTS",
-   "owners": [
-    "SWivid",
-    "mrfakename"
-   ],
-   "organization": null
-  },
-  "qwen-tts": {
-   "named_by": "https://github.com/QwenLM/Qwen3-TTS",
-   "owners": [
-    "bakerbunker"
-   ],
-   "organization": null
-  },
-  "orpheus-speech": {
-   "named_by": "https://github.com/canopyai/Orpheus-TTS",
-   "owners": [
-    "canopylabs"
-   ],
-   "organization": null
-  },
-  "kittenml": {
-   "named_by": "https://huggingface.co/KittenML/kitten-tts-2",
-   "owners": [
-    "stellonlabs"
-   ],
-   "organization": null
-  },
-  "whisperspeech": {
-   "named_by": "https://github.com/WhisperSpeech/WhisperSpeech",
-   "owners": [
-    "AI_for_Lawyers",
-    "jpcl"
-   ],
-   "organization": null
-  },
-  "moshi": {
-   "named_by": "https://github.com/kyutai-labs/delayed-streams-modeling",
-   "owners": [
-    "adefossez",
-    "gabrieldemarmiesse",
-    "laurent.m"
-   ],
-   "organization": null
-  },
-  "pocket-tts": {
-   "named_by": "https://github.com/kyutai-labs/pocket-tts",
-   "owners": [
-    "gabrieldemarmiesse",
-    "rfbr"
-   ],
-   "organization": null
-  },
-  "omnivoice": {
-   "named_by": "https://github.com/k2-fsa/OmniVoice",
-   "owners": [
-    "zhu-han"
-   ],
-   "organization": null
-  },
-  "hume-tada": {
-   "named_by": "https://github.com/HumeAI/tada",
-   "owners": [
-    "humepypi",
-    "sharathrao"
-   ],
-   "organization": null
-  },
-  "voxcpm": {
-   "named_by": "https://github.com/OpenBMB/VoxCPM",
-   "owners": [
-    "a710128"
-   ],
-   "organization": null
-  },
-  "soprano-tts": {
-   "named_by": "https://github.com/ekwek1/soprano",
-   "owners": [
-    "ekwek"
-   ],
-   "organization": null
-  },
-  "huggingface_hub": {
-   "named_by": "https://github.com/huggingface/huggingface_hub",
-   "owners": [
-    "Wauplin",
-    "celinah",
-    "chaumond",
-    "lysandre",
-    "xcid"
-   ],
-   "organization": null
-  },
-  "vllm": {
-   "named_by": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603",
-   "owners": [
-    "wskwon",
-    "youkaichao",
-    "zhuohan123"
-   ],
-   "organization": "vllm"
-  },
-  "vllm-omni": {
-   "named_by": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603",
-   "owners": [
-    "khluu000",
-    "rogerwyf"
-   ],
-   "organization": "vllm"
-  },
-  "supertonic": {
-   "named_by": "https://huggingface.co/Supertone/supertonic-3",
-   "owners": [
-    "ato_sup"
-   ],
-   "organization": "Supertone"
-  },
-  "ptts": {
-   "named_by": "https://huggingface.co/gradium/phonon-31m-en",
-   "owners": [
-    "laurent.m"
-   ],
-   "organization": null
-  },
-  "vieneu": {
-   "named_by": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
-   "owners": [
-    "pnnbao"
-   ],
-   "organization": null
-  },
-  "ema-lightning": {
-   "named_by": "https://huggingface.co/canberkkkkkk/ema-lightning",
-   "owners": [
-    "canberk7"
-   ],
-   "organization": null
-  },
-  "sanotts": {
-   "named_by": "https://huggingface.co/ampixa/sanoTTS",
-   "owners": [
-    "voidash"
-   ],
-   "organization": null
-  },
-  "zyphra-textnorm": {
-   "named_by": "https://huggingface.co/Zyphra/ZONOS3-Mini",
-   "owners": [
-    "Ryu1845"
-   ],
-   "organization": null
-  },
-  "kaldialign": {
-   "named_by": "https://huggingface.co/nvidia/magpie_tts_multilingual_357m",
-   "owners": [
-    "pzelasko"
-   ],
-   "organization": null
-  },
-  "torch": {
-   "named_by": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
-   "owners": [
-    "atalman",
-    "malfet",
-    "seemethere",
-    "soumith"
-   ],
-   "organization": "meta-platforms"
-  },
-  "torchaudio": {
-   "named_by": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
-   "owners": [
-    "atalman",
-    "cpuhrsch",
-    "ezyang",
-    "malfet",
-    "seemethere",
-    "soumith"
-   ],
-   "organization": null
-  },
-  "transformers": {
-   "named_by": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
-   "owners": [
-    "ArthurZucker",
-    "Cyril123456789",
-    "Thomwolf",
-    "lysandre",
-    "vasqu",
-    "xcid"
-   ],
-   "organization": null
-  },
-  "safetensors": {
-   "named_by": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
-   "owners": [
-    "McPotato",
-    "danieldk"
-   ],
-   "organization": null
-  },
-  "uv": {
-   "named_by": "https://huggingface.co/IndexTeam/IndexTTS-2.5",
-   "owners": [
-    "astral-bot",
-    "crmarsh",
-    "sarasklenka",
-    "zanie"
-   ],
-   "organization": null
-  },
-  "chotu-tts": {
-   "named_by": "https://huggingface.co/KingNish/Chotu-TTS-v0.3",
-   "owners": [
-    "KingNish"
-   ],
-   "organization": null
-  },
-  "voxtream": {
-   "named_by": "https://huggingface.co/herimor/voxtream3",
-   "owners": [
-    "herimor"
-   ],
-   "organization": null
-  },
-  "antalia-mini": {
-   "named_by": "https://huggingface.co/cloud0day3/antalia-mini",
-   "owners": [
-    "sezginsaygili"
-   ],
-   "organization": null
-  },
-  "pokka-tts": {
-   "named_by": "https://huggingface.co/bgub/pokka",
-   "owners": [
-    "nebrelbug"
-   ],
-   "organization": null
-  },
-  "wilga": {
-   "named_by": "https://huggingface.co/lion-ai/wilga",
-   "owners": [
-    "TheLion.AI"
-   ],
-   "organization": null
-  },
-  "numpy": {
-   "named_by": "https://huggingface.co/LoyalAI/Underdog-Woof",
-   "owners": [
-    "charlesr.harris",
-    "mattip",
-    "rgommers"
-   ],
-   "organization": "numpy"
-  },
-  "onnxruntime": {
-   "named_by": "https://huggingface.co/oddadmix/tiny-voca-arabic-v2.1",
-   "owners": [
-    "microsoft"
-   ],
-   "organization": null
-  },
-  "tqdm": {
-   "named_by": "https://huggingface.co/oddadmix/tiny-voca-arabic-v2.1",
-   "owners": [
-    "casper.dcl",
-    "tqdm"
-   ],
-   "organization": null
-  },
-  "huggingface-hub": {
-   "named_by": "https://huggingface.co/owensong/Inflect-Mini-v3",
-   "owners": [
-    "Wauplin",
-    "celinah",
-    "chaumond",
-    "lysandre",
-    "xcid"
-   ],
-   "organization": null
-  },
-  "sentencepiece": {
-   "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
-   "owners": [
-    "taku910"
-   ],
-   "organization": null
-  },
-  "misaki": {
-   "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
-   "owners": [
-    "hexgrad"
-   ],
-   "organization": null
-  },
-  "espeakng-loader": {
-   "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
-   "owners": [
-    "thewh1teagle"
-   ],
-   "organization": null
-  },
-  "phonemizer-fork": {
-   "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
-   "owners": [
-    "thewh1teagle"
-   ],
-   "organization": null
-  },
-  "spacy": {
-   "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
-   "owners": [
-    "explosion",
-    "honnibal",
-    "inesmontani"
-   ],
-   "organization": null
-  },
-  "num2words": {
-   "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
-   "owners": [
-    "erozqba",
-    "mrodriguezg",
-    "sfl"
-   ],
-   "organization": null
-  },
-  "outetts": {
-   "named_by": "https://huggingface.co/saheedniyi/YarnGPT2",
-   "owners": [
-    "outeai"
-   ],
-   "organization": null
-  },
-  "uroman": {
-   "named_by": "https://huggingface.co/saheedniyi/YarnGPT2",
-   "owners": [
-    "uhermjakob"
-   ],
-   "organization": null
-  },
-  "tortoise-tts": {
-   "named_by": "https://huggingface.co/jbetker/tortoise-tts-v2",
-   "owners": [
-    "manmay-nakhashi"
-   ],
-   "organization": null
-  },
-  "datasets": {
-   "named_by": "https://huggingface.co/microsoft/speecht5_tts",
-   "owners": [
-    "Thomwolf",
-    "albertvillanova",
-    "lhoestq",
-    "lysandre"
-   ],
-   "organization": null
-  },
-  "snac": {
-   "named_by": "https://huggingface.co/maya-research/Veena",
-   "owners": [
-    "hubert.siuzdak"
-   ],
-   "organization": null
-  },
-  "bitsandbytes": {
-   "named_by": "https://huggingface.co/maya-research/Veena",
-   "owners": [
-    "Titus-von-Koeller",
-    "timdettmers"
-   ],
-   "organization": null
-  },
-  "accelerate": {
-   "named_by": "https://huggingface.co/facebook/mms-tts-eng",
-   "owners": [
-    "Thomwolf",
-    "lysandre",
-    "muellerzr",
-    "sunmarc"
-   ],
-   "organization": null
-  },
-  "scipy": {
-   "named_by": "https://huggingface.co/facebook/mms-tts-eng",
-   "owners": [
-    "matthew.brett",
-    "pv",
-    "rgommers",
-    "rkern",
-    "treddy"
-   ],
-   "organization": "scipy"
-  },
-  "kani-tts-2": {
-   "named_by": "https://huggingface.co/nineninesix/kani-tts-2-en",
-   "owners": [
-    "Simon_lob"
-   ],
-   "organization": null
-  },
-  "silma-tts": {
-   "named_by": "https://huggingface.co/silma-ai/silma-tts",
-   "owners": [
-    "silma-ai"
-   ],
-   "organization": null
-  },
-  "zerotts": {
-   "named_by": "https://huggingface.co/zeroweight-ai/ZeroTTS",
-   "owners": [
-    "zeroweightai"
-   ],
-   "organization": null
-  },
-  "librosa": {
-   "named_by": "https://huggingface.co/CAMB-AI/MARS5-TTS",
-   "owners": [
-    "Brian.McFee"
-   ],
-   "organization": null
-  },
-  "vocos": {
-   "named_by": "https://huggingface.co/CAMB-AI/MARS5-TTS",
-   "owners": [
-    "hubert.siuzdak"
-   ],
-   "organization": null
-  },
-  "encodec": {
-   "named_by": "https://huggingface.co/CAMB-AI/MARS5-TTS",
-   "owners": [
-    "adefossez"
-   ],
-   "organization": null
-  },
-  "regex": {
-   "named_by": "https://huggingface.co/CAMB-AI/MARS5-TTS",
-   "owners": [
-    "mrabarnett"
-   ],
-   "organization": null
+  "about": "Every package name we tell people to install: the official page that names it, and its owners on PyPI on 2026-12-24. A name that is not here fails the tests. scripts/catalog/packages.mjs compares the owners.",
+  "packages": {
+    "kokoro": {
+      "named_by": "https://github.com/hexgrad/kokoro",
+      "owners": [
+        "hexgrad"
+      ],
+      "organization": null
+    },
+    "soundfile": {
+      "named_by": "https://github.com/bastibe/python-soundfile",
+      "owners": [
+        "bastibe"
+      ],
+      "organization": null
+    },
+    "chatterbox-tts": {
+      "named_by": "https://github.com/resemble-ai/chatterbox",
+      "owners": [],
+      "organization": "resemble-ai"
+    },
+    "piper-tts": {
+      "named_by": "https://github.com/OHF-Voice/piper1-gpl",
+      "owners": [
+        "balloob",
+        "synesthesiam"
+      ],
+      "organization": null
+    },
+    "f5-tts": {
+      "named_by": "https://github.com/SWivid/F5-TTS",
+      "owners": [
+        "SWivid",
+        "mrfakename"
+      ],
+      "organization": null
+    },
+    "qwen-tts": {
+      "named_by": "https://github.com/QwenLM/Qwen3-TTS",
+      "owners": [
+        "bakerbunker"
+      ],
+      "organization": null
+    },
+    "orpheus-speech": {
+      "named_by": "https://github.com/canopyai/Orpheus-TTS",
+      "owners": [
+        "canopylabs"
+      ],
+      "organization": null
+    },
+    "kittenml": {
+      "named_by": "https://huggingface.co/KittenML/kitten-tts-2",
+      "owners": [
+        "stellonlabs"
+      ],
+      "organization": null
+    },
+    "whisperspeech": {
+      "named_by": "https://github.com/WhisperSpeech/WhisperSpeech",
+      "owners": [
+        "AI_for_Lawyers",
+        "jpcl"
+      ],
+      "organization": null
+    },
+    "moshi": {
+      "named_by": "https://github.com/kyutai-labs/delayed-streams-modeling",
+      "owners": [
+        "adefossez",
+        "gabrieldemarmiesse",
+        "laurent.m"
+      ],
+      "organization": null
+    },
+    "pocket-tts": {
+      "named_by": "https://github.com/kyutai-labs/pocket-tts",
+      "owners": [
+        "gabrieldemarmiesse",
+        "rfbr"
+      ],
+      "organization": null
+    },
+    "omnivoice": {
+      "named_by": "https://github.com/k2-fsa/OmniVoice",
+      "owners": [
+        "zhu-han"
+      ],
+      "organization": null
+    },
+    "hume-tada": {
+      "named_by": "https://github.com/HumeAI/tada",
+      "owners": [
+        "humepypi",
+        "sharathrao"
+      ],
+      "organization": null
+    },
+    "voxcpm": {
+      "named_by": "https://github.com/OpenBMB/VoxCPM",
+      "owners": [
+        "a710128"
+      ],
+      "organization": null
+    },
+    "soprano-tts": {
+      "named_by": "https://github.com/ekwek1/soprano",
+      "owners": [
+        "ekwek"
+      ],
+      "organization": null
+    },
+    "huggingface_hub": {
+      "named_by": "https://github.com/huggingface/huggingface_hub",
+      "owners": [
+        "Wauplin",
+        "celinah",
+        "chaumond",
+        "lysandre",
+        "xcid"
+      ],
+      "organization": null
+    },
+    "vllm": {
+      "named_by": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603",
+      "owners": [
+        "wskwon",
+        "youkaichao",
+        "zhuohan123"
+      ],
+      "organization": "vllm"
+    },
+    "vllm-omni": {
+      "named_by": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603",
+      "owners": [
+        "khluu000",
+        "rogerwyf"
+      ],
+      "organization": "vllm"
+    },
+    "supertonic": {
+      "named_by": "https://huggingface.co/Supertone/supertonic-3",
+      "owners": [
+        "ato_sup"
+      ],
+      "organization": "Supertone"
+    },
+    "ptts": {
+      "named_by": "https://huggingface.co/gradium/phonon-31m-en",
+      "owners": [
+        "laurent.m"
+      ],
+      "organization": null
+    },
+    "vieneu": {
+      "named_by": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "owners": [
+        "pnnbao"
+      ],
+      "organization": null
+    },
+    "ema-lightning": {
+      "named_by": "https://huggingface.co/canberkkkkkk/ema-lightning",
+      "owners": [
+        "canberk7"
+      ],
+      "organization": null
+    },
+    "sanotts": {
+      "named_by": "https://huggingface.co/ampixa/sanoTTS",
+      "owners": [
+        "voidash"
+      ],
+      "organization": null
+    },
+    "zyphra-textnorm": {
+      "named_by": "https://huggingface.co/Zyphra/ZONOS3-Mini",
+      "owners": [
+        "Ryu1845"
+      ],
+      "organization": null
+    },
+    "kaldialign": {
+      "named_by": "https://huggingface.co/nvidia/magpie_tts_multilingual_357m",
+      "owners": [
+        "pzelasko"
+      ],
+      "organization": null
+    },
+    "torch": {
+      "named_by": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
+      "owners": [
+        "atalman",
+        "malfet",
+        "seemethere",
+        "soumith"
+      ],
+      "organization": "meta-platforms"
+    },
+    "torchaudio": {
+      "named_by": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
+      "owners": [
+        "atalman",
+        "cpuhrsch",
+        "ezyang",
+        "malfet",
+        "seemethere",
+        "soumith"
+      ],
+      "organization": null
+    },
+    "transformers": {
+      "named_by": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
+      "owners": [
+        "ArthurZucker",
+        "Cyril123456789",
+        "Thomwolf",
+        "lysandre",
+        "vasqu",
+        "xcid"
+      ],
+      "organization": null
+    },
+    "safetensors": {
+      "named_by": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
+      "owners": [
+        "McPotato",
+        "danieldk"
+      ],
+      "organization": null
+    },
+    "uv": {
+      "named_by": "https://huggingface.co/IndexTeam/IndexTTS-2.5",
+      "owners": [
+        "astral-bot",
+        "crmarsh",
+        "sarasklenka",
+        "zanie"
+      ],
+      "organization": null
+    },
+    "chotu-tts": {
+      "named_by": "https://huggingface.co/KingNish/Chotu-TTS-v0.3",
+      "owners": [
+        "KingNish"
+      ],
+      "organization": null
+    },
+    "voxtream": {
+      "named_by": "https://huggingface.co/herimor/voxtream3",
+      "owners": [
+        "herimor"
+      ],
+      "organization": null
+    },
+    "antalia-mini": {
+      "named_by": "https://huggingface.co/cloud0day3/antalia-mini",
+      "owners": [
+        "sezginsaygili"
+      ],
+      "organization": null
+    },
+    "pokka-tts": {
+      "named_by": "https://huggingface.co/bgub/pokka",
+      "owners": [
+        "nebrelbug"
+      ],
+      "organization": null
+    },
+    "wilga": {
+      "named_by": "https://huggingface.co/lion-ai/wilga",
+      "owners": [
+        "TheLion.AI"
+      ],
+      "organization": null
+    },
+    "numpy": {
+      "named_by": "https://huggingface.co/LoyalAI/Underdog-Woof",
+      "owners": [
+        "charlesr.harris",
+        "mattip",
+        "rgommers"
+      ],
+      "organization": "numpy"
+    },
+    "onnxruntime": {
+      "named_by": "https://huggingface.co/oddadmix/tiny-voca-arabic-v2.1",
+      "owners": [
+        "microsoft"
+      ],
+      "organization": null
+    },
+    "tqdm": {
+      "named_by": "https://huggingface.co/oddadmix/tiny-voca-arabic-v2.1",
+      "owners": [
+        "casper.dcl",
+        "tqdm"
+      ],
+      "organization": null
+    },
+    "huggingface-hub": {
+      "named_by": "https://huggingface.co/owensong/Inflect-Mini-v3",
+      "owners": [
+        "Wauplin",
+        "celinah",
+        "chaumond",
+        "lysandre",
+        "xcid"
+      ],
+      "organization": null
+    },
+    "sentencepiece": {
+      "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
+      "owners": [
+        "taku910"
+      ],
+      "organization": null
+    },
+    "misaki": {
+      "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
+      "owners": [
+        "hexgrad"
+      ],
+      "organization": null
+    },
+    "espeakng-loader": {
+      "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
+      "owners": [
+        "thewh1teagle"
+      ],
+      "organization": null
+    },
+    "phonemizer-fork": {
+      "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
+      "owners": [
+        "thewh1teagle"
+      ],
+      "organization": null
+    },
+    "spacy": {
+      "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
+      "owners": [
+        "explosion",
+        "honnibal",
+        "inesmontani"
+      ],
+      "organization": null
+    },
+    "num2words": {
+      "named_by": "https://huggingface.co/Oomni/mithi-v2-flash",
+      "owners": [
+        "erozqba",
+        "mrodriguezg",
+        "sfl"
+      ],
+      "organization": null
+    },
+    "outetts": {
+      "named_by": "https://huggingface.co/saheedniyi/YarnGPT2",
+      "owners": [
+        "outeai"
+      ],
+      "organization": null
+    },
+    "uroman": {
+      "named_by": "https://huggingface.co/saheedniyi/YarnGPT2",
+      "owners": [
+        "uhermjakob"
+      ],
+      "organization": null
+    },
+    "tortoise-tts": {
+      "named_by": "https://huggingface.co/jbetker/tortoise-tts-v2",
+      "owners": [
+        "manmay-nakhashi"
+      ],
+      "organization": null
+    },
+    "datasets": {
+      "named_by": "https://huggingface.co/microsoft/speecht5_tts",
+      "owners": [
+        "Thomwolf",
+        "albertvillanova",
+        "lhoestq",
+        "lysandre"
+      ],
+      "organization": null
+    },
+    "snac": {
+      "named_by": "https://huggingface.co/maya-research/Veena",
+      "owners": [
+        "hubert.siuzdak"
+      ],
+      "organization": null
+    },
+    "bitsandbytes": {
+      "named_by": "https://huggingface.co/maya-research/Veena",
+      "owners": [
+        "Titus-von-Koeller",
+        "timdettmers"
+      ],
+      "organization": null
+    },
+    "accelerate": {
+      "named_by": "https://huggingface.co/facebook/mms-tts-eng",
+      "owners": [
+        "Thomwolf",
+        "lysandre",
+        "muellerzr",
+        "sunmarc"
+      ],
+      "organization": null
+    },
+    "scipy": {
+      "named_by": "https://huggingface.co/facebook/mms-tts-eng",
+      "owners": [
+        "matthew.brett",
+        "pv",
+        "rgommers",
+        "rkern",
+        "treddy"
+      ],
+      "organization": "scipy"
+    },
+    "kani-tts-2": {
+      "named_by": "https://huggingface.co/nineninesix/kani-tts-2-en",
+      "owners": [
+        "Simon_lob"
+      ],
+      "organization": null
+    },
+    "silma-tts": {
+      "named_by": "https://huggingface.co/silma-ai/silma-tts",
+      "owners": [
+        "silma-ai"
+      ],
+      "organization": null
+    },
+    "zerotts": {
+      "named_by": "https://huggingface.co/zeroweight-ai/ZeroTTS",
+      "owners": [
+        "zeroweightai"
+      ],
+      "organization": null
+    },
+    "librosa": {
+      "named_by": "https://huggingface.co/CAMB-AI/MARS5-TTS",
+      "owners": [
+        "Brian.McFee"
+      ],
+      "organization": null
+    },
+    "vocos": {
+      "named_by": "https://huggingface.co/CAMB-AI/MARS5-TTS",
+      "owners": [
+        "hubert.siuzdak"
+      ],
+      "organization": null
+    },
+    "encodec": {
+      "named_by": "https://huggingface.co/CAMB-AI/MARS5-TTS",
+      "owners": [
+        "adefossez"
+      ],
+      "organization": null
+    },
+    "regex": {
+      "named_by": "https://huggingface.co/CAMB-AI/MARS5-TTS",
+      "owners": [
+        "mrabarnett"
+      ],
+      "organization": null
+    },
+    "setuptools": {
+      "named_by": "https://github.com/resemble-ai/chatterbox/issues/198",
+      "owners": [
+        "abravalheri",
+        "dstufft",
+        "jaraco"
+      ],
+      "organization": null
+    },
+    "coqui-tts": {
+      "named_by": "https://github.com/idiap/coqui-ai-TTS",
+      "owners": [
+        "eginhard"
+      ],
+      "organization": null
+    },
+    "torchcodec": {
+      "named_by": "https://github.com/idiap/coqui-ai-TTS",
+      "owners": [
+        "Dan-Flores",
+        "NicolasHug",
+        "ahmadsharif",
+        "scottas",
+        "soumith"
+      ],
+      "organization": null
+    },
+    "orpheus-cpp": {
+      "named_by": "https://github.com/canopyai/Orpheus-TTS/blob/main/additional_inference_options/no_gpu/README.md",
+      "owners": [
+        "freddyaboulton"
+      ],
+      "organization": null
+    },
+    "llama-cpp-python": {
+      "named_by": "https://github.com/canopyai/Orpheus-TTS/blob/main/additional_inference_options/no_gpu/README.md",
+      "owners": [
+        "abetlen"
+      ],
+      "organization": null
+    },
+    "flash-attn": {
+      "named_by": "https://github.com/QwenLM/Qwen3-TTS",
+      "owners": [
+        "tridao"
+      ],
+      "organization": null
+    },
+    "psutil": {
+      "named_by": "https://github.com/neonbjb/tortoise-tts",
+      "owners": [
+        "billiejoex",
+        "giampaolo.rodola"
+      ],
+      "organization": null
+    }
   }
- }
 }

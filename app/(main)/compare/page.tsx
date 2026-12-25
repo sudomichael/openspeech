@@ -24,13 +24,8 @@ export default async function ComparePage({
     .map((id) => models.find((m) => m.id === id))
     .filter((m): m is NonNullable<typeof m> => !!m);
 
-  const RANK_ORDER: Record<string, number> = { gold: 0, silver: 1, bronze: 2 };
-  const defaultPicks = models
-    .filter((m) => m.editorial?.rank)
-    .sort(
-      (a, b) =>
-        RANK_ORDER[a.editorial?.rank ?? ""] - RANK_ORDER[b.editorial?.rank ?? ""]
-    );
+  // Three models people look for most and that we have recordings of. An example, not a ranking.
+  const defaultPicks = ["kokoro-82m", "chatterbox", "orpheus-tts"].map((id) => models.find((m) => m.id === id)).filter((m): m is NonNullable<typeof m> => !!m);
 
   const usingDefault = picked.length < 2;
   const toShow = usingDefault ? defaultPicks : picked;

@@ -20,7 +20,7 @@
     ],
     "voice_cloning": false,
     "streaming": true,
-    "realtime_factor": null,
+    "realtime_factor": 0.15,
     "install": "pip install kokoro soundfile \"torch<2.16\"",
     "category": "lightweight",
     "voices": [
@@ -114,12 +114,7 @@
       }
     ],
     "default_voice": "af_bella",
-    "editorial": {
-      "rank": "gold",
-      "pitch": "A compact starting point for preset-voice narration.",
-      "good_for": "CPU inference and short narration with preset voices."
-    },
-    "about": "Kokoro is an 82-million-parameter speech model with preset voices. Listen to the same three scripts across eight English voices below, or open the voice library for hosted settings, sample provenance and a direct studio link. CPU inference is supported; speed depends on your hardware and runtime.",
+    "about": "Kokoro is a small speech model that turns text into speech on an ordinary computer, without a graphics card. It comes with 54 ready voices in nine groups, from American English to Mandarin. It cannot copy a voice. You may use it for paid work.",
     "best_for": "Lightweight narration and app voices when preset voices are enough.",
     "limitations": "No voice cloning. Language and voice quality vary; test names, numbers, and longer passages.",
     "hardware_notes": "CPU inference is supported. Speed depends on processor, text length, and runtime; the old speed estimate is not a standardized benchmark.",
@@ -157,7 +152,12 @@
       "machine": "on a Mac with Apple chip (M3 Pro)",
       "minutes_to_first_sound": 3,
       "version": "Kokoro 0.9.4",
-      "note": "Python 3.12. The plain install stopped with an error on PyTorch 2.16, so the command below asks for an older PyTorch."
+      "story": {
+        "seconds": 4.5,
+        "audio_seconds": 30.1
+      },
+      "memory_gb": 2.6,
+      "note": "Python 3.12, on the processor. The plain install stopped with an error on PyTorch 2.16, so the command below asks for an older PyTorch."
     }
   },
   {
@@ -173,8 +173,8 @@
     ],
     "voice_cloning": true,
     "streaming": false,
-    "realtime_factor": 0.2,
-    "install": "pip install chatterbox-tts",
+    "realtime_factor": null,
+    "install": "pip install chatterbox-tts \"setuptools<81\"",
     "category": "flagship",
     "voices": [
       {
@@ -190,12 +190,7 @@
       }
     ],
     "default_voice": "default",
-    "editorial": {
-      "rank": "bronze",
-      "pitch": "Best voice cloning, MIT-licensed.",
-      "good_for": "An English voice-cloning baseline with MIT-licensed weights."
-    },
-    "about": "Chatterbox is Resemble AI's open-source TTS model — a 0.5B-parameter system with zero-shot voice cloning from a few seconds of reference audio and a unique emotion-exaggeration control. Outputs include Resemble's PerTh watermark.",
+    "about": "Chatterbox is a free speech model by Resemble AI that copies a voice from a short recording and lets you set how strongly it acts. There are four versions in one package: the original (English), Turbo (English, smaller), Nano (English, made for computers without a graphics card) and Multilingual (23 languages). You may use it for paid work.",
     "newer_model_id": "chatterbox-turbo",
     "sample_version": "Original English Chatterbox 500M",
     "best_for": "English voice cloning with controllable exaggeration.",
@@ -240,7 +235,7 @@
     },
     "publisher": "Resemble AI",
     "checked_on": "2026-12-24",
-    "quickstart": "import torchaudio as ta\nfrom chatterbox.tts import ChatterboxTTS\n\nmodel = ChatterboxTTS.from_pretrained(device=\"cuda\")  # or \"cpu\" / \"mps\"\nwav = model.generate(\"Hello from OpenSpeech.\")\nta.save(\"output.wav\", wav, model.sr)",
+    "quickstart": "import torch, torchaudio\nfrom chatterbox.tts import ChatterboxTTS\n\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\nmodel = ChatterboxTTS.from_pretrained(device=device)\nwav = model.generate(\"Hello from OpenSpeech.\")\ntorchaudio.save(\"output.wav\", wav, model.sr)\n\n# With your own recording (use only a voice you have permission to use):\n# wav = model.generate(\"Hello from OpenSpeech.\", audio_prompt_path=\"reference.wav\")",
     "not_run_reason": "Its download, about 3.2 GB, was too large for our first round of trials."
   },
   {
@@ -274,7 +269,7 @@
     "voice_cloning": true,
     "streaming": true,
     "realtime_factor": null,
-    "install": "pip install TTS",
+    "install": "pip install torch torchaudio torchcodec\npip install coqui-tts",
     "category": "voice-cloning",
     "voices": [
       {
@@ -290,11 +285,7 @@
       }
     ],
     "default_voice": "ref",
-    "editorial": {
-      "pitch": "The most-downloaded TTS on Hugging Face for a reason.",
-      "good_for": "17 languages, voice cloning from 6 seconds."
-    },
-    "about": "XTTS v2 is the flagship model of the Coqui TTS framework and one of the most widely used open voice-cloning models ever released. It clones a voice from a ~6-second sample and speaks 17 languages, with cross-language cloning — record in English, speak in Japanese. Coqui the company shut down, but the model is still widely downloaded.",
+    "about": "XTTS v2 copies a voice from a few seconds of recording and lets it speak 17 languages. The company behind it, Coqui, has closed. The old package TTS is no longer looked after; the Idiap research institute keeps a working version called coqui-tts. The model itself is for non-commercial use only.",
     "best_for": "Cross-language cloning from a short reference recording.",
     "limitations": "The weights use CPML with non-commercial restrictions. Review the model license before choosing it for a product.",
     "hardware_notes": "The catalog’s 6 GB figure is a rough historical estimate, not a measured minimum. CUDA is useful for practical inference; follow the maintained Coqui TTS instructions.",
@@ -321,7 +312,7 @@
         "url": "https://huggingface.co/coqui/XTTS-v2/raw/6c2b0d75eae4b7047358e3b6bd9325f857d43f77/LICENSE.txt"
       }
     ],
-    "quickstart": "# Use the Python environment described in the Coqui documentation.\n# Provide a clean reference clip that you have permission to use.\nfrom TTS.api import TTS\ntts = TTS(\"tts_models/multilingual/multi-dataset/xtts_v2\").to(\"cuda\")\ntts.tts_to_file(text=\"Hello from OpenSpeech.\",\n    speaker_wav=\"reference.wav\", language=\"en\", file_path=\"speech.wav\")",
+    "quickstart": "# reference.wav: a clean recording of a voice you have permission to use, 6 seconds or longer.\nimport torch\nfrom TTS.api import TTS\n\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\ntts = TTS(\"tts_models/multilingual/multi-dataset/xtts_v2\").to(device)\ntts.tts_to_file(text=\"Hello from OpenSpeech.\", speaker_wav=\"reference.wav\", language=\"en\", file_path=\"output.wav\")",
     "commercial_use": "noncommercial",
     "license_review": {
       "checked_at": "2026-09-20",
@@ -339,7 +330,8 @@
     },
     "publisher": "Coqui",
     "checked_on": "2026-12-24",
-    "not_run_reason": "Its package first asks you to accept Coqui’s license."
+    "not_run_reason": "Its package first asks you to accept Coqui’s license.",
+    "install_note": "Until December 24, 2026 this page named the package TTS. That one is no longer looked after; coqui-tts is the maintained version."
   },
   {
     "id": "fish-speech",
@@ -361,7 +353,7 @@
     ],
     "voice_cloning": true,
     "streaming": true,
-    "realtime_factor": 0.14,
+    "realtime_factor": null,
     "install": "git clone https://github.com/fishaudio/fish-speech.git\ncd fish-speech\n# Then follow https://speech.fish.audio/install/",
     "category": "flagship",
     "voices": [
@@ -378,10 +370,7 @@
       }
     ],
     "default_voice": "ref",
-    "editorial": {
-      "pitch": "Benchmarks above closed-source models on multilingual quality."
-    },
-    "about": "These recordings were generated with Fish Speech 1.5. Fish Audio S2 Pro is a separate release with different weights and licensing. Keep this page for comparing the original samples.",
+    "about": "Fish Speech copies a voice from a short recording. The name covers several releases with different terms: 1.5, which you hear on this page, then S2 Pro and Drama 3. Fish Audio's open models are free for research and private use; for paid work you need a licence from the company.",
     "sample_version": "Fish Speech 1.5 · ttsds/fishspeech_1_5",
     "newer_model_id": "fish-audio-s2-pro",
     "best_for": "Comparing earlier Fish Speech recordings with newer releases.",
@@ -423,42 +412,75 @@
   {
     "id": "piper",
     "name": "Piper",
-    "tagline": "Tiny, fast, runs offline on a Raspberry Pi",
+    "tagline": "Offline voices in 59 languages, runs on a Raspberry Pi",
     "repo_url": "https://github.com/OHF-Voice/piper1-gpl",
     "license": "GPL-3.0 engine; voice licenses vary",
     "params": "Voice-dependent",
     "vram_gb": 0,
     "languages": [
       "en",
-      "es",
+      "af",
+      "ar",
+      "bg",
+      "bn",
+      "ca",
+      "cs",
+      "cy",
+      "da",
       "de",
+      "el",
+      "es",
+      "et",
+      "eu",
+      "fa",
+      "fi",
       "fr",
+      "gu",
+      "he",
+      "hi",
+      "hu",
+      "hy",
+      "id",
+      "is",
       "it",
+      "ja",
+      "ka",
+      "kk",
+      "kn",
+      "ko",
+      "ku",
+      "lb",
+      "lt",
+      "lv",
+      "ml",
+      "mr",
+      "ne",
       "nl",
+      "no",
       "pl",
       "pt",
-      "ru",
-      "uk",
-      "zh",
-      "ar",
-      "cs",
-      "da",
-      "el",
-      "fi",
-      "hu",
-      "no",
-      "sv",
-      "tr",
-      "vi",
-      "ca",
       "ro",
+      "ru",
+      "si",
       "sk",
+      "sl",
+      "sq",
       "sr",
-      "sl"
+      "sv",
+      "sw",
+      "ta",
+      "te",
+      "th",
+      "tr",
+      "tt",
+      "uk",
+      "ur",
+      "vi",
+      "zh"
     ],
     "voice_cloning": false,
     "streaming": true,
-    "realtime_factor": null,
+    "realtime_factor": 0.05,
     "install": "pip install piper-tts",
     "category": "lightweight",
     "voices": [
@@ -475,8 +497,8 @@
       }
     ],
     "default_voice": "ljspeech",
-    "about": "Piper is the workhorse of local text-to-speech — built by the Rhasspy voice-assistant project to run in real time on devices as small as a Raspberry Pi. It offers a huge catalog of community voices across dozens of languages. Through the API you get the same dependable output without managing voice files or ONNX runtimes. The original MIT-licensed rhasspy/piper repo is archived; the actively maintained fork is OHF-Voice/piper1-gpl, licensed GPL-3.0.",
-    "sample_version": "Piper 1.8.0 · en_US-ljspeech-medium · local CPU",
+    "about": "Piper reads text aloud on your own computer, without internet and without a graphics card, even on a Raspberry Pi. Every voice is a separate small file; the official list has 190 voices in 59 languages. The old project rhasspy/piper is closed, and the work goes on as OHF-Voice/piper1-gpl.",
+    "sample_version": "Piper 1.9.2 · read by our own Mac",
     "sources": [
       {
         "label": "Recording source and voice attribution",
@@ -521,8 +543,14 @@
       "machine": "on a Mac with Apple chip (M3 Pro)",
       "minutes_to_first_sound": 1,
       "version": "Piper 1.9.2",
-      "note": "Python 3.12."
-    }
+      "story": {
+        "seconds": 1.6,
+        "audio_seconds": 31.6
+      },
+      "memory_gb": 0.4,
+      "note": "Python 3.12, on the processor. The voice file has 61 MB."
+    },
+    "best_for": "Reading aloud on small and old computers, without internet."
   },
   {
     "id": "bark",
@@ -549,7 +577,7 @@
     ],
     "voice_cloning": true,
     "streaming": false,
-    "realtime_factor": 1,
+    "realtime_factor": null,
     "install": "pip install git+https://github.com/suno-ai/bark.git",
     "category": "expressive",
     "voices": [
@@ -621,9 +649,6 @@
       }
     ],
     "default_voice": "en_speaker_6",
-    "editorial": {
-      "pitch": "The chaotic one — generates laughter, sighs, even music. Use with intention."
-    },
     "about": "Bark, from Suno, is a generative text-to-audio model rather than a plain TTS system. Beyond multilingual speech it produces laughter, sighs, crying, music, and background sounds from inline cues — so you give up precise control for creative range.",
     "hf_url": "https://huggingface.co/suno/bark",
     "commercial_use": "permissive",
@@ -671,7 +696,7 @@
     ],
     "voice_cloning": true,
     "streaming": false,
-    "realtime_factor": 0.15,
+    "realtime_factor": null,
     "install": "pip install f5-tts",
     "category": "voice-cloning",
     "voices": [
@@ -688,10 +713,7 @@
       }
     ],
     "default_voice": "ref",
-    "editorial": {
-      "pitch": "Fast, flow-matched voice cloning. Zero-shot from a short reference."
-    },
-    "about": "F5-TTS uses flow matching with a diffusion transformer to produce fluent, faithful zero-shot voice clones from a single short reference. The official pretrained weights are CC-BY-NC-4.0 (non-commercial); a community retrain called OpenF5-TTS is Apache-licensed for commercial use.",
+    "about": "F5-TTS copies a voice from one short recording and lets it say your text, in English or Chinese. The program is free for everything, but the ready model is for non-commercial use only. For paid work you would need another model or one you trained yourself.",
     "hf_url": "https://huggingface.co/SWivid/F5-TTS",
     "commercial_use": "noncommercial",
     "license_review": {
@@ -730,7 +752,8 @@
       "version": "F5-TTS 1.2.1",
       "note": "Python 3.11. Most of that time was the download."
     },
-    "quickstart": "# Speaks your text with the reference voice that comes with the package.\nf5-tts_infer-cli --gen_text \"Hello from OpenSpeech.\"\n\n# With your own reference recording (use only a voice you have permission to use):\nf5-tts_infer-cli --model F5TTS_v1_Base --ref_audio \"reference.wav\" --ref_text \"What the recording says.\" --gen_text \"Hello from OpenSpeech.\""
+    "quickstart": "# Speaks your text with the reference voice that comes with the package.\nf5-tts_infer-cli --gen_text \"Hello from OpenSpeech.\"\n\n# With your own reference recording (use only a voice you have permission to use):\nf5-tts_infer-cli --model F5TTS_v1_Base --ref_audio \"reference.wav\" --ref_text \"What the recording says.\" --gen_text \"Hello from OpenSpeech.\"",
+    "best_for": "Copying a voice from a short recording, for private use and research."
   },
   {
     "id": "parler-tts",
@@ -745,7 +768,7 @@
     ],
     "voice_cloning": false,
     "streaming": true,
-    "realtime_factor": 0.1,
+    "realtime_factor": null,
     "install": "pip install git+https://github.com/huggingface/parler-tts.git",
     "category": "controllable",
     "voices": [
@@ -853,7 +876,7 @@
     ],
     "voice_cloning": true,
     "streaming": true,
-    "realtime_factor": 0.4,
+    "realtime_factor": null,
     "install": "pip install git+https://github.com/nari-labs/dia.git",
     "category": "dialogue",
     "voices": [
@@ -882,10 +905,7 @@
     ],
     "samples_note": "Two recordings of Speaker 1 did not say their sentence, so we took them down.",
     "default_voice": "s2",
-    "editorial": {
-      "pitch": "Sounds like a podcast — two-speaker dialogue out of the box."
-    },
-    "about": "Dia generates full conversations directly from screenplay-style text — tag lines with [S1] and [S2] and it renders a natural two-voice dialogue in a single pass, complete with laughs, coughs, and throat-clears. It has 1.6B parameters. Nari Labs released Dia2 in November 2025.",
+    "about": "Dia turns a short script with two speakers into one sound file, with laughs, coughs and sighs. You mark the speakers with [S1] and [S2]. It speaks English only and works best for 5 to 20 seconds at a time. Its maker has since released Dia2.",
     "newer_model_id": "dia2-2b",
     "hf_url": "https://huggingface.co/nari-labs/Dia-1.6B",
     "commercial_use": "permissive",
@@ -918,7 +938,9 @@
     ],
     "publisher": "Nari Labs",
     "checked_on": "2026-12-24",
-    "not_run_reason": "The publisher has tested it on graphics cards only."
+    "not_run_reason": "The publisher has tested it on graphics cards only.",
+    "quickstart": "from dia.model import Dia\n\nmodel = Dia.from_pretrained(\"nari-labs/Dia-1.6B-0626\", compute_dtype=\"float16\")\naudio = model.generate(\"[S1] Hello from OpenSpeech. [S2] That was easy. (laughs)\")\nmodel.save_audio(\"output.mp3\", audio)",
+    "best_for": "Conversations between two speakers, with laughs and coughs."
   },
   {
     "id": "cosyvoice2",
@@ -939,7 +961,7 @@
     ],
     "voice_cloning": true,
     "streaming": true,
-    "realtime_factor": 0.15,
+    "realtime_factor": null,
     "install": "git clone --recursive https://github.com/QwenAudio/CosyVoice.git\ncd CosyVoice\n# Then follow the official installation and model-download guide.",
     "category": "realtime",
     "voices": [
@@ -1005,7 +1027,7 @@
     ],
     "voice_cloning": true,
     "streaming": true,
-    "realtime_factor": 0.2,
+    "realtime_factor": null,
     "install": "git clone https://github.com/index-tts/index-tts.git\ncd index-tts\nuv sync --all-extras",
     "category": "expressive",
     "voices": [
@@ -1085,7 +1107,7 @@
     ],
     "voice_cloning": true,
     "streaming": true,
-    "realtime_factor": 0.3,
+    "realtime_factor": null,
     "install": "# Microsoft removed the code of this model from its repository on 2025-09-05. The weights are still online:\npip install -U huggingface_hub\nhf download microsoft/VibeVoice-1.5B",
     "category": "long-form",
     "voices": [
@@ -1140,7 +1162,7 @@
   {
     "id": "qwen3-tts",
     "name": "Qwen3-TTS",
-    "tagline": "Alibaba's flagship, 97ms latency, 10 languages",
+    "tagline": "Ten languages, ready voices, voice copying and invented voices",
     "repo_url": "https://github.com/QwenLM/Qwen3-TTS",
     "license": "Apache-2.0",
     "params": "1.7B",
@@ -1159,8 +1181,8 @@
     ],
     "voice_cloning": true,
     "streaming": true,
-    "realtime_factor": 0.1,
-    "install": "pip install -U qwen-tts",
+    "realtime_factor": null,
+    "install": "pip install qwen-tts",
     "category": "flagship",
     "voices": [
       {
@@ -1176,7 +1198,7 @@
       }
     ],
     "default_voice": "default",
-    "about": "Qwen3-TTS is the text-to-speech line from Alibaba's Qwen team, known for strong multilingual coverage — including Chinese dialects like Cantonese, Wu, and Sichuanese — with expressive preset voices and fast synthesis backed by the Qwen model family.",
+    "about": "Qwen3-TTS is the open speech model of Alibaba's Qwen team. It speaks ten languages, has nine ready voices, can copy a voice from a recording and can invent one from a description. Each of these needs its own download. You may use it for paid work.",
     "reviewed_at": "2026-09-14",
     "sources": [
       {
@@ -1219,7 +1241,7 @@
   {
     "id": "orpheus-tts",
     "name": "Orpheus TTS",
-    "tagline": "Llama-3 based, empathetic, low-latency for interactive apps",
+    "tagline": "English voices that can laugh, sigh and gasp",
     "repo_url": "https://github.com/canopyai/Orpheus-TTS",
     "license": "Apache-2.0 declaration; upstream Llama terms",
     "params": "3B",
@@ -1279,13 +1301,8 @@
       }
     ],
     "default_voice": "tara",
-    "editorial": {
-      "rank": "silver",
-      "pitch": "Most natural-sounding conversations.",
-      "good_for": "Llama-3 based. Empathetic. Built for interactive apps."
-    },
-    "about": "Orpheus is a Llama-3B-based speech model from Canopy Labs. It supports inline emotive tags like laughter and sighs, plus zero-shot voice cloning and low-latency streaming.",
-    "best_for": "Expressive English dialogue with preset voices and emotion tags.",
+    "about": "Orpheus is an English speech model by Canopy Labs with eight ready voices. You can write <laugh>, <sigh> or <gasp> into the text and it does it. The usual way needs an NVIDIA card and a Hugging Face account; there is a smaller way that runs without a card.",
+    "best_for": "Expressive English speech with preset voices and tags for laughing and sighing.",
     "limitations": "These samples use the English 3B 0.1 fine-tune. Other language releases are separate checkpoints. Local inference has a heavier GPU setup than Kokoro.",
     "hardware_notes": "The catalog’s 12 GB figure is an estimate. Follow the author’s vLLM and CUDA requirements for the chosen checkpoint.",
     "reviewed_at": "2026-09-14",
@@ -1329,13 +1346,13 @@
     },
     "publisher": "Canopy Labs",
     "checked_on": "2026-12-24",
-    "quickstart": "# This way is made for a graphics card. For a way without one see the publisher's no_gpu page.\n# The weights ask you to sign in at Hugging Face and share your contact details.\nimport wave\nfrom orpheus_tts import OrpheusModel\n\nmodel = OrpheusModel(model_name=\"canopylabs/orpheus-tts-0.1-finetune-prod\", max_model_len=2048)\nwith wave.open(\"output.wav\", \"wb\") as wf:\n    wf.setnchannels(1)\n    wf.setsampwidth(2)\n    wf.setframerate(24000)\n    for chunk in model.generate_speech(prompt=\"Hello from OpenSpeech.\", voice=\"tara\"):\n        wf.writeframes(chunk)",
+    "quickstart": "# For the way without a graphics card.\nimport numpy as np\nfrom scipy.io.wavfile import write\nfrom orpheus_cpp import OrpheusCpp\n\nmodel = OrpheusCpp(verbose=False, lang=\"en\")\nparts = [chunk for rate, chunk in model.stream_tts_sync(\"Hello from OpenSpeech. <chuckle> That was easy.\", options={\"voice_id\": \"tara\"})]\nwrite(\"output.wav\", 24000, np.concatenate(np.concatenate(parts, axis=1)))",
     "not_run_reason": "Its setup is made for a graphics card, and the weights need a Hugging Face account."
   },
   {
     "id": "kittentts",
     "name": "KittenTTS",
-    "tagline": "15M params, under 25MB, runs anywhere — even your phone",
+    "tagline": "Tiny English voices that run without a graphics card",
     "repo_url": "https://github.com/KittenML/KittenTTS",
     "license": "Apache-2.0",
     "params": "15M",
@@ -1345,24 +1362,35 @@
     ],
     "voice_cloning": false,
     "streaming": true,
-    "realtime_factor": 0.02,
+    "realtime_factor": 0.06,
     "install": "pip install kittenml",
     "category": "lightweight",
     "voices": [
       {
-        "id": "default",
-        "name": "Default",
-        "gender": "n",
-        "accent": "unspecified",
+        "id": "bella",
+        "name": "Bella",
+        "gender": "f",
+        "accent": "American",
         "samples": {
-          "neutral": "/samples/kittentts/default/neutral.wav",
-          "emotional": "/samples/kittentts/default/emotional.wav",
-          "numbers": "/samples/kittentts/default/numbers.wav"
+          "neutral": "/samples/kittentts/bella/neutral.wav",
+          "emotional": "/samples/kittentts/bella/emotional.wav",
+          "numbers": "/samples/kittentts/bella/numbers.wav"
+        }
+      },
+      {
+        "id": "jasper",
+        "name": "Jasper",
+        "gender": "m",
+        "accent": "American",
+        "samples": {
+          "neutral": "/samples/kittentts/jasper/neutral.wav",
+          "emotional": "/samples/kittentts/jasper/emotional.wav",
+          "numbers": "/samples/kittentts/jasper/numbers.wav"
         }
       }
     ],
-    "default_voice": "default",
-    "about": "KittenTTS is an ultra-lightweight English TTS model — around 15 million parameters, small enough to run without a GPU entirely. It trades some expressiveness for extreme efficiency, with a handful of clean preset voices. Via the API it's effectively instant.",
+    "default_voice": "bella",
+    "about": "Kitten TTS is a family of very small English speech models: 25 to 80 MB, eight ready voices, no graphics card. The newer Kitten TTS 2 is a separate release with more languages and voice copying, under different terms. Both come in one package, kittenml.",
     "hf_url": "https://huggingface.co/KittenML/kitten-tts-nano-0.1",
     "commercial_use": "permissive",
     "license_review": {
@@ -1396,7 +1424,21 @@
     "install_note": "From May 31 to December 24, 2026 this page named the package kittentts. It is not from KittenML, and we have not checked what it does. If you installed it, remove it: pip uninstall kittentts",
     "publisher": "KittenML",
     "checked_on": "2026-12-24",
-    "newer_model_id": "kitten-tts-2"
+    "newer_model_id": "kitten-tts-2",
+    "best_for": "English speech where the download has to be tiny.",
+    "sample_version": "Kitten TTS Mini 0.8 (kittenml 0.9.9) · read by our own Mac",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 2,
+      "version": "Kitten TTS Mini 0.8 (kittenml 0.9.9)",
+      "story": {
+        "seconds": 2.2,
+        "audio_seconds": 34.6
+      },
+      "memory_gb": 0.5,
+      "note": "Python 3.12, on the processor. Most of that time was the install, which also brings the parts for Kitten TTS 2."
+    }
   },
   {
     "id": "openvoice-v2",
@@ -1416,7 +1458,7 @@
     ],
     "voice_cloning": true,
     "streaming": false,
-    "realtime_factor": 0.2,
+    "realtime_factor": null,
     "install": "git clone https://github.com/myshell-ai/OpenVoice.git\ncd OpenVoice\npip install -e .",
     "category": "voice-cloning",
     "voices": [
@@ -1479,7 +1521,7 @@
     ],
     "voice_cloning": true,
     "streaming": false,
-    "realtime_factor": 0.1,
+    "realtime_factor": null,
     "install": "git clone https://github.com/yl4579/StyleTTS2.git\ncd StyleTTS2\npip install -r requirements.txt",
     "category": "expressive",
     "voices": [
@@ -1548,7 +1590,7 @@
     ],
     "voice_cloning": false,
     "streaming": true,
-    "realtime_factor": 0.05,
+    "realtime_factor": null,
     "install": "git clone https://github.com/myshell-ai/MeloTTS.git\ncd MeloTTS\npip install -e .\npython -m unidic download",
     "category": "lightweight",
     "voices": [
@@ -1612,7 +1654,7 @@
     ],
     "voice_cloning": true,
     "streaming": true,
-    "realtime_factor": 0.18,
+    "realtime_factor": null,
     "install": "git clone https://github.com/SparkAudio/Spark-TTS.git\ncd Spark-TTS\npip install -r requirements.txt",
     "category": "voice-cloning",
     "voices": [
@@ -1676,7 +1718,7 @@
     ],
     "voice_cloning": true,
     "streaming": true,
-    "realtime_factor": 0.15,
+    "realtime_factor": null,
     "install": "git clone https://github.com/bytedance/MegaTTS3.git\ncd MegaTTS3\n# Then follow the official README.",
     "category": "expressive",
     "voices": [
@@ -1740,7 +1782,7 @@
     ],
     "voice_cloning": true,
     "streaming": false,
-    "realtime_factor": 0.25,
+    "realtime_factor": null,
     "install": "pip install whisperspeech",
     "category": "experimental",
     "voices": [
@@ -1810,7 +1852,7 @@
     ],
     "voice_cloning": true,
     "streaming": true,
-    "realtime_factor": 0.2,
+    "realtime_factor": null,
     "install": "git clone https://github.com/boson-ai/higgs-audio.git\ncd higgs-audio\n# Then follow README_V2.md.",
     "category": "flagship",
     "voices": [
@@ -1872,7 +1914,7 @@
     ],
     "voice_cloning": true,
     "streaming": true,
-    "realtime_factor": 0.3,
+    "realtime_factor": null,
     "install": "git clone https://github.com/RVC-Boss/GPT-SoVITS",
     "category": "voice-cloning",
     "default_voice": "reference",
@@ -1935,7 +1977,7 @@
     ],
     "voice_cloning": true,
     "streaming": false,
-    "realtime_factor": 0.8,
+    "realtime_factor": null,
     "install": "git clone https://github.com/SesameAILabs/csm",
     "category": "dialogue",
     "default_voice": "context",
@@ -2002,7 +2044,7 @@
     ],
     "voice_cloning": true,
     "streaming": false,
-    "realtime_factor": 0.5,
+    "realtime_factor": null,
     "install": "git clone https://github.com/Zyphra/Zonos",
     "category": "expressive",
     "default_voice": "reference",
@@ -2066,7 +2108,7 @@
     ],
     "voice_cloning": true,
     "streaming": true,
-    "realtime_factor": 0.3,
+    "realtime_factor": null,
     "install": "git clone https://github.com/neuphonic/neutts-air",
     "category": "lightweight",
     "default_voice": "reference",
@@ -2130,7 +2172,7 @@
     ],
     "voice_cloning": true,
     "streaming": false,
-    "realtime_factor": 0.4,
+    "realtime_factor": null,
     "install": "git clone https://github.com/stepfun-ai/Step-Audio-EditX",
     "category": "expressive",
     "default_voice": "reference",
@@ -2194,7 +2236,7 @@
     ],
     "voice_cloning": false,
     "streaming": true,
-    "realtime_factor": 0.08,
+    "realtime_factor": null,
     "install": "pip install moshi",
     "category": "realtime",
     "default_voice": "reference",
@@ -2257,7 +2299,7 @@
     ],
     "voice_cloning": false,
     "streaming": true,
-    "realtime_factor": 0.05,
+    "realtime_factor": null,
     "install": "git clone https://github.com/MayaResearch/maya1-fastapi",
     "category": "controllable",
     "default_voice": "reference",
@@ -2311,7 +2353,7 @@
     ],
     "voice_cloning": true,
     "streaming": false,
-    "realtime_factor": 0.4,
+    "realtime_factor": null,
     "install": "git clone https://github.com/Soul-AILab/SoulX-Podcast",
     "category": "dialogue",
     "default_voice": "s1",
@@ -2385,7 +2427,7 @@
     ],
     "voice_cloning": true,
     "streaming": false,
-    "realtime_factor": 0.3,
+    "realtime_factor": null,
     "install": "git clone https://github.com/MYZY-AI/Muyan-TTS",
     "category": "long-form",
     "default_voice": "reference",
@@ -2456,7 +2498,7 @@
     ],
     "voice_cloning": true,
     "streaming": true,
-    "realtime_factor": 0.05,
+    "realtime_factor": null,
     "install": "uv pip install -U vllm\nuv pip install -U vllm-omni\n# Then follow the official model card.",
     "category": "flagship",
     "default_voice": "reference",
@@ -2510,7 +2552,7 @@
     ],
     "voice_cloning": true,
     "streaming": false,
-    "realtime_factor": 0.18,
+    "realtime_factor": null,
     "install": "git clone https://huggingface.co/HKUSTAudio/Llasa-3B",
     "category": "voice-cloning",
     "default_voice": "default",
@@ -2557,7 +2599,7 @@
     "id": "chatterbox-turbo",
     "name": "Chatterbox Turbo",
     "tagline": "English voice cloning and expressive speech with a smaller model.",
-    "about": "English voice cloning and expressive speech with a smaller model. English only. Distinct from the original 500M model; supports tags such as [laugh].",
+    "about": "Chatterbox Turbo is the smaller, quicker English version of Chatterbox. It copies a voice from a recording of about ten seconds and understands tags such as [laugh], [chuckle] and [cough] in the text. For a computer without a graphics card there is an even smaller sister, Chatterbox Nano.",
     "repo_url": "https://github.com/resemble-ai/chatterbox",
     "hf_url": "https://huggingface.co/ResembleAI/chatterbox-turbo",
     "license": "MIT",
@@ -2569,7 +2611,7 @@
     "voice_cloning": true,
     "streaming": false,
     "realtime_factor": null,
-    "install": "pip install chatterbox-tts",
+    "install": "pip install chatterbox-tts \"setuptools<81\"",
     "category": "voice-cloning",
     "default_voice": "default",
     "voices": [
@@ -2613,7 +2655,8 @@
       ]
     },
     "publisher": "Resemble AI",
-    "checked_on": "2026-12-24"
+    "checked_on": "2026-12-24",
+    "quickstart": "import torch, torchaudio\nfrom chatterbox.tts_turbo import ChatterboxTurboTTS\n\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\nmodel = ChatterboxTurboTTS.from_pretrained(device=device)\nwav = model.generate(\"Hello from OpenSpeech. [chuckle] That was easy.\")\ntorchaudio.save(\"output.wav\", wav, model.sr)"
   },
   {
     "id": "chatterbox-nano",
@@ -4127,11 +4170,34 @@
     ],
     "voice_cloning": true,
     "streaming": false,
-    "realtime_factor": null,
+    "realtime_factor": 0.17,
     "install": "pip install kittenml",
     "category": "lightweight",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "eleanor",
+    "voices": [
+      {
+        "id": "eleanor",
+        "name": "Eleanor",
+        "gender": "f",
+        "accent": "unspecified",
+        "samples": {
+          "neutral": "/samples/kitten-tts-2/eleanor/neutral.wav",
+          "emotional": "/samples/kitten-tts-2/eleanor/emotional.wav",
+          "numbers": "/samples/kitten-tts-2/eleanor/numbers.wav"
+        }
+      },
+      {
+        "id": "vincent",
+        "name": "Vincent",
+        "gender": "m",
+        "accent": "unspecified",
+        "samples": {
+          "neutral": "/samples/kitten-tts-2/vincent/neutral.wav",
+          "emotional": "/samples/kitten-tts-2/vincent/emotional.wav",
+          "numbers": "/samples/kitten-tts-2/vincent/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -4205,9 +4271,15 @@
       "on": "2026-12-24",
       "machine": "on a Mac with Apple chip (M3 Pro)",
       "minutes_to_first_sound": 2,
-      "version": "the Mini version with kittenml 0.9.9",
-      "note": "Python 3.12. Some shared packages were already on the Mac. We did not run the larger version."
-    }
+      "version": "Kitten TTS 2 Mini (kittenml 0.9.9)",
+      "story": {
+        "seconds": 5.1,
+        "audio_seconds": 29.3
+      },
+      "memory_gb": 1.1,
+      "note": "The small version, Python 3.12, on the processor."
+    },
+    "sample_version": "Kitten TTS 2 Mini (kittenml 0.9.9) · read by our own Mac"
   },
   {
     "id": "supertonic-3",
@@ -4258,8 +4330,31 @@
     "realtime_factor": null,
     "install": "pip install supertonic",
     "category": "lightweight",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "f1",
+    "voices": [
+      {
+        "id": "f1",
+        "name": "F1",
+        "gender": "f",
+        "accent": "American",
+        "samples": {
+          "neutral": "/samples/supertonic-3/f1/neutral.wav",
+          "emotional": "/samples/supertonic-3/f1/emotional.wav",
+          "numbers": "/samples/supertonic-3/f1/numbers.wav"
+        }
+      },
+      {
+        "id": "m1",
+        "name": "M1",
+        "gender": "m",
+        "accent": "American",
+        "samples": {
+          "neutral": "/samples/supertonic-3/m1/neutral.wav",
+          "emotional": "/samples/supertonic-3/m1/emotional.wav",
+          "numbers": "/samples/supertonic-3/m1/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -4298,6 +4393,15 @@
         "https://huggingface.co/Supertone/supertonic-3",
         "https://github.com/supertone-oss-archive/supertonic"
       ]
+    },
+    "sample_version": "Supertonic 3 (package 1.3.1) · read by our own Mac",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 3,
+      "version": "Supertonic 3 (package 1.3.1)",
+      "memory_gb": 1.1,
+      "note": "Python 3.12, on the processor."
     }
   },
   {
@@ -4584,7 +4688,8 @@
         "https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B",
         "https://github.com/microsoft/VibeVoice"
       ]
-    }
+    },
+    "not_run_reason": "We installed it on December 24, 2026, but the publisher's program could not open its own ready voices. This is a known fault, number 392 in the publisher's list of issues."
   },
   {
     "id": "vieneu-tts-v3",
@@ -4603,11 +4708,23 @@
     ],
     "voice_cloning": true,
     "streaming": true,
-    "realtime_factor": null,
+    "realtime_factor": 0.23,
     "install": "pip install vieneu",
     "category": "lightweight",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "default",
+    "voices": [
+      {
+        "id": "default",
+        "name": "Minh Quân",
+        "gender": "m",
+        "accent": "Vietnamese",
+        "samples": {
+          "neutral": "/samples/vieneu-tts-v3/default/neutral.wav",
+          "emotional": "/samples/vieneu-tts-v3/default/emotional.wav",
+          "numbers": "/samples/vieneu-tts-v3/default/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -4644,6 +4761,19 @@
         "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
         "https://github.com/pnnbao97/VieNeu-TTS"
       ]
+    },
+    "sample_version": "VieNeu-TTS v3 Turbo · read by our own Mac",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 3,
+      "version": "VieNeu-TTS v3 Turbo",
+      "story": {
+        "seconds": 6.9,
+        "audio_seconds": 29.9
+      },
+      "memory_gb": 1.7,
+      "note": "Python 3.12, on the processor."
     }
   },
   {
@@ -4725,8 +4855,20 @@
     "realtime_factor": null,
     "install": "pip install ptts",
     "category": "lightweight",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "easton",
+    "voices": [
+      {
+        "id": "easton",
+        "name": "Easton",
+        "gender": "m",
+        "accent": "American",
+        "samples": {
+          "neutral": "/samples/phonon/easton/neutral.wav",
+          "emotional": "/samples/phonon/easton/emotional.wav",
+          "numbers": "/samples/phonon/easton/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -4792,6 +4934,15 @@
         "https://huggingface.co/gradium/phonon-31m-en",
         "https://github.com/gradium-ai/xn-ptts"
       ]
+    },
+    "sample_version": "Phonon 31M (ptts 0.10.1, q8) · read by our own Mac",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 1,
+      "version": "Phonon 31M (ptts 0.10.1, q8)",
+      "memory_gb": 0.3,
+      "note": "Python 3.12, on the processor."
     }
   },
   {
@@ -5176,8 +5327,20 @@
     "realtime_factor": null,
     "install": "pip install \"libra-tts[onnx,ja] @ https://github.com/ekambrar100/Libra-TTS/archive/refs/heads/main.zip\"\nlibra-tts \"Hello from Libra.\" -o hello.wav",
     "category": "lightweight",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "nina",
+    "voices": [
+      {
+        "id": "nina",
+        "name": "Nina",
+        "gender": "f",
+        "accent": "American",
+        "samples": {
+          "neutral": "/samples/libra-tts/nina/neutral.wav",
+          "emotional": "/samples/libra-tts/nina/emotional.wav",
+          "numbers": "/samples/libra-tts/nina/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -5214,6 +5377,15 @@
         "https://huggingface.co/Ekam/Libra-TTS",
         "https://github.com/ekambrar100/Libra-TTS"
       ]
+    },
+    "sample_version": "Libra-TTS from its GitHub page · read by our own Mac",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 9,
+      "version": "Libra-TTS from its GitHub page",
+      "memory_gb": 0.7,
+      "note": "Python 3.12, on the processor. Most of that time was the download of about 1 GB."
     }
   },
   {
@@ -5264,8 +5436,20 @@
     "realtime_factor": null,
     "install": "pip install sanotts\nsanotts say \"Hello from heart nano.\" --voice heart-nano -o hello.wav",
     "category": "lightweight",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "heart-nano",
+    "voices": [
+      {
+        "id": "heart-nano",
+        "name": "Heart nano",
+        "gender": "f",
+        "accent": "American",
+        "samples": {
+          "neutral": "/samples/sanotts/heart-nano/neutral.wav",
+          "emotional": "/samples/sanotts/heart-nano/emotional.wav",
+          "numbers": "/samples/sanotts/heart-nano/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -5302,6 +5486,15 @@
         "https://huggingface.co/ampixa/sanoTTS",
         "https://github.com/Ampixa/sanoTTS"
       ]
+    },
+    "sample_version": "sanotts 0.7.1, voice heart-nano · read by our own Mac",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 1,
+      "version": "sanotts 0.7.1, voice heart-nano",
+      "memory_gb": 0.3,
+      "note": "Python 3.12, on the processor."
     }
   },
   {
@@ -5439,11 +5632,34 @@
     ],
     "voice_cloning": false,
     "streaming": false,
-    "realtime_factor": null,
+    "realtime_factor": 0.03,
     "install": "pip install git+https://github.com/n4ze3m/dizione git+https://github.com/n4ze3m/tiny-voca\nhf download n4ze3m/tiny-voca --local-dir tiny-voca\nexport DIZIONE_DATA=tiny-voca/phonemizer\npython -m tiny_voca.infer --checkpoint tiny-voca/tiny-voca.pt --voice F2 --text \"Hello! This is tiny voca.\" --output hello.wav",
     "category": "lightweight",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "f2",
+    "voices": [
+      {
+        "id": "f2",
+        "name": "F2",
+        "gender": "f",
+        "accent": "American",
+        "samples": {
+          "neutral": "/samples/tiny-voca/f2/neutral.wav",
+          "emotional": "/samples/tiny-voca/f2/emotional.wav",
+          "numbers": "/samples/tiny-voca/f2/numbers.wav"
+        }
+      },
+      {
+        "id": "m2",
+        "name": "M2",
+        "gender": "m",
+        "accent": "American",
+        "samples": {
+          "neutral": "/samples/tiny-voca/m2/neutral.wav",
+          "emotional": "/samples/tiny-voca/m2/emotional.wav",
+          "numbers": "/samples/tiny-voca/m2/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -5480,6 +5696,19 @@
         "https://huggingface.co/n4ze3m/tiny-voca",
         "https://github.com/n4ze3m/tiny-voca"
       ]
+    },
+    "sample_version": "tiny-voca from its GitHub page · read by our own Mac",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 1,
+      "version": "tiny-voca from its GitHub page",
+      "story": {
+        "seconds": 1,
+        "audio_seconds": 30.7
+      },
+      "memory_gb": 0.3,
+      "note": "Python 3.12, on the processor."
     }
   },
   {
@@ -5498,11 +5727,34 @@
     ],
     "voice_cloning": false,
     "streaming": true,
-    "realtime_factor": null,
-    "install": "pip install chotu-tts",
+    "realtime_factor": 0.02,
+    "install": "pip install \"chotu-tts[onnx]\"",
     "category": "lightweight",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "af_heart",
+    "voices": [
+      {
+        "id": "af_heart",
+        "name": "af_heart",
+        "gender": "f",
+        "accent": "American",
+        "samples": {
+          "neutral": "/samples/chotu-tts/af_heart/neutral.wav",
+          "emotional": "/samples/chotu-tts/af_heart/emotional.wav",
+          "numbers": "/samples/chotu-tts/af_heart/numbers.wav"
+        }
+      },
+      {
+        "id": "am_fenrir",
+        "name": "am_fenrir",
+        "gender": "m",
+        "accent": "American",
+        "samples": {
+          "neutral": "/samples/chotu-tts/am_fenrir/neutral.wav",
+          "emotional": "/samples/chotu-tts/am_fenrir/emotional.wav",
+          "numbers": "/samples/chotu-tts/am_fenrir/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -5539,6 +5791,19 @@
         "https://huggingface.co/KingNish/Chotu-TTS-v0.3",
         "https://github.com/KingNish24/chotu-tts"
       ]
+    },
+    "sample_version": "chotu-tts 0.3.1 · read by our own Mac",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 1,
+      "version": "chotu-tts 0.3.1",
+      "story": {
+        "seconds": 0.6,
+        "audio_seconds": 30.6
+      },
+      "memory_gb": 0.1,
+      "note": "Python 3.12, on the processor. Without the addition [onnx] in the install line it stopped and asked for onnxruntime."
     }
   },
   {
@@ -5704,11 +5969,23 @@
     ],
     "voice_cloning": false,
     "streaming": false,
-    "realtime_factor": null,
-    "install": "pip install -U huggingface_hub\nhf download Oomni/mithi-v2-flash --local-dir mithi-v2-flash\ncd mithi-v2-flash\npip install \"torch>=2.4\" \"transformers>=5.0\" \"safetensors>=0.4\" \"sentencepiece>=0.2\" \"numpy>=1.26\" \"soundfile>=0.12\" \"misaki[en]>=0.9.4\" \"espeakng-loader>=0.2.4\" \"phonemizer-fork>=3.3.2\" \"spacy>=3.8\" \"num2words>=0.5\"\npython -m spacy download en_core_web_sm",
+    "realtime_factor": 0.38,
+    "install": "pip install -U huggingface_hub\nhf download Oomni/mithi-v2-flash --local-dir mithi-v2-flash\ncd mithi-v2-flash\npip install \"torch>=2.4,<2.16\" \"transformers>=5.0\" \"safetensors>=0.4\" \"sentencepiece>=0.2\" \"numpy>=1.26\" \"soundfile>=0.12\" \"misaki[en]>=0.9.4\" \"espeakng-loader>=0.2.4\" \"phonemizer-fork>=3.3.2\" \"spacy>=3.8\" \"num2words>=0.5\"\npython -m spacy download en_core_web_sm",
     "category": "lightweight",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "anirban",
+    "voices": [
+      {
+        "id": "anirban",
+        "name": "Anirban",
+        "gender": "m",
+        "accent": "Indian",
+        "samples": {
+          "neutral": "/samples/mithi/anirban/neutral.wav",
+          "emotional": "/samples/mithi/anirban/emotional.wav",
+          "numbers": "/samples/mithi/anirban/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -5780,6 +6057,19 @@
         "https://huggingface.co/Oomni/mithi-v2-flash/blob/main/LICENSE",
         "https://huggingface.co/Oomni/mithi-v2-flash"
       ]
+    },
+    "sample_version": "Mithi v2 Flash · read by our own Mac",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 2,
+      "version": "Mithi v2 Flash",
+      "story": {
+        "seconds": 12.5,
+        "audio_seconds": 33.2
+      },
+      "memory_gb": 1.9,
+      "note": "Python 3.12, on the processor. The program starts fresh for every sentence, so each file took longer than the speech itself needs."
     }
   },
   {
@@ -5939,8 +6229,31 @@
     "realtime_factor": null,
     "install": "hf download empero-ai/PiVo-1.4M --local-dir pivo-1.4m\ncd pivo-1.4m\npython -m pip install -r requirements.txt",
     "category": "experimental",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "pi",
+    "voices": [
+      {
+        "id": "pi",
+        "name": "Pi",
+        "gender": "n",
+        "accent": "American",
+        "samples": {
+          "neutral": "/samples/pivo/pi/neutral.wav",
+          "emotional": "/samples/pivo/pi/emotional.wav",
+          "numbers": "/samples/pivo/pi/numbers.wav"
+        }
+      },
+      {
+        "id": "vo",
+        "name": "Vo",
+        "gender": "n",
+        "accent": "American",
+        "samples": {
+          "neutral": "/samples/pivo/vo/neutral.wav",
+          "emotional": "/samples/pivo/vo/emotional.wav",
+          "numbers": "/samples/pivo/vo/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -5977,6 +6290,15 @@
         "https://huggingface.co/empero-ai/PiVo-1.4M/blob/main/LICENSE",
         "https://huggingface.co/empero-ai/PiVo-1.4M"
       ]
+    },
+    "sample_version": "PiVo-1.4M · read by our own Mac",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 1,
+      "version": "PiVo-1.4M",
+      "memory_gb": 0.2,
+      "note": "Python 3.12, on the processor. It refused our story of 103 words in one piece and asked us to split it."
     }
   },
   {
@@ -6079,11 +6401,34 @@
     ],
     "voice_cloning": true,
     "streaming": true,
-    "realtime_factor": null,
+    "realtime_factor": 0.1,
     "install": "pip install pokka-tts",
     "category": "lightweight",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "en-gb-m",
+    "voices": [
+      {
+        "id": "en-gb-m",
+        "name": "en-gb-m",
+        "gender": "m",
+        "accent": "British",
+        "samples": {
+          "neutral": "/samples/pokka/en-gb-m/neutral.wav",
+          "emotional": "/samples/pokka/en-gb-m/emotional.wav",
+          "numbers": "/samples/pokka/en-gb-m/numbers.wav"
+        }
+      },
+      {
+        "id": "en-gb-f",
+        "name": "en-gb-f",
+        "gender": "f",
+        "accent": "British",
+        "samples": {
+          "neutral": "/samples/pokka/en-gb-f/neutral.wav",
+          "emotional": "/samples/pokka/en-gb-f/emotional.wav",
+          "numbers": "/samples/pokka/en-gb-f/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -6144,6 +6489,19 @@
         "https://huggingface.co/bgub/pokka",
         "https://github.com/bgub/pokka"
       ]
+    },
+    "sample_version": "pokka-tts 1.0.5 · read by our own Mac",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 3,
+      "version": "pokka-tts 1.0.5",
+      "story": {
+        "seconds": 3.1,
+        "audio_seconds": 31.5
+      },
+      "memory_gb": 1.1,
+      "note": "Python 3.12, with the Mac's own graphics chip."
     }
   },
   {
@@ -6223,11 +6581,23 @@
     ],
     "voice_cloning": false,
     "streaming": false,
-    "realtime_factor": null,
-    "install": "python -m pip install huggingface-hub==0.36.2\nhf download owensong/Inflect-Mini-v3 --local-dir inflect-mini-v3\ncd inflect-mini-v3\npython -m pip install -r core/requirements-cpu.txt",
+    "realtime_factor": 0.31,
+    "install": "python -m pip install huggingface-hub==0.36.2\nhf download owensong/Inflect-Mini-v3 --local-dir inflect-mini-v3\ncd inflect-mini-v3\npython -m pip install --find-links=core/vendor -r core/requirements.txt torch==2.11.0",
     "category": "expressive",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "cassidy",
+    "voices": [
+      {
+        "id": "cassidy",
+        "name": "Cassidy",
+        "gender": "f",
+        "accent": "unspecified",
+        "samples": {
+          "neutral": "/samples/inflect-mini-v3/cassidy/neutral.wav",
+          "emotional": "/samples/inflect-mini-v3/cassidy/emotional.wav",
+          "numbers": "/samples/inflect-mini-v3/cassidy/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -6286,6 +6656,20 @@
         "https://huggingface.co/owensong/Inflect-Mini-v3",
         "https://github.com/owenawsong/Inflect"
       ]
+    },
+    "sample_version": "Inflect Mini v3 · read by our own Mac",
+    "install_note": null,
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 1,
+      "version": "Inflect Mini v3",
+      "story": {
+        "seconds": 10.9,
+        "audio_seconds": 35.6
+      },
+      "memory_gb": 2,
+      "note": "Python 3.12, on the processor. The publisher describes Windows and Linux only; with the last install line, which is ours, it also ran on a Mac. The program starts fresh for every sentence."
     }
   },
   {
@@ -6304,11 +6688,23 @@
     ],
     "voice_cloning": true,
     "streaming": true,
-    "realtime_factor": null,
-    "install": "pip install git+https://github.com/ysharma3501/VelvetVoice.git",
+    "realtime_factor": 0.05,
+    "install": "pip install \"torch<2.16\" git+https://github.com/ysharma3501/VelvetVoice.git",
     "category": "controllable",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "azelma",
+    "voices": [
+      {
+        "id": "azelma",
+        "name": "Azelma",
+        "gender": "f",
+        "accent": "unspecified",
+        "samples": {
+          "neutral": "/samples/velvetvoice/azelma/neutral.wav",
+          "emotional": "/samples/velvetvoice/azelma/emotional.wav",
+          "numbers": "/samples/velvetvoice/azelma/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -6345,6 +6741,20 @@
         "https://huggingface.co/YatharthS/VelvetVoice",
         "https://github.com/ysharma3501/VelvetVoice"
       ]
+    },
+    "sample_version": "VelvetVoice small · read by our own Mac",
+    "install_note": null,
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 2,
+      "version": "VelvetVoice small",
+      "story": {
+        "seconds": 1.6,
+        "audio_seconds": 30.5
+      },
+      "memory_gb": 1.5,
+      "note": "The small version, Python 3.12. The program ended with an error message from llama.cpp after the file was saved; the recording was complete."
     }
   },
   {
@@ -6636,11 +7046,23 @@
     ],
     "voice_cloning": false,
     "streaming": false,
-    "realtime_factor": null,
+    "realtime_factor": 0.14,
     "install": "pip install huggingface_hub\nhf download YeeNyunn/nara-mini-v1 --local-dir nara-mini-v1\ncd nara-mini-v1\npip install -r requirements.txt",
     "category": "lightweight",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "shoon",
+    "voices": [
+      {
+        "id": "shoon",
+        "name": "Shoon",
+        "gender": "f",
+        "accent": "unspecified",
+        "samples": {
+          "neutral": "/samples/nara-mini/shoon/neutral.wav",
+          "emotional": "/samples/nara-mini/shoon/emotional.wav",
+          "numbers": "/samples/nara-mini/shoon/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -6677,6 +7099,19 @@
         "https://huggingface.co/YeeNyunn/nara-mini-v1/blob/main/LICENSE",
         "https://huggingface.co/YeeNyunn/nara-mini-v1"
       ]
+    },
+    "sample_version": "Nara Mini v1 · read by our own Mac",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 2,
+      "version": "Nara Mini v1",
+      "story": {
+        "seconds": 3.9,
+        "audio_seconds": 27.9
+      },
+      "memory_gb": 0.7,
+      "note": "Python 3.12, on the processor. The program starts fresh for every sentence. It read the date and the amounts of our English sentence in Burmese."
     }
   },
   {
@@ -7795,10 +8230,22 @@
     "voice_cloning": true,
     "streaming": false,
     "realtime_factor": null,
-    "install": "pip install outetts",
+    "install": "pip install \"torch<2.16\" torchcodec outetts",
     "category": "voice-cloning",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "en-female-1",
+    "voices": [
+      {
+        "id": "en-female-1",
+        "name": "English female 1",
+        "gender": "f",
+        "accent": "American",
+        "samples": {
+          "neutral": "/samples/outetts/en-female-1/neutral.wav",
+          "emotional": "/samples/outetts/en-female-1/emotional.wav",
+          "numbers": "/samples/outetts/en-female-1/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -7853,6 +8300,14 @@
         "https://huggingface.co/OuteAI/OuteTTS-1.0-0.6B",
         "https://github.com/edwko/OuteTTS"
       ]
+    },
+    "sample_version": "OuteTTS 1.0 0.6B · read by our own Mac",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 3,
+      "version": "OuteTTS 1.0 0.6B",
+      "note": "Python 3.12, on the processor. The Mac was also doing other work, so we give no speed."
     }
   },
   {
@@ -7871,11 +8326,23 @@
     ],
     "voice_cloning": false,
     "streaming": false,
-    "realtime_factor": null,
-    "install": "pip install --upgrade transformers sentencepiece datasets[audio]",
+    "realtime_factor": 0.37,
+    "install": "pip install torch transformers sentencepiece soundfile \"datasets<4\"",
     "category": "lightweight",
-    "default_voice": "",
-    "voices": [],
+    "default_voice": "default",
+    "voices": [
+      {
+        "id": "default",
+        "name": "Example voice",
+        "gender": "f",
+        "accent": "American",
+        "samples": {
+          "neutral": "/samples/speecht5/default/neutral.wav",
+          "emotional": "/samples/speecht5/default/emotional.wav",
+          "numbers": "/samples/speecht5/default/numbers.wav"
+        }
+      }
+    ],
     "added_at": "2026-12-24",
     "reviewed_at": "2026-12-24",
     "checked_on": "2026-12-24",
@@ -7917,6 +8384,20 @@
         "https://huggingface.co/microsoft/speecht5_tts",
         "https://github.com/microsoft/SpeechT5"
       ]
+    },
+    "sample_version": "SpeechT5 with the HiFi-GAN vocoder · read by our own Mac",
+    "quickstart": "import torch, soundfile as sf\nfrom datasets import load_dataset\nfrom transformers import SpeechT5ForTextToSpeech, SpeechT5HifiGan, SpeechT5Processor\n\nprocessor = SpeechT5Processor.from_pretrained(\"microsoft/speecht5_tts\")\nmodel = SpeechT5ForTextToSpeech.from_pretrained(\"microsoft/speecht5_tts\")\nvocoder = SpeechT5HifiGan.from_pretrained(\"microsoft/speecht5_hifigan\")\n\n# The voice of the publisher's example. It runs a small script from the data set.\nvoices = load_dataset(\"Matthijs/cmu-arctic-xvectors\", split=\"validation\", trust_remote_code=True)\nvoice = torch.tensor(voices[7306][\"xvector\"]).unsqueeze(0)\n\ninputs = processor(text=\"Hello from OpenSpeech.\", return_tensors=\"pt\")\naudio = model.generate_speech(inputs[\"input_ids\"], voice, vocoder=vocoder)\nsf.write(\"output.wav\", audio.numpy(), 16000)",
+    "ran_by_us": {
+      "on": "2026-12-24",
+      "machine": "on a Mac with Apple chip (M3 Pro)",
+      "minutes_to_first_sound": 2,
+      "version": "SpeechT5 with the HiFi-GAN vocoder",
+      "story": {
+        "seconds": 11.5,
+        "audio_seconds": 30.9
+      },
+      "memory_gb": 2.9,
+      "note": "Python 3.12, on the processor."
     }
   },
   {

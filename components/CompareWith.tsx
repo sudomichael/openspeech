@@ -13,6 +13,7 @@ type Props = {
 export default function CompareWith({ current, similar }: Props) {
   if (similar.length === 0) return null;
 
+  const hearBoth = current.voices.some((v) => v.samples.neutral);
   const compareIds = [current.id, ...similar.slice(0, 2).map((m) => m.id)].join(",");
 
   return (
@@ -34,12 +35,12 @@ export default function CompareWith({ current, similar }: Props) {
             className="w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-surface border border-border hover:border-border-strong text-sm transition-colors"
           >
             <span className="truncate">{m.name}</span>
-            <span className="text-[11px] text-highlight whitespace-nowrap">Listen side-by-side →</span>
+            <span className="text-[11px] text-highlight whitespace-nowrap">{hearBoth ? "Listen side-by-side →" : "Compare the facts →"}</span>
           </Link>
         ))}
       </div>
       <p className="text-[11px] text-fg-subtle mt-3">
-        Choose an alternative to hear both models together.
+        {hearBoth ? "Choose an alternative to hear both models together." : `We have no recording of ${current.name} yet.`}
       </p>
     </div>
   );

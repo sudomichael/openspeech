@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import OwnLine from "@/components/OwnLine";
 import SamplePlayer from "@/components/SamplePlayer";
 import ShareButton from "@/components/ShareButton";
 import CompareWith from "@/components/CompareWith";
@@ -13,7 +14,9 @@ import GENERATION_MODELS from "@/data/hosted-models.json";
 import HostedCta from "@/components/HostedCta";
 import TrackedLink from "@/components/TrackedLink";
 import { ArrowRight, GithubIcon } from "@/components/Icons";
-import { getModel, getDefaultVoice, hasSamples, isIndexable, models, ranByUs, scripts } from "@/lib/data";
+import { getModel, getDefaultVoice, hasSamples, isIndexable, models, ranByUs, scripts, spokenText } from "@/lib/data";
+import { guideFor } from "@/lib/guides";
+import { GuideLimits, GuideProblems, GuideSetup, GuideVoices } from "@/components/ModelGuide";
 import { CLOUD_URL, languageName, languageNames } from "@/lib/site";
 import type { Model, ScriptId, Voice } from "@/lib/types";
 import { paidWork } from "@/lib/paid-work";
@@ -43,9 +46,10 @@ export async function generateMetadata({
   }compare it against ${
     models.length - 1
   } other open-source TTS models, and see VRAM, license, and language support.`;
+  const guide = guideFor(model.id);
   return {
-    title,
-    description,
+    title: guide?.title ?? title,
+    description: guide?.description ?? description,
     ...(isIndexable(model) ? {} : { robots: { index: false, follow: true } }),
     alternates: { canonical: `/models/${model.id}` },
     openGraph: { title, description, url: `/models/${model.id}` },
@@ -163,7 +167,7 @@ export default async function ModelPage({
     ],
   };
 
-  const paid = paidWork(model);
+  const paid = paidWork(model), guide = guideFor(model.id);
   const misread = model.voices.flatMap((v) => scriptIds.flatMap((sid) => { const note = recordingNote(v.samples[sid]); return note ? [{ voice: v.name, sid, note }] : []; }));
 
   return (
@@ -204,27 +208,28 @@ export default async function ModelPage({
             <p className="text-lg text-fg-muted leading-relaxed max-w-3xl">
               {model.tagline}
             </p>
-            {model.about && (
+            {(guide?.answer ?? model.about) && (
               <p className="text-sm text-fg-muted leading-relaxed max-w-3xl mt-4">
-                {model.about}
+                {guide?.answer ?? model.about}
               </p>
             )}
           </div>
 
           {newer && <p className="mb-6 rounded-xl border border-highlight/30 bg-highlight-soft p-4 text-sm">Looking for the newer release? <Link href={`/models/${newer.id}`} className="font-medium underline">See {newer.name} →</Link> These recordings remain labeled with their original version.</p>}
+          {model.id === "kokoro-82m" && <div className="mb-10 pointer-coarse:hidden"><OwnLine /></div>}
           <section className="mb-10 grid gap-5 md:grid-cols-2 rounded-xl border border-border bg-surface p-5">
             <div>
               <h2 className="text-lg font-semibold mb-3">Hear {model.name}</h2>
               {defaultVoice && hasSamples(model) ? <div className="flex flex-wrap gap-2">{scriptIds.map((sid) => <SamplePlayer key={sid} src={defaultVoice?.samples[sid] ?? null} label={scripts[sid].label} />)}</div> : <p className="text-sm text-fg-muted">We have not recorded this model yet. The publisher’s page may have examples.</p>}
-              {defaultVoice && <p className="text-xs text-fg-muted mt-3">{model.sample_version ?? `${model.name} · ${defaultVoice.name}`} · Same three scripts across the directory. {model.samples_note}</p>}
+              {defaultVoice && <p className="text-xs text-fg-muted mt-3">{model.sample_version ?? `${model.name} · ${defaultVoice.name}`} · {model.sample_texts ? "The same three sentences as everywhere, translated." : "Same three scripts across the directory."} {model.samples_note}</p>}
               <div className="flex flex-wrap gap-4 mt-4 text-sm">
                 {model.id === "kokoro-82m" && <Link href="/voices/kokoro" className="text-highlight underline">Hear all 8 voices with matching studio presets</Link>}
                 <a href="#install" className="text-highlight underline">Run it yourself</a>
-                {GENERATION_MODELS.some((m) => m.id === model.id) && <TrackedLink href={`${CLOUD_URL}${model.id === "kokoro-82m" ? "/studio/voiceover" : "/studio"}?model=${encodeURIComponent(model.id)}`} model={model.id} className="text-highlight underline">{model.id === "kokoro-82m" ? "Hear your own script, first sentence free on a computer" : "Use your text in the paid studio"}</TrackedLink>}
+                {GENERATION_MODELS.some((m) => m.id === model.id) && <TrackedLink href={`${CLOUD_URL}${model.id === "kokoro-82m" ? "/studio/voiceover" : "/studio"}?model=${encodeURIComponent(model.id)}`} model={model.id} className="text-highlight underline">{model.id === "kokoro-82m" ? "Record your whole script in the studio" : "Use your text in the paid studio"}</TrackedLink>}
               </div>
             </div>
             <div className="text-sm space-y-3">
-              <p><strong>Made for: </strong>{model.best_for ?? model.editorial?.good_for ?? model.tagline}</p>
+              <p><strong>Made for: </strong>{model.best_for ?? model.tagline}</p>
               <p><strong>{paid.label}. </strong>{paid.reason} <a href={paid.source} className="underline">Read it at the source</a></p>
               <p className="text-fg-muted">{model.license_review?.notes ?? "Code, weights and reference voices need a fresh license review before commercial deployment."}</p>
               {model.license_review && <p className="text-xs text-fg-muted">Code: {model.license_review.code}. Weights: {model.license_review.weights}. License sources checked {model.license_review.checked_at}. {model.license_review.sources.map((url, i) => <a key={url} href={url} className="underline mr-2">Source {i + 1}</a>)}</p>}
@@ -322,7 +327,7 @@ export default async function ModelPage({
                           {scripts[sid].label}
                         </div>
                         <div className="display text-lg leading-snug">
-                          &ldquo;{scripts[sid].text}&rdquo;
+                          &ldquo;{spokenText(model, sid)}&rdquo;
                         </div>
                       </div>
                     ))}
@@ -341,11 +346,12 @@ export default async function ModelPage({
               {/* Install */}
               <h2 id="install" className="text-xl font-semibold tracking-tight mb-4 scroll-mt-24">Run {model.name}</h2>
               <p className={`mb-4 max-w-3xl text-sm leading-relaxed ${model.ran_by_us ? "font-medium" : "text-fg-muted"}`}>{ranByUs(model)}</p>
-              <InstallSnippet code={model.install} model={model.id} />
+              {guide?.setup ? <GuideSetup guide={guide} model={model.name} /> : <InstallSnippet code={model.install} model={model.id} />}
               {model.install_note && <p role="note" className="mb-6 max-w-3xl border-l-4 border-highlight pl-4 text-sm leading-relaxed"><strong>Correction.</strong> {model.install_note}</p>}
               {model.quickstart && <><h3 className="text-base font-semibold mb-3">First audio example</h3><p className="text-sm text-fg-muted mb-3">Based on the publisher’s own example. Run the install command above first.</p><InstallSnippet code={model.quickstart} model={model.id} /></>}
               <div className="mb-10 text-sm"><h3 className="font-semibold mb-2">Sources &amp; setup details</h3><ul className="space-y-2">{(model.sources ?? [{ label: "Official repository", url: model.repo_url }]).map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="text-highlight underline">{source.label} ↗</a></li>)}</ul></div>
 
+              {guide && <><GuideProblems guide={guide} /><GuideVoices guide={guide} model={model.name} /><GuideLimits guide={guide} /></>}
               {/* FAQ */}
               <h2 className="text-xl font-semibold tracking-tight mb-5">
                 {model.name} FAQ
@@ -373,7 +379,7 @@ export default async function ModelPage({
                   label="VRAM"
                   value={model.vram_gb === 0 ? "CPU supported" : model.vram_gb === null ? (model.fact_sources?.hardware ? "Not stated" : "Not verified") : `~${model.vram_gb} GB (${model.fact_sources?.hardware ? "publisher" : "estimate"})`}
                 />
-                {model.realtime_factor !== null && <Spec label="Realtime" value={`${model.realtime_factor}× (historical estimate)`} />}
+                {model.ran_by_us?.story && <Spec label="Speed on our Mac" value={model.realtime_factor! < 1 ? `${(1 / model.realtime_factor!).toFixed(1)} times as fast as speech` : `Slower than speech: ${model.realtime_factor!.toFixed(1)} seconds for each second`} />}
                 <Spec
                   label="Voice cloning"
                   value={model.voice_cloning ? "Yes" : "No"}

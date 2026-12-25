@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export default function ArenaPage() {
   const enabled = isVotingEnabled();
   const sampledModels = models.filter((m) =>
-    m.voices.some((v) => v.samples.neutral)
+    !m.sample_texts && m.voices.some((v) => v.samples.neutral)
   );
 
   return (

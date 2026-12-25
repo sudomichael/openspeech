@@ -12,6 +12,8 @@ import { paidWork } from "@/lib/paid-work";
 import { languageNames } from "@/lib/site";
 export const revalidate = 3600;
 
+const seconds = (n: number) => n < 10 ? `${n} seconds` : n < 100 ? `${Math.round(n)} seconds` : `${Math.round(n / 60)} minutes`;
+
 export function generateStaticParams() {
   return comparisons.map((c) => ({ slug: c.slug }));
 }
@@ -24,12 +26,12 @@ export async function generateMetadata({
   const c = comparisons.find((c) => c.slug === slug);
   if (!c) return {};
   return {
-    title: `${c.title}: listen & compare`,
-    description: c.summary,
+    title: `${c.title}: hear both, compare the facts`,
+    description: c.description,
     alternates: { canonical: `/compare/${slug}` },
     openGraph: {
       title: c.title,
-      description: c.summary,
+      description: c.description,
       url: `/compare/${slug}`,
     },
   };
@@ -51,12 +53,24 @@ export default async function Page({
     {
       label: "Voice cloning",
       values: models.map((m) =>
-        m.voice_cloning ? "Supported by the model" : "Preset voices",
+        m.voice_cloning ? "Yes" : "No, ready voices only",
       ),
     },
     {
       label: "Languages",
       values: models.map((m) => languageNames(m.languages)),
+    },
+    {
+      label: `Reading a story of 103 words on our Mac`,
+      values: models.map((m) => m.ran_by_us?.story ? `${seconds(m.ran_by_us.story.seconds)} for ${Math.round(m.ran_by_us.story.audio_seconds)} seconds of sound` : "Not run by us"),
+    },
+    {
+      label: "Memory used while doing so",
+      values: models.map((m) => m.ran_by_us?.memory_gb ? `Up to ${m.ran_by_us.memory_gb} GB` : "Not run by us"),
+    },
+    {
+      label: "From nothing to the first sound",
+      values: models.map((m) => m.ran_by_us ? `About ${m.ran_by_us.minutes_to_first_sound} ${m.ran_by_us.minutes_to_first_sound === 1 ? "minute" : "minutes"}, downloads included` : "Not run by us"),
     },
     {
       label: "This recording",
@@ -83,7 +97,7 @@ export default async function Page({
           {c.summary}
         </p>
         <p className="text-xs text-fg-muted mt-4">
-          Editorial guidance · Reviewed September 14, 2026 · No universal winner
+          Checked on {models[0].checked_on} · We do not say which one sounds better
         </p>
         <div className="grid sm:grid-cols-2 gap-4 my-8">
           {models.map((m, i) => (
@@ -92,7 +106,7 @@ export default async function Page({
               className="rounded-xl border border-border p-5 bg-surface"
             >
               <h2 className="font-semibold text-lg mb-3">
-                When to choose {m.name}
+                {m.name} fits when
               </h2>
               <p className="text-sm leading-relaxed text-fg-muted">
                 {i === 0 ? c.left : c.right}
@@ -159,9 +173,7 @@ export default async function Page({
           </table>
         </div>
         <p className="text-xs text-fg-muted my-4">
-          Code and weight licenses may differ. Follow the primary sources on
-          each model page. We do not publish a speed ranking without a
-          controlled benchmark.
+          Our Mac has an Apple M3 Pro chip and 18 GB of memory. Both models ran on the processor, one at a time. A computer with a graphics card gives other times. Read the terms at the source before you use a model for paid work.
         </p>
         <section className="mt-10">
           <h2 className="text-xl font-semibold mb-4">

@@ -1,0 +1,7 @@
+"Hear my first sentence" runs in the visitor's browser with these unmodified open-source parts:
+kokoro-js 1.2.1 (kokoro-1.2.1.js), Apache-2.0. Source: https://github.com/hexgrad/kokoro
+It includes @huggingface/transformers and onnxruntime-web (Apache-2.0 and MIT): https://github.com/huggingface/transformers.js
+It includes phonemizer 1.2.1 (Apache-2.0), which contains eSpeak NG, licensed GPL-3.0: https://github.com/xenova/phonemizer.js and https://github.com/espeak-ng/espeak-ng
+License texts: /third-party/kokoro/LICENSE.txt (Apache-2.0) and /third-party/lamejs/GPL-3.0.txt
+Voice model: Kokoro-82M, Apache-2.0, downloaded from https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX
+worker.js is our own small file. The library may be replaced with a compatible version.

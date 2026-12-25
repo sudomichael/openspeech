@@ -38,6 +38,8 @@ export default async function Home() {
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Which open-source TTS should I try?</h1>
           <p className="mt-1 text-fg-muted">
             Press play, then pick another name. {heroModels.length} models say the same sentence, and the words take the shape of each recording.
+            {/* A full page load on purpose: only then may the browser use several processor cores. */}
+            <TrackedLink href="/models/kokoro-82m#own-line" event="own_line_open" model="kokoro-82m" className="ml-1 underline hover:text-fg pointer-coarse:hidden">Or type your own sentence and hear it</TrackedLink>
           </p>
           <div className="mt-6 sm:mt-8"><ModelHero models={heroModels} /></div>
         </section>

@@ -90,7 +90,7 @@ export default function SpokenLine({ take, src, label, playing: wanted, onPlayin
       </div>
       {rest && <div className="col-span-2 sm:col-span-1 sm:col-start-2 mt-3 text-sm text-fg-muted">{rest}</div>}
     </div>
-    <audio ref={audio} src={src} preload="none" aria-label={label} onPlay={(e) => { claimPlayback(e.currentTarget); onPlay?.(); }} onPause={(e) => { if (!e.currentTarget.ended) onPlayingChange(false); }} onError={() => { onPlayingChange(false); onError?.(); }}
+    <audio ref={audio} src={src || undefined} preload="none" aria-label={label} onPlay={(e) => { claimPlayback(e.currentTarget); onPlay?.(); }} onPause={(e) => { if (!e.currentTarget.ended) onPlayingChange(false); }} onError={() => { onPlayingChange(false); onError?.(); }}
       onEnded={() => { if (onEnded) onEnded(); else onPlayingChange(false); setNow(0); }} />
   </div>;
 }

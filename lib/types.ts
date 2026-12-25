@@ -12,12 +12,6 @@ export type Voice = {
   samples: Sample;
 };
 
-export type Editorial = {
-  rank?: "gold" | "silver" | "bronze";
-  pitch: string;
-  good_for?: string;
-};
-
 /** One size or language version of a model family. The family has one page. */
 export type ModelVersion = { name: string; hf_url: string; params?: string; languages?: number; license: string; note?: string };
 
@@ -30,13 +24,15 @@ export type Model = {
   /** Our own trial of the install command and the first example. No entry means nobody here ran it. */
   /** Why we have not run it, in the reader's words; missing = no reason given. */
   not_run_reason?: string;
-  ran_by_us?: { on: string; machine: string; minutes_to_first_sound: number; version?: string; note?: string };
+  ran_by_us?: { on: string; machine: string; minutes_to_first_sound: number; version?: string; note?: string; /** A story of 103 words: how long the computer worked and how long the sound is. */ story?: { seconds: number; audio_seconds: number }; memory_gb?: number; disk_mb?: number };
   versions?: ModelVersion[];
   download_bytes?: number;
   /** The page each fact was read on. */
   fact_sources?: Partial<Record<"license" | "languages" | "params" | "hardware" | "install", string>>;
   /** False keeps a page that says too little out of Google and the sitemap. */
   indexable?: boolean;
+  /** The three scripts in the language of the recordings, when that is not English. */
+  sample_texts?: Record<ScriptId, string>;
   /** What a visitor should know about recordings we took down. */
   samples_note?: string;
   commercial_use?: "permissive" | "conditional" | "noncommercial" | "unreviewed" | "unresolved";
@@ -44,7 +40,7 @@ export type Model = {
   id: string;
   name: string;
   tagline: string;
-  /** Longer SEO/editorial prose shown on the model page. */
+  /** What it is, in a few sentences, shown on the model page. */
   about?: string;
   repo_url: string;
   hf_url?: string;
@@ -54,6 +50,7 @@ export type Model = {
   languages: string[];
   voice_cloning: boolean;
   streaming: boolean;
+  /** Seconds our Mac worked for each second of sound, from ran_by_us.story. */
   realtime_factor: number | null;
   install: string;
   /** A correction shown beside the command. */
@@ -61,7 +58,6 @@ export type Model = {
   category: string;
   default_voice: string;
   voices: Voice[];
-  editorial?: Editorial;
   added_at?: string;
   reviewed_at?: string;
   release_date?: string;

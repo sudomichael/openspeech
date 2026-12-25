@@ -122,7 +122,6 @@ function order(a: Model, b: Model) {
     return (
       (pick >= 0 ? 100 - pick : 0) +
       (m.commercial_use === "permissive" ? 20 : 0) +
-      (m.editorial?.rank ? 10 : 0) +
       (hasSamples(m) ? 6 : 0) +
       (m.reviewed_at ? 3 : 0) -
       (m.newer_model_id ? 8 : 0)
@@ -135,7 +134,7 @@ const PURPOSE_STOP = new Set(["the", "and", "for", "with", "that", "voice", "spe
 function purposeHits(m: Model, purpose?: string) {
   if (!purpose) return 0;
   const words = [...new Set(purpose.toLowerCase().match(/[a-z]{3,}/g) ?? [])].filter((w) => !PURPOSE_STOP.has(w));
-  const about = `${m.category} ${m.tagline} ${m.best_for ?? ""} ${m.editorial?.good_for ?? ""}`.toLowerCase();
+  const about = `${m.category} ${m.tagline} ${m.best_for ?? ""}`.toLowerCase();
   return words.filter((w) => about.includes(w.replace(/(ing|s)$/, ""))).length;
 }
 
@@ -175,7 +174,7 @@ export function findModels(need: Need, link: Link): Answer {
   const compare = heard.length > 1 ? link(`/compare?ids=${heard.map((m) => m.id).join(",")}`) : undefined;
   const foreign = language !== undefined && language !== "en";
   const lines = top.map((m, i) => {
-    const why = m.best_for ?? m.editorial?.good_for ?? m.tagline;
+    const why = m.best_for ?? m.tagline;
     return `${i + 1}. ${m.name}: ${why.replace(/\.$/, "")}. ${hardwareLine(m)}; ${licenseLine(m)}; voice cloning ${m.voice_cloning ? "yes" : "no"}.${m.limitations ? ` Limits: ${m.limitations}` : ""} ${hasSamples(m) ? "Listen" : "Details (no recording yet)"}: ${link(`/models/${m.id}`)}`;
   });
   // The studio records English only, so it is no answer to another language.
@@ -222,7 +221,7 @@ export function compareModels(names: string[], link: Link): Answer {
       written?.summary ?? "",
       `| | ${picked.map((m) => m.name).join(" | ")} |`,
       `|---|${picked.map(() => "---").join("|")}|`,
-      row("Good for", (m) => m.best_for ?? m.editorial?.good_for ?? m.tagline),
+      row("Good for", (m) => m.best_for ?? m.tagline),
       row("License", licenseLine),
       row("Hardware", hardwareLine),
       row("Size", (m) => m.params),
