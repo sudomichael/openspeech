@@ -2,7 +2,7 @@
 
 **Hear open text-to-speech models read the same script, and see which ones you may use in paid work.**
 
-115 open models in one directory: recordings (29 models so far), the hardware they need, how to install them, and a license check of the code and the voice weights, done separately.
+115 open models in one directory: recordings (66 models so far), the hardware they need, how to install them, and a license check of the code and the voice weights, done separately.
 
 [openspeech.dev](https://www.openspeech.dev) · [Compare voices](https://www.openspeech.dev/compare) · [Ask from your AI assistant](#ask-from-your-ai-assistant) · [Suggest a model](#suggest-a-model)
 
@@ -144,7 +144,7 @@ Built with Next.js, Tailwind CSS and plain JSON files.
 - add it yourself: one entry in `data/models.json` and three recordings. [CONTRIBUTING.md](CONTRIBUTING.md) shows how.
 - Heard a broken recording or found a wrong license? [Tell us](https://app.openspeech.dev/help).
 
-29 of the 115 models have recordings so far. The other 86 are the most useful place to help.
+66 of the 115 models have recordings so far. The other 49 are the most useful place to help.
 
 ## No server, no setup
 
